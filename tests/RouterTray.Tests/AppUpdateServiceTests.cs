@@ -1,9 +1,12 @@
-using System.Threading.Channels;
-
 namespace RouterTray.Tests;
 
-public sealed class AppUpdateServiceTests
+public sealed class AppUpdateServiceTests : IDisposable
 {
+    private readonly string _logPath = Path.Combine(Path.GetTempPath(), Path.GetRandomFileName());
+
+    public void Dispose() => File.Delete(_logPath);
+
+#if !MICROSOFT_STORE
     [Fact]
     public void IncludesPrereleases_UsesConfiguredChannel()
     {
@@ -14,91 +17,81 @@ public sealed class AppUpdateServiceTests
     [Fact]
     public void IncludesPrereleases_RejectsUnsupportedChannel()
     {
-        var invalidChannel = (ApplicationUpdateChannel)999;
-
         Assert.Throws<ArgumentOutOfRangeException>(
-            () => AppUpdateService.IncludesPrereleases(invalidChannel));
+            () => AppUpdateService.IncludesPrereleases((ApplicationUpdateChannel)999));
     }
 
     [Fact]
-    public async Task SetConfiguration_ChannelChangeRestartsAutomaticLoop()
+    public void AutomaticChecks_RestartOnceOnChannelChangeAndStopWhenDisabled()
     {
-        var startedRuns = Channel.CreateUnbounded<CancellationToken>();
-        var logPath = Path.Combine(
-            Path.GetTempPath(),
-            $"routertray-update-test-{Guid.NewGuid():N}.log");
-        using var logger = new FileLogger(logPath);
+        var runs = new List<CancellationToken>();
+        using var logger = new FileLogger(_logPath);
         using var service = new AppUpdateService(
-            logger,
-            _ => { },
-            enabled: true,
-            channel: ApplicationUpdateChannel.Stable,
-            async cancellationToken =>
+            logger, _ => { }, enabled: true, ApplicationUpdateChannel.Stable,
+            async token =>
             {
-                startedRuns.Writer.TryWrite(cancellationToken);
+                runs.Add(token);
                 try
                 {
-                    await Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken);
+                    await Task.Delay(Timeout.InfiniteTimeSpan, token);
                 }
-                catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+                catch (OperationCanceledException) when (token.IsCancellationRequested)
                 {
                 }
             });
 
-        try
-        {
-            using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(5));
-            service.Start();
-            var stableRun = await startedRuns.Reader.ReadAsync(timeout.Token);
+        service.Start();
+        service.Start();
+        service.SetConfiguration(true, ApplicationUpdateChannel.Stable);
+        var stable = Assert.Single(runs);
+        Assert.False(stable.IsCancellationRequested);
 
-            service.SetConfiguration(enabled: true, channel: ApplicationUpdateChannel.Preview);
+        service.SetConfiguration(true, ApplicationUpdateChannel.Preview);
+        Assert.True(stable.IsCancellationRequested);
+        var preview = Assert.Single(runs.Skip(1));
+        Assert.False(preview.IsCancellationRequested);
 
-            var previewRun = await startedRuns.Reader.ReadAsync(timeout.Token);
-            Assert.True(stableRun.IsCancellationRequested);
-            Assert.False(previewRun.IsCancellationRequested);
-        }
-        finally
-        {
-            service.Dispose();
-            File.Delete(logPath);
-        }
+        service.SetConfiguration(false, ApplicationUpdateChannel.Preview);
+        service.SetConfiguration(false, ApplicationUpdateChannel.Stable);
+        Assert.True(preview.IsCancellationRequested);
+        Assert.Equal(2, runs.Count);
+
+        service.SetConfiguration(true, ApplicationUpdateChannel.Stable);
+        var resumed = Assert.Single(runs.Skip(2));
+        Assert.False(resumed.IsCancellationRequested);
+        service.Dispose();
+        Assert.True(resumed.IsCancellationRequested);
     }
+#endif
 
     [Fact]
-    public async Task PackageManaged_StartDoesNotRunVelopackLoop()
+    public async Task PackageManaged_NeverChecksGitHubEvenAfterChangingSettings()
     {
-        var loopStarted = new TaskCompletionSource(
-            TaskCreationOptions.RunContinuationsAsynchronously);
-        var logPath = Path.Combine(
-            Path.GetTempPath(),
-            $"routertray-update-test-{Guid.NewGuid():N}.log");
-        using var logger = new FileLogger(logPath);
+#if MICROSOFT_STORE
+        // Even an unregistered Store layout must enforce package-managed updates.
+        Assert.True(AppInstallation.UsesPackageManagedUpdates);
+        const bool packageManaged = false;
+#else
+        const bool packageManaged = true;
+#endif
+        var started = false;
+        using var logger = new FileLogger(_logPath);
         using var service = new AppUpdateService(
-            logger,
-            _ => { },
-            enabled: true,
-            channel: ApplicationUpdateChannel.Stable,
+            logger, _ => throw new InvalidOperationException("Unexpected update"),
+            enabled: true, ApplicationUpdateChannel.Stable,
             _ =>
             {
-                loopStarted.TrySetResult();
+                started = true;
                 return Task.CompletedTask;
             },
-            packageManaged: true);
+            packageManaged);
 
-        try
-        {
-            service.Start();
-            var result = await service.CheckNowAsync(
-                ApplicationUpdateChannel.Stable,
-                CancellationToken.None);
+        service.Start();
+        service.SetConfiguration(false, ApplicationUpdateChannel.Stable);
+        service.SetConfiguration(true, ApplicationUpdateChannel.Preview);
+        var result = await service.CheckNowAsync(ApplicationUpdateChannel.Preview, CancellationToken.None);
 
-            Assert.Equal(ApplicationUpdateCheckResult.ManagedByPackage, result);
-            Assert.False(loopStarted.Task.IsCompleted);
-        }
-        finally
-        {
-            service.Dispose();
-            File.Delete(logPath);
-        }
+        Assert.Equal(ApplicationUpdateCheckResult.ManagedByPackage, result);
+        Assert.False(started);
     }
 }

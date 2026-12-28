@@ -1,24 +1,59 @@
-using System.Net.Sockets;
+using System.Net;
 
 namespace RouterTray.Tests;
 
 public sealed class RouterEndpointTests
 {
-    [Fact]
-    public void NormalizeConfiguredUrl_PreservesHostPortAndPath()
+    [Theory]
+    [InlineData("https://router.example", true, "https://router.example/administrator/tokens")]
+    [InlineData("http://192.168.10.1", false, "http://192.168.10.1/administrator/users/user")]
+    [InlineData("https://router.example:8443/home", false, "https://router.example:8443/home/administrator/users/user")]
+    [InlineData("https://router.example:8443/home", true, "https://router.example:8443/home/administrator/tokens")]
+    public void GetAccountPage_OpensTheMatchingWebInterfaceRoute(
+        string router, bool token, string expected)
     {
-        var normalized = RouterEndpoint.NormalizeConfiguredUrl(
-            "https://router.example:8443/custom/api");
+        var address = RouterEndpoint.GetConfiguredUri(router);
 
-        Assert.Equal("https://router.example:8443/custom/api/", normalized);
+        var mode = token ? RouterAuthMode.AccessToken : RouterAuthMode.Password;
+        Assert.Equal(expected, RouterEndpoint.GetAccountPage(address, mode)?.AbsoluteUri);
     }
 
-    [Fact]
-    public void NormalizeConfiguredUrl_AddsSlashToRootUrl()
+    [Theory]
+    [InlineData(null, false)]
+    [InlineData("file:///router", false)]
+    [InlineData("https://user@router.example/", false)]
+    [InlineData("https://@router.example/", true)]
+    [InlineData("https://router.example:0/", true)]
+    [InlineData("https://router.example/?token=example", true)]
+    [InlineData("http://192.168.10.1/", true)]
+    public void GetAccountPage_RejectsMissingOrUnsuitableEndpoint(string? router, bool token)
     {
-        Assert.Equal(
-            "https://router.example/",
-            RouterEndpoint.NormalizeConfiguredUrl("https://router.example"));
+        var mode = token ? RouterAuthMode.AccessToken : RouterAuthMode.Password;
+        Assert.Null(RouterEndpoint.GetAccountPage(router is null ? null : new Uri(router), mode));
+    }
+
+    [Theory]
+    [InlineData(null, true, false)]
+    [InlineData("  ", true, false)]
+    [InlineData("http://192.168.1.1/", true, false)]
+    [InlineData(" https://router.example:8443/api ", true, true)]
+    [InlineData("https://router.example:0", false, false)]
+    [InlineData("https://router.example/?token=secret", false, false)]
+    [InlineData("router.example", false, false)]
+    public void IsValidForAuthMode_RequiresExplicitHttpsOnlyForTokens(
+        string? url, bool passwordAllowed, bool tokenAllowed)
+    {
+        Assert.Equal(passwordAllowed, RouterEndpoint.IsValidForAuthMode(url, RouterAuthMode.Password));
+        Assert.Equal(tokenAllowed, RouterEndpoint.IsValidForAuthMode(url, RouterAuthMode.AccessToken));
+    }
+
+    [Theory]
+    [InlineData("https://router.example", "https://router.example/")]
+    [InlineData(" https://router.example:8443/custom/api ", "https://router.example:8443/custom/api/")]
+    [InlineData("https://router.example/api/", "https://router.example/api/")]
+    public void NormalizeConfiguredUrl_PreservesHostPortAndPathWithTrailingSlash(string input, string expected)
+    {
+        Assert.Equal(expected, RouterEndpoint.NormalizeConfiguredUrl(input));
     }
 
     [Theory]
@@ -63,19 +98,14 @@ public sealed class RouterEndpointTests
     }
 
     [Theory]
-    [InlineData("192.168.1.1", AddressFamily.InterNetwork)]
-    [InlineData("fe80::1", AddressFamily.InterNetworkV6)]
-    [InlineData("fe80::1%12", AddressFamily.InterNetworkV6)]
-    public void CreateGatewayUri_HandlesIpv4AndIpv6(string gateway, AddressFamily family)
+    [InlineData("192.168.1.1")]
+    [InlineData("fe80::1")]
+    [InlineData("fe80::1%12")]
+    public void CreateGatewayUri_PreservesGatewayAddressIncludingIpv6Scope(string gateway)
     {
         var result = RouterEndpoint.CreateGatewayUri(gateway);
 
         Assert.Equal(Uri.UriSchemeHttp, result.Scheme);
-        Assert.True(System.Net.IPAddress.TryParse(result.DnsSafeHost, out var address));
-        Assert.Equal(family, address.AddressFamily);
-        if (family == AddressFamily.InterNetworkV6)
-        {
-            Assert.StartsWith("http://[", result.OriginalString, StringComparison.Ordinal);
-        }
+        Assert.Equal(IPAddress.Parse(gateway), IPAddress.Parse(result.DnsSafeHost));
     }
 }

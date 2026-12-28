@@ -8,6 +8,9 @@
     <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
     <Nullable>enable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
+    <WindowsPackageType>None</WindowsPackageType>
+    <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
+    <RuntimeIdentifier Condition="'$(RuntimeIdentifier)' == ''">$(NETCoreSdkRuntimeIdentifier)</RuntimeIdentifier>
     <ImplicitUsings>enable</ImplicitUsings>
     <PublishSingleFile>false</PublishSingleFile>
     <SelfContained>false</SelfContained>
@@ -18,6 +21,17 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Resources\favicon.ico" LogicalName="RouterTray.favicon.ico" />
+    <EmbeddedResource Include="Resources\NewYear.ico" LogicalName="RouterTray.NewYear.ico" />
+    <Page Remove="TrayMenu.xaml" />
+    <EmbeddedResource Include="TrayMenu.xaml" LogicalName="RouterTray.TrayMenu.xaml" />
+    <Page Remove="PolicyMenuItem.xaml" />
+    <EmbeddedResource Include="PolicyMenuItem.xaml" LogicalName="RouterTray.PolicyMenuItem.xaml" />
+    <Page Remove="Settings.xaml" />
+    <EmbeddedResource Include="Settings.xaml" LogicalName="RouterTray.Settings.xaml" />
+    <Page Remove="Setup*.xaml" />
+    <EmbeddedResource Include="Setup*.xaml" LogicalName="RouterTray.%(Filename)%(Extension)" />
+    <Page Remove="About.xaml" />
+    <EmbeddedResource Include="About.xaml" LogicalName="RouterTray.About.xaml" />
     <None Update="appsettings.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
@@ -39,6 +53,7 @@
 
   <ItemGroup>
     <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.2" />
     <PackageReference Include="Velopack" Version="1.2.0" Condition="'$(StoreBuild)' != 'true'" />
   </ItemGroup>
 

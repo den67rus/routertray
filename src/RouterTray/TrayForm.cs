@@ -1,17 +1,13 @@
 using System.Net.Http;
 using System.Net.NetworkInformation;
-using System.Drawing.Imaging;
-using System.Runtime.InteropServices;
 
 namespace RouterTray;
 
-internal sealed class TrayForm : Form
+internal sealed partial class TrayForm : Form
 {
     private const string DefaultPolicyId = "default";
     private const int NetworkProfileRefreshAttempts = 6;
     private const int NetworkProfileStableSamples = 2;
-    private const float InactiveIconGrayscaleWeight = 0.55f;
-    private const float InactiveIconBrightness = 1f - InactiveIconGrayscaleWeight;
     private static readonly TimeSpan NetworkChangeDebounce = TimeSpan.FromMilliseconds(750);
     private static readonly TimeSpan NetworkProfileRefreshDelay = TimeSpan.FromMilliseconds(500);
 
@@ -21,20 +17,21 @@ internal sealed class TrayForm : Form
     private readonly NetworkInterfaceService _interfaceService;
     private readonly AutoStartService _autoStartService;
     private readonly AppUpdateService _updateService;
-    private readonly ContextMenuStrip _menu;
     private readonly NotifyIcon _notifyIcon;
-    private readonly ToolStripMenuItem _profilesMenu;
-    private readonly ToolStripMenuItem _interfacesMenu;
-    private readonly ToolStripMenuItem _policiesMenu;
-    private readonly NativePolicyMenu _nativePolicyMenu;
+    private readonly TrayXamlRuntime _xaml;
+    private readonly TrayFlyout _flyout;
+    private InterfaceSnapshot? _menuInterfaces;
+    private bool _interfaceError;
+    private bool _interfaceRefreshPending;
+    private bool _applyingProfile;
+    private readonly PolicyFlyout _policyFlyout;
     private readonly SemaphoreSlim _interfaceLoadLock = new(1, 1);
     private readonly SemaphoreSlim _policyLoadLock = new(1, 1);
     private readonly SemaphoreSlim _routerOperationLock = new(1, 1);
     private readonly CancellationTokenSource _lifetimeCts = new();
     private CancellationTokenSource _connectionCts = new();
-    private readonly Icon _icon;
-    private readonly Icon _inactiveIcon;
-    private readonly bool _ownsIcon;
+    private readonly TrayIcons _trayIcons = new();
+    private readonly System.Windows.Forms.Timer _trayIconTimer = new();
     private readonly bool _usesPackageManagedUpdates;
 
     private KeeneticClient? _client;
@@ -56,7 +53,7 @@ internal sealed class TrayForm : Form
     private bool _shutdownComplete;
     private bool _resourcesDisposed;
 
-    public TrayForm(AppSettings settings, string settingsPath, FileLogger logger)
+    public TrayForm(AppSettings settings, string settingsPath, FileLogger logger, TrayXamlRuntime xaml)
     {
         _settings = settings;
         _settingsPath = settingsPath;
@@ -78,43 +75,13 @@ internal sealed class TrayForm : Form
         WindowState = FormWindowState.Minimized;
         FormBorderStyle = FormBorderStyle.FixedToolWindow;
 
-        _menu = new ContextMenuStrip();
+        _xaml = xaml;
+        _flyout = new TrayFlyout(_xaml);
+        _flyout.Invoked += OnTrayItemInvoked;
+        _flyout.Expanded += OnSectionExpanded;
+        _policyFlyout = new PolicyFlyout(_xaml);
+        _policyFlyout.Invoked += OnTrayItemInvoked;
 
-        _profilesMenu = new ToolStripMenuItem(UiText.MenuProfiles);
-        _profilesMenu.DropDownOpening += OnProfilesDropDownOpening;
-        _profilesMenu.DropDownItems.Add(new ToolStripMenuItem(UiText.Loading) { Enabled = false });
-
-        _interfacesMenu = new ToolStripMenuItem(UiText.MenuInterfaces);
-        _interfacesMenu.DropDownOpening += OnInterfacesDropDownOpening;
-        _interfacesMenu.DropDownItems.Add(new ToolStripMenuItem(UiText.Loading) { Enabled = false });
-
-        _policiesMenu = new ToolStripMenuItem(UiText.MenuPolicies);
-        _policiesMenu.DropDownOpening += OnPoliciesDropDownOpening;
-        _nativePolicyMenu = new NativePolicyMenu();
-        _nativePolicyMenu.Update(_policyCache.Current);
-        PopulatePoliciesMenu(_policyCache.Current);
-
-        var settingsMenu = new ToolStripMenuItem(UiText.MenuSettings);
-        settingsMenu.Click += OnSettingsMenuClick;
-
-        var aboutMenu = new ToolStripMenuItem(UiText.MenuAbout);
-        aboutMenu.Click += (_, _) => ShowAbout();
-
-        var exitMenu = new ToolStripMenuItem(UiText.MenuExit);
-        exitMenu.Click += (_, _) => Close();
-
-        _menu.Items.Add(_profilesMenu);
-        _menu.Items.Add(_interfacesMenu);
-        _menu.Items.Add(_policiesMenu);
-        _menu.Items.Add(settingsMenu);
-        _menu.Items.Add(aboutMenu);
-        _menu.Items.Add(new ToolStripSeparator());
-        _menu.Items.Add(exitMenu);
-
-        _icon = AppIconProvider.CreateIcon();
-        _ownsIcon = true;
-
-        _inactiveIcon = CreateInactiveIcon(_icon);
         if (!_settings.AutomaticProfileSelection)
         {
             _activeProfileId = _settings.SelectedProfile?.Id;
@@ -122,14 +89,12 @@ internal sealed class TrayForm : Form
 
         _policyCache.Activate(_activeProfileId);
 
-        _notifyIcon = new NotifyIcon
-        {
-            Icon = _activeProfileId is null ? _inactiveIcon : _icon,
-            Visible = true,
-            Text = UiText.AppName,
-            ContextMenuStrip = _menu
-        };
+        _notifyIcon = new NotifyIcon { Text = UiText.AppName };
         _notifyIcon.MouseClick += OnNotifyIconMouseClick;
+        _trayIconTimer.Tick += (_, _) => RefreshTrayIcon();
+        RefreshTrayIcon();
+        _trayIconTimer.Start();
+        _notifyIcon.Visible = true;
 
         FormClosing += OnFormClosing;
         NetworkChange.NetworkAddressChanged += OnNetworkAddressChanged;
@@ -151,7 +116,7 @@ internal sealed class TrayForm : Form
                 ct: _lifetimeCts.Token);
             if (resolution is not null)
             {
-                SetActiveProfile(resolution.Profile, showNotification: false);
+                SetActiveProfile(resolution.Profile);
                 StartPolicyRefresh(showFailureNotification: false);
             }
         }
@@ -172,6 +137,9 @@ internal sealed class TrayForm : Form
         }
 
         _isShuttingDown = true;
+        _policyFlyout.Dismiss();
+        _flyout.Dismiss();
+        _trayIconTimer.Stop();
         _notifyIcon.Visible = false;
         _updateService.Dispose();
         _lifetimeCts.Cancel();
@@ -209,103 +177,89 @@ internal sealed class TrayForm : Form
         _interfaceLoadLock.Release();
     }
 
-    private async void OnProfilesDropDownOpening(object? sender, EventArgs e)
+    private TrayMenuState MenuState => new(
+        _settings, _activeProfileId, _menuInterfaces, _interfaceError, _policyCache.Current, _applyingProfile, _devices);
+
+    private void RefreshFlyout()
     {
-        SetProfilesLoading();
+        if (!_isShuttingDown && _flyout.Visible)
+        {
+            _flyout.RefreshState(MenuState);
+        }
+    }
+
+    private void OnSectionExpanded(TrayCommand section)
+    {
+        if (section == TrayCommand.Policies)
+        {
+            StartPolicyRefresh(showFailureNotification: true);
+        }
+        else
+        {
+            _ = RefreshInterfacesAsync();
+        }
+    }
+
+    private async void OnTrayItemInvoked(TrayItem item)
+    {
+        if (_isShuttingDown || (_applyingProfile && !item.IsFooter))
+        {
+            return;
+        }
+
         try
         {
-            var changed = await RefreshActiveProfileAsync(
-                showNotification: false,
-                _lifetimeCts.Token);
-            if (changed)
+            switch (item.Command)
             {
-                await ResetRouterClientAsync();
-                StartPolicyRefresh(showFailureNotification: false);
+                case TrayCommand.AllDevices or TrayCommand.Device or TrayCommand.RefreshDevices:
+                    await RefreshDevicesAsync();
+                    break;
+                case TrayCommand.Pin or TrayCommand.Unpin:
+                    SaveDevicePin(item);
+                    break;
+                case TrayCommand.DevicePolicy:
+                    await ApplyDevicePolicyAsync(item);
+                    break;
+                case TrayCommand.Profile:
+                case TrayCommand.AutomaticProfile:
+                    var candidate = MenuState.SelectProfile(item);
+                    if (candidate != null && (candidate.AutomaticProfileSelection != _settings.AutomaticProfileSelection ||
+                        candidate.SelectedProfileId != _settings.SelectedProfileId))
+                    {
+                        await ApplyProfileSelectionAsync(candidate);
+                        if (_flyout.Visible)
+                        {
+                            await RefreshInterfacesAsync();
+                        }
+                    }
+                    break;
+                case TrayCommand.Interface:
+                    await SelectInterfaceAsync(item.Id!);
+                    break;
+                case TrayCommand.DefaultPolicy:
+                    await ClearPolicyAsync();
+                    break;
+                case TrayCommand.Policy:
+                    await ApplyPolicyAsync(item.Id!, item.Text);
+                    break;
+                case TrayCommand.Settings:
+                    await ShowSettingsAsync();
+                    break;
+                case TrayCommand.About:
+                    ShowAbout();
+                    break;
+                case TrayCommand.Exit:
+                    BeginInvoke(Close);
+                    break;
             }
-
-            PopulateProfilesMenu();
         }
         catch (OperationCanceledException) when (_isShuttingDown)
         {
         }
         catch (Exception ex)
         {
-            _logger.Error("Failed to refresh router profiles.", ex);
-            PopulateProfilesMenu();
+            HandleException(UiText.AppName, ex);
         }
-    }
-
-    private void SetProfilesLoading()
-    {
-        _profilesMenu.DropDownItems.Clear();
-        _profilesMenu.DropDownItems.Add(new ToolStripMenuItem(UiText.Loading) { Enabled = false });
-    }
-
-    private void PopulateProfilesMenu()
-    {
-        _profilesMenu.DropDownItems.Clear();
-
-        var activeProfile = _settings.FindProfile(_activeProfileId);
-        _profilesMenu.DropDownItems.Add(new ToolStripMenuItem(
-            activeProfile is null ? UiText.ProfilesNoneActive : UiText.ProfilesActive(activeProfile.Name))
-        {
-            Enabled = false
-        });
-        _profilesMenu.DropDownItems.Add(new ToolStripSeparator());
-
-        var automaticItem = new ToolStripMenuItem(UiText.ProfilesAutomatic)
-        {
-            Checked = _settings.AutomaticProfileSelection
-        };
-        automaticItem.Click += OnAutomaticProfileClick;
-        _profilesMenu.DropDownItems.Add(automaticItem);
-        _profilesMenu.DropDownItems.Add(new ToolStripSeparator());
-
-        foreach (var profile in _settings.Profiles)
-        {
-            var item = new ToolStripMenuItem(profile.Name)
-            {
-                Checked = string.Equals(
-                    profile.Id,
-                    _activeProfileId,
-                    StringComparison.OrdinalIgnoreCase),
-                Tag = profile.Id
-            };
-            item.Click += OnProfileItemClick;
-            _profilesMenu.DropDownItems.Add(item);
-        }
-    }
-
-    private async void OnAutomaticProfileClick(object? sender, EventArgs e)
-    {
-        if (_settings.AutomaticProfileSelection)
-        {
-            return;
-        }
-
-        var candidate = _settings.Clone();
-        candidate.AutomaticProfileSelection = true;
-        await ApplyProfileSelectionAsync(candidate);
-    }
-
-    private async void OnProfileItemClick(object? sender, EventArgs e)
-    {
-        if (sender is not ToolStripMenuItem { Tag: string profileId } ||
-            _settings.FindProfile(profileId) is null)
-        {
-            return;
-        }
-
-        if (!_settings.AutomaticProfileSelection &&
-            string.Equals(_settings.SelectedProfileId, profileId, StringComparison.OrdinalIgnoreCase))
-        {
-            return;
-        }
-
-        var candidate = _settings.Clone();
-        candidate.AutomaticProfileSelection = false;
-        candidate.SelectedProfileId = profileId;
-        await ApplyProfileSelectionAsync(candidate);
     }
 
     private async Task ApplyProfileSelectionAsync(AppSettings candidate)
@@ -317,16 +271,19 @@ internal sealed class TrayForm : Form
         catch (Exception ex)
         {
             _logger.Error("Failed to save router profile selection.", ex);
+            RefreshFlyout();
             ShowBalloon(UiText.MenuProfiles, UiText.SettingsSaveFailedMessage, ToolTipIcon.Error);
             return;
         }
 
         _settings = candidate;
         MarkPolicyCacheStale();
+        _applyingProfile = true;
         try
         {
+            RefreshFlyout();
             await ResetRouterClientAsync();
-            await RefreshActiveProfileAsync(showNotification: true, _lifetimeCts.Token);
+            await RefreshActiveProfileAsync(_lifetimeCts.Token);
             StartPolicyRefresh(showFailureNotification: false);
             _logger.Info(_settings.AutomaticProfileSelection
                 ? "Automatic router profile selection enabled."
@@ -340,13 +297,18 @@ internal sealed class TrayForm : Form
             _logger.Error("Failed to apply router profile selection.", ex);
             HandleException(UiText.MenuProfiles, ex);
         }
+        finally
+        {
+            _applyingProfile = false;
+            RefreshFlyout();
+        }
     }
 
-    private async Task<bool> RefreshActiveProfileAsync(bool showNotification, CancellationToken ct)
+    private async Task RefreshActiveProfileAsync(CancellationToken ct)
     {
         var snapshot = await _interfaceService.GetSnapshotAsync(ct: ct);
         var resolution = ResolveProfile(snapshot);
-        return SetActiveProfile(resolution.Profile, showNotification);
+        SetActiveProfile(resolution.Profile);
     }
 
     private async Task<bool> RefreshActiveProfileAfterNetworkChangeAsync(
@@ -365,7 +327,7 @@ internal sealed class TrayForm : Form
             return false;
         }
 
-        SetActiveProfile(resolution.Profile, showNotification: false);
+        SetActiveProfile(resolution.Profile);
         if (resolution.Profile is null)
         {
             _logger.Info(
@@ -421,7 +383,7 @@ internal sealed class TrayForm : Form
             ct);
     }
 
-    private bool SetActiveProfile(RouterProfile? profile, bool showNotification)
+    private bool SetActiveProfile(RouterProfile? profile)
     {
         var profileId = profile?.Id;
         var changed = !string.Equals(
@@ -429,7 +391,7 @@ internal sealed class TrayForm : Form
             profileId,
             StringComparison.OrdinalIgnoreCase);
         _activeProfileId = profileId;
-        _notifyIcon.Icon = profile is null ? _inactiveIcon : _icon;
+        RefreshTrayIcon();
 
         var notifyText = profile is null
             ? UiText.AppName
@@ -442,6 +404,7 @@ internal sealed class TrayForm : Form
         }
 
         ActivatePolicyCache(profileId);
+        RefreshFlyout();
 
         if (profile is null)
         {
@@ -450,122 +413,80 @@ internal sealed class TrayForm : Form
         else
         {
             _logger.Info($"Active router profile changed to {profile.Name} ({profile.Id}).");
-            if (showNotification)
-            {
-                ShowBalloon(
-                    UiText.MenuProfiles,
-                    UiText.ProfileChangedMessage(profile.Name),
-                    ToolTipIcon.Info);
-            }
         }
 
         return true;
     }
 
-    private static Icon CreateInactiveIcon(Icon source)
+    private void RefreshTrayIcon()
     {
-        using var sourceBitmap = source.ToBitmap();
-        using var grayscaleBitmap = new Bitmap(sourceBitmap.Width, sourceBitmap.Height);
-        using var graphics = Graphics.FromImage(grayscaleBitmap);
-        using var imageAttributes = new ImageAttributes();
-        var grayscaleMatrix = new ColorMatrix(
-            new[]
-            {
-                new[]
-                {
-                    0.299f * InactiveIconGrayscaleWeight,
-                    0.299f * InactiveIconGrayscaleWeight,
-                    0.299f * InactiveIconGrayscaleWeight,
-                    0f,
-                    0f
-                },
-                new[]
-                {
-                    0.587f * InactiveIconGrayscaleWeight,
-                    0.587f * InactiveIconGrayscaleWeight,
-                    0.587f * InactiveIconGrayscaleWeight,
-                    0f,
-                    0f
-                },
-                new[]
-                {
-                    0.114f * InactiveIconGrayscaleWeight,
-                    0.114f * InactiveIconGrayscaleWeight,
-                    0.114f * InactiveIconGrayscaleWeight,
-                    0f,
-                    0f
-                },
-                new[] { 0f, 0f, 0f, 1f, 0f },
-                new[]
-                {
-                    InactiveIconBrightness,
-                    InactiveIconBrightness,
-                    InactiveIconBrightness,
-                    0f,
-                    1f
-                }
-            });
-
-        imageAttributes.SetColorMatrix(grayscaleMatrix);
-        graphics.DrawImage(
-            sourceBitmap,
-            new Rectangle(0, 0, grayscaleBitmap.Width, grayscaleBitmap.Height),
-            0,
-            0,
-            sourceBitmap.Width,
-            sourceBitmap.Height,
-            GraphicsUnit.Pixel,
-            imageAttributes);
-
-        var iconHandle = grayscaleBitmap.GetHicon();
-        try
-        {
-            using var temporaryIcon = Icon.FromHandle(iconHandle);
-            return (Icon)temporaryIcon.Clone();
-        }
-        finally
-        {
-            _ = DestroyIcon(iconHandle);
-        }
+        var now = DateTime.Now;
+        _notifyIcon.Icon = _trayIcons.Get(now, _activeProfileId is not null);
+        _trayIconTimer.Interval = (int)Math.Ceiling((TimeSpan.FromDays(1) - now.TimeOfDay).TotalMilliseconds);
     }
 
-    [DllImport("user32.dll", SetLastError = true)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool DestroyIcon(IntPtr iconHandle);
-
-    private async void OnInterfacesDropDownOpening(object? sender, EventArgs e)
+    protected override void WndProc(ref Message m)
     {
-        await RefreshInterfacesAsync();
+        const int timeChange = 0x001E, powerBroadcast = 0x0218, resumeAutomatic = 0x12;
+        base.WndProc(ref m);
+
+        // Sleep or a clock adjustment can move us past a local midnight.
+        if ((m.Msg == timeChange || (m.Msg == powerBroadcast && m.WParam == resumeAutomatic)) &&
+            _trayIconTimer.Enabled)
+        {
+            RefreshTrayIcon();
+        }
     }
 
     private async Task RefreshInterfacesAsync()
     {
-        try
-        {
-            if (!await _interfaceLoadLock.WaitAsync(0, _lifetimeCts.Token))
-            {
-                return;
-            }
-        }
-        catch (OperationCanceledException) when (_isShuttingDown)
+        if (_isShuttingDown || _applyingProfile)
         {
             return;
         }
 
+        if (!_interfaceLoadLock.Wait(0))
+        {
+            _interfaceRefreshPending = true;
+            return;
+        }
+
+        var settings = _settings;
+        var version = Interlocked.Read(ref _networkChangeVersion);
+        bool Current() => !_isShuttingDown && settings == _settings &&
+                          version == Interlocked.Read(ref _networkChangeVersion);
         try
         {
-            SetInterfacesLoading();
-            var selectionSnapshot = await _interfaceService.GetSnapshotAsync(ct: _lifetimeCts.Token);
-            var resolution = ResolveProfile(selectionSnapshot);
-            var profileChanged = SetActiveProfile(resolution.Profile, showNotification: false);
-            var snapshot = await GetProfileSnapshotAsync(
-                resolution,
-                selectionSnapshot,
-                _lifetimeCts.Token);
-            PopulateInterfacesMenu(snapshot, resolution.Profile);
-            if (profileChanged)
+            var token = _lifetimeCts.Token;
+            var selection = await _interfaceService.GetSnapshotAsync(ct: token);
+            if (!Current())
             {
+                return;
+            }
+
+            var resolution = ResolveProfile(selection);
+            var snapshot = await GetProfileSnapshotAsync(resolution, selection, token);
+            if (!Current())
+            {
+                return;
+            }
+
+            if (SetActiveProfile(resolution.Profile))
+            {
+                await ResetRouterClientAsync();
+                if (!Current())
+                {
+                    return;
+                }
                 StartPolicyRefresh(showFailureNotification: false);
+            }
+
+            _menuInterfaces = snapshot;
+            _interfaceError = false;
+            RefreshFlyout();
+            if (_flyout.Visible && _devices == null && NeedsDevices())
+            {
+                _ = RefreshDevicesAsync();
             }
         }
         catch (OperationCanceledException) when (_isShuttingDown)
@@ -573,82 +494,35 @@ internal sealed class TrayForm : Form
         }
         catch (Exception ex)
         {
-            SetInterfacesError();
             _logger.Error("Failed to load interfaces.", ex);
-            ShowBalloon(UiText.MenuInterfaces, UiText.InterfacesLoadFailedMessage, ToolTipIcon.Error);
+            if (Current())
+            {
+                _menuInterfaces = null;
+                _interfaceError = true;
+                RefreshFlyout();
+            }
         }
         finally
         {
             _interfaceLoadLock.Release();
-        }
-    }
-
-    private void SetInterfacesLoading()
-    {
-        _interfacesMenu.DropDownItems.Clear();
-        _interfacesMenu.DropDownItems.Add(new ToolStripMenuItem(UiText.Loading) { Enabled = false });
-    }
-
-    private void SetInterfacesError()
-    {
-        _interfacesMenu.DropDownItems.Clear();
-        _interfacesMenu.DropDownItems.Add(
-            new ToolStripMenuItem(UiText.InterfacesLoadFailedMenu) { Enabled = false });
-    }
-
-    private void PopulateInterfacesMenu(InterfaceSnapshot snapshot, RouterProfile? profile)
-    {
-        _interfacesMenu.DropDownItems.Clear();
-
-        var automaticItem = new ToolStripMenuItem(UiText.InterfacesAutomatic)
-        {
-            Checked = profile is not null && string.IsNullOrWhiteSpace(profile.PreferredInterfaceId),
-            Tag = string.Empty
-        };
-        automaticItem.Click += OnInterfaceItemClick;
-        _interfacesMenu.DropDownItems.Add(automaticItem);
-
-        if (snapshot.Interfaces.Count == 0)
-        {
-            _interfacesMenu.DropDownItems.Add(
-                new ToolStripMenuItem(UiText.InterfacesNone) { Enabled = false });
-            return;
-        }
-
-        _interfacesMenu.DropDownItems.Add(new ToolStripSeparator());
-        foreach (var netInterface in snapshot.Interfaces)
-        {
-            var label = $"{netInterface.Name} ({netInterface.MacAddress})";
-            var item = new ToolStripMenuItem(label)
+            if (_interfaceRefreshPending)
             {
-                Checked = netInterface.IsPreferred ||
-                          (profile is not null &&
-                           string.IsNullOrWhiteSpace(profile.PreferredInterfaceId) &&
-                           netInterface.IsActive),
-                Enabled = netInterface.IsUp && profile is not null,
-                Tag = netInterface.Id
-            };
-            item.Click += OnInterfaceItemClick;
-            _interfacesMenu.DropDownItems.Add(item);
+                _interfaceRefreshPending = false;
+                if (_flyout.Visible && !_isShuttingDown)
+                {
+                    _ = RefreshInterfacesAsync();
+                }
+            }
         }
-    }
-
-    private async void OnInterfaceItemClick(object? sender, EventArgs e)
-    {
-        if (sender is not ToolStripMenuItem item || item.Tag is not string interfaceId)
-        {
-            return;
-        }
-
-        await SelectInterfaceAsync(interfaceId);
     }
 
     private async Task SelectInterfaceAsync(string interfaceId)
     {
+        var selectedProfileId = _activeProfileId;
         var selectionSnapshot = await _interfaceService.GetSnapshotAsync(ct: _lifetimeCts.Token);
         var resolution = ResolveProfile(selectionSnapshot);
         var profile = resolution.Profile;
-        if (profile is null)
+        if (profile is null || !string.Equals(profile.Id, selectedProfileId, StringComparison.OrdinalIgnoreCase))
         {
             ShowBalloon(
                 UiText.MenuProfiles,
@@ -701,50 +575,54 @@ internal sealed class TrayForm : Form
             : $"Preferred network interface changed to {interfaceId}.");
     }
 
-    private void OnPoliciesDropDownOpening(object? sender, EventArgs e)
-    {
-        StartPolicyRefresh(showFailureNotification: true);
-    }
-
     private async void OnNotifyIconMouseClick(object? sender, MouseEventArgs e)
     {
-        if (e.Button != MouseButtons.Left ||
-            _activeProfileId is null ||
-            _isShuttingDown ||
-            _nativePolicyMenu.IsOpen)
+        if (_isShuttingDown)
         {
             return;
         }
 
-        // Queue the router I/O first, but never await it on the click path.
-        // TrackPopupMenuEx therefore opens from the cache while the request is
-        // already running on a worker thread.
-        StartPolicyRefresh(showFailureNotification: true);
+        var anchor = Cursor.Position;
+        if (e.Button == MouseButtons.Right)
+        {
+            if (_flyout.ConsumeDismissClick(anchor)) return;
+            try
+            {
+                _policyFlyout.Dismiss();
+                // Don't reuse a discovery list from an earlier visit to "All devices".
+                if (_devices is { ApplyingMac: null, Loading: false } &&
+                    _settings.FindProfile(_activeProfileId)?.PinnedDevices.Count is not > 0) _devices = null;
+                _flyout.Open(anchor, MenuState);
+                if (NeedsDevices()) _ = RefreshDevicesAsync();
+                await RefreshInterfacesAsync();
+            }
+            catch (Exception ex)
+            {
+                _flyout.Dismiss();
+                HandleException(UiText.AppName, ex);
+            }
+            return;
+        }
 
-        NativePolicyMenuSelection? selection;
+        if (e.Button != MouseButtons.Left || _activeProfileId is null || _applyingProfile)
+        {
+            return;
+        }
+
+        if (_policyFlyout.ConsumeDismissClick(anchor)) return;
+
+        _flyout.Dismiss();
         try
         {
-            selection = _nativePolicyMenu.Show(Handle, Cursor.Position, _policyCache.Current);
+            // Start router I/O in the background and show the cached choices immediately.
+            StartPolicyRefresh(showFailureNotification: true);
+            _policyFlyout.Open(anchor, MenuState);
         }
         catch (Exception ex)
         {
-            _logger.Error("Failed to show the native policy menu.", ex);
+            _policyFlyout.Dismiss();
+            _logger.Error("Failed to show the policy flyout.", ex);
             HandleException(UiText.MenuPolicies, ex);
-            return;
-        }
-
-        if (selection is null)
-        {
-            return;
-        }
-
-        if (selection.IsDefault)
-        {
-            await ClearPolicyAsync();
-        }
-        else if (selection.PolicyId is not null)
-        {
-            await ApplyPolicyAsync(selection.PolicyId, selection.DisplayName);
         }
     }
 
@@ -776,7 +654,7 @@ internal sealed class TrayForm : Form
         _policyRefreshRunningGeneration = generation;
         var activeProfileId = _activeProfileId;
         var refreshTask = Task.Run(
-            () => LoadPolicyRefreshResultAsync(_lifetimeCts.Token),
+            () => LoadPolicyRefreshResultAsync(activeProfileId, _lifetimeCts.Token),
             CancellationToken.None);
         _ = ObservePolicyRefreshAsync(
             refreshTask,
@@ -784,7 +662,7 @@ internal sealed class TrayForm : Form
             activeProfileId);
     }
 
-    private Task<PolicyRefreshResult> LoadPolicyRefreshResultAsync(CancellationToken ct)
+    private Task<PolicyRefreshResult> LoadPolicyRefreshResultAsync(string profileId, CancellationToken ct)
     {
         return WithRouterClientAsync(async (client, mac, requestCt) =>
         {
@@ -809,7 +687,7 @@ internal sealed class TrayForm : Form
 
             var policies = await client.GetPoliciesAsync(requestCt).ConfigureAwait(false);
             return new PolicyRefreshResult(policies, currentPolicy);
-        }, ct, updateActiveProfile: false);
+        }, ct, profileId, updateActiveProfile: false);
     }
 
     private async Task ObservePolicyRefreshAsync(
@@ -891,7 +769,11 @@ internal sealed class TrayForm : Form
 
     private void MarkPolicyCacheStale()
     {
+        _policyFlyout.Dismiss();
         _policyCacheGeneration = unchecked(_policyCacheGeneration + 1);
+        _menuInterfaces = null;
+        _interfaceError = false;
+        _devices = null;
     }
 
     private void ActivatePolicyCache(string? profileId)
@@ -906,159 +788,79 @@ internal sealed class TrayForm : Form
         var activeSnapshot = _policyCache.Current;
         if (!previousSnapshot.ContentEquals(activeSnapshot))
         {
-            RenderPolicyCacheChange(previousSnapshot, activeSnapshot);
+            RenderPolicyCacheChange();
         }
     }
 
     private void ApplyPolicyCache(PolicyMenuSnapshot snapshot)
     {
-        var previousSnapshot = _policyCache.Current;
-        if (!_policyCache.Update(snapshot))
+        if (_policyCache.Update(snapshot))
+        {
+            RenderPolicyCacheChange();
+        }
+    }
+
+    private void RenderPolicyCacheChange()
+    {
+        _policyFlyout.RefreshState(MenuState);
+        RefreshFlyout();
+    }
+
+    private Task ClearPolicyAsync() => ApplyPolicyAsync(null, UiText.PolicyDefaultDisplay);
+
+    private async Task ApplyPolicyAsync(string? policyId, string displayName)
+    {
+        if (_activeProfileId is not { } profileId)
         {
             return;
         }
 
-        RenderPolicyCacheChange(previousSnapshot, snapshot);
-    }
-
-    private void RenderPolicyCacheChange(
-        PolicyMenuSnapshot previousSnapshot,
-        PolicyMenuSnapshot snapshot)
-    {
-        var structureUnchanged = previousSnapshot.HasSameStructure(snapshot);
-        if (structureUnchanged)
+        int generation = _policyCacheGeneration;
+        try
         {
-            UpdatePoliciesMenuChecks(snapshot);
-        }
-        else
-        {
-            PopulatePoliciesMenu(snapshot);
-        }
-
-        _nativePolicyMenu.Update(snapshot);
-    }
-
-    private void UpdatePoliciesMenuChecks(PolicyMenuSnapshot snapshot)
-    {
-        if (_policiesMenu.DropDownItems.Count == 0 ||
-            _policiesMenu.DropDownItems[0] is not ToolStripMenuItem defaultItem)
-        {
-            PopulatePoliciesMenu(snapshot);
-            return;
-        }
-
-        defaultItem.Checked = snapshot.IsDefaultSelected;
-        for (var index = 0; index < snapshot.Policies.Count; index++)
-        {
-            var menuIndex = index + 1;
-            if (menuIndex >= _policiesMenu.DropDownItems.Count ||
-                _policiesMenu.DropDownItems[menuIndex] is not ToolStripMenuItem policyItem)
+            await WithRouterClientAsync(async (client, mac, requestCt) =>
             {
-                PopulatePoliciesMenu(snapshot);
-                return;
-            }
-
-            policyItem.Checked = snapshot.Policies[index].IsSelected;
-        }
-    }
-
-    private void PopulatePoliciesMenu(PolicyMenuSnapshot snapshot)
-    {
-        _policiesMenu.DropDownItems.Clear();
-
-        var defaultItem = new ToolStripMenuItem(UiText.PolicyDefaultDisplay)
-        {
-            Checked = snapshot.IsDefaultSelected
-        };
-        defaultItem.Click += OnDefaultPolicyClick;
-        _policiesMenu.DropDownItems.Add(defaultItem);
-
-        switch (snapshot.State)
-        {
-            case PolicyMenuLoadState.Loading:
-                _policiesMenu.DropDownItems.Add(
-                    new ToolStripMenuItem(UiText.Loading) { Enabled = false });
-                break;
-            case PolicyMenuLoadState.Failed:
-                _policiesMenu.DropDownItems.Add(
-                    new ToolStripMenuItem(UiText.PoliciesLoadFailedMenu) { Enabled = false });
-                break;
-            case PolicyMenuLoadState.Loaded when snapshot.Policies.Count == 0:
-                _policiesMenu.DropDownItems.Add(
-                    new ToolStripMenuItem(UiText.PoliciesNone) { Enabled = false });
-                break;
-            case PolicyMenuLoadState.Loaded:
-                foreach (var policy in snapshot.Policies)
+                // The request may have waited behind another operation while
+                // the profile kept its ID but changed router or adapter.
+                if (!IsCurrentPolicyRefresh(generation, profileId))
                 {
-                    var item = new ToolStripMenuItem(policy.DisplayName)
-                    {
-                        Checked = policy.IsSelected,
-                        Tag = policy
-                    };
-                    item.Click += OnPolicyClick;
-                    _policiesMenu.DropDownItems.Add(item);
+                    throw new RouterConnectionChangedException();
                 }
 
-                break;
-            default:
-                throw new ArgumentOutOfRangeException(nameof(snapshot));
+                if (policyId == null)
+                {
+                    await client.ClearPolicyAsync(mac, requestCt);
+                }
+                else
+                {
+                    await client.SetPolicyAsync(policyId, mac, requestCt);
+                }
+                return true;
+            }, _lifetimeCts.Token, profileId);
         }
-    }
-
-    private async void OnDefaultPolicyClick(object? sender, EventArgs e)
-    {
-        await ClearPolicyAsync();
-    }
-
-    private async void OnPolicyClick(object? sender, EventArgs e)
-    {
-        if (sender is not ToolStripMenuItem { Tag: PolicyMenuEntry policy })
+        catch (OperationCanceledException) when (_isShuttingDown)
         {
             return;
         }
-
-        await ApplyPolicyAsync(policy.Id, policy.DisplayName);
-    }
-
-    private async Task ClearPolicyAsync()
-    {
-        var succeeded = await ExecuteAsync(UiText.PolicyTitle, async ct =>
+        catch (Exception ex)
         {
-            await WithRouterClientAsync(async (client, mac, requestCt) =>
-            {
-                await client.ClearPolicyAsync(mac, requestCt);
-                return true;
-            }, ct);
-            return UiText.PolicySetMessage(UiText.PolicyDefaultDisplay);
-        }, _settings.ShowPolicyNotifications);
-
-        if (succeeded)
-        {
-            ApplyPolicyCache(_policyCache.Current.WithDefaultSelected());
+            HandleException(UiText.PolicyTitle, ex);
+            return;
         }
-    }
 
-    private async Task ApplyPolicyAsync(string policyId, string displayName)
-    {
-        var succeeded = await ExecuteAsync(UiText.PolicyTitle, async ct =>
+        if (_isShuttingDown) return;
+        _logger.Info($"Policy set to {displayName}.");
+        if (IsCurrentPolicyRefresh(generation, profileId))
         {
-            await WithRouterClientAsync(async (client, mac, requestCt) =>
-            {
-                await client.SetPolicyAsync(policyId, mac, requestCt);
-                return true;
-            }, ct);
-            return UiText.PolicySetMessage(displayName);
-        }, _settings.ShowPolicyNotifications);
-
-        if (succeeded)
-        {
-            ApplyPolicyCache(_policyCache.Current.WithPolicySelected(policyId));
+            ApplyPolicyCache(policyId == null ? _policyCache.Current.WithDefaultSelected() :
+                _policyCache.Current.WithPolicySelected(policyId));
         }
     }
 
     private async Task<T> WithRouterClientAsync<T>(
         Func<KeeneticClient, string, CancellationToken, Task<T>> action,
         CancellationToken ct,
+        string expectedProfileId,
         bool updateActiveProfile = true)
     {
         using var waitCts = CancellationTokenSource.CreateLinkedTokenSource(_lifetimeCts.Token, ct);
@@ -1079,17 +881,25 @@ internal sealed class TrayForm : Form
             requestToken.ThrowIfCancellationRequested();
 
             var selectionSnapshot = await _interfaceService.GetSnapshotAsync(ct: requestToken);
-            var resolution = ResolveProfile(selectionSnapshot);
+            requestToken.ThrowIfCancellationRequested();
+            var settings = _settings;
+            var resolution = RouterProfileSelector.Resolve(settings, selectionSnapshot);
             var profile = resolution.Profile;
             if (updateActiveProfile)
             {
-                SetActiveProfile(profile, showNotification: false);
+                SetActiveProfile(profile);
             }
 
             if (profile is null)
             {
                 DisposeRouterClient();
                 throw new RouterProfileUnavailableException();
+            }
+
+            // A network transition may have resolved a different router while a menu was open.
+            if (!string.Equals(expectedProfileId, profile.Id, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new RouterConnectionChangedException("The selected router profile changed.");
             }
 
             if (profile.AuthMode == RouterAuthMode.Password &&
@@ -1109,7 +919,9 @@ internal sealed class TrayForm : Form
                 resolution,
                 selectionSnapshot,
                 requestToken);
-            var endpoint = _interfaceService.ResolveRouterUri(profile.RouterUrl, snapshot);
+            requestToken.ThrowIfCancellationRequested();
+            var endpoint = NetworkInterfaceService.ResolveRouterUri(
+                profile, snapshot, settings.AutomaticProfileSelection);
             if (endpoint is null ||
                 string.IsNullOrWhiteSpace(snapshot.ActiveMac) ||
                 string.IsNullOrWhiteSpace(snapshot.ActiveInterfaceId))
@@ -1229,6 +1041,7 @@ internal sealed class TrayForm : Form
         try
         {
             MarkPolicyCacheStale();
+            RefreshFlyout();
             await Task.Delay(NetworkChangeDebounce, _lifetimeCts.Token);
             if (changeVersion != Interlocked.Read(ref _networkChangeVersion))
             {
@@ -1257,6 +1070,13 @@ internal sealed class TrayForm : Form
             }
 
             StartPolicyRefresh(showFailureNotification: false);
+            if (_flyout.Visible)
+            {
+                // A device page opened during network convergence deferred its first read.
+                // Resume it even if the profile ID stayed the same or the interface UI fails.
+                if (_devices == null && NeedsDevices()) _ = RefreshDevicesAsync();
+                await RefreshInterfacesAsync();
+            }
 
             _logger.Info("Network configuration changed; router session and profile were refreshed.");
         }
@@ -1266,38 +1086,6 @@ internal sealed class TrayForm : Form
         catch (Exception ex)
         {
             _logger.Error("Failed to reset router client after a network change.", ex);
-        }
-    }
-
-    private async Task<bool> ExecuteAsync(
-        string title,
-        Func<CancellationToken, Task<string>> action,
-        bool showSuccess = true)
-    {
-        try
-        {
-            var message = await action(_lifetimeCts.Token);
-            if (_isShuttingDown)
-            {
-                return false;
-            }
-
-            _logger.Info($"{title}: {message}");
-            if (showSuccess)
-            {
-                ShowBalloon(title, message, ToolTipIcon.Info);
-            }
-
-            return true;
-        }
-        catch (OperationCanceledException) when (_isShuttingDown)
-        {
-            return false;
-        }
-        catch (Exception ex)
-        {
-            HandleException(title, ex);
-            return false;
         }
     }
 
@@ -1312,7 +1100,7 @@ internal sealed class TrayForm : Form
         {
             case KeeneticAuthException authEx:
                 _logger.Error("Authentication failed.", authEx);
-                ShowBalloon(title, UiText.AuthFailedMessage, ToolTipIcon.Error);
+                ShowBalloon(title, UiText.AuthFailedMessage(authEx), ToolTipIcon.Error);
                 break;
             case RouterProfileUnavailableException profileEx:
                 _logger.Error("No router profile matches the current network.", profileEx);
@@ -1351,11 +1139,6 @@ internal sealed class TrayForm : Form
                string.Equals(policy.Trim(), DefaultPolicyId, StringComparison.OrdinalIgnoreCase);
     }
 
-    private async void OnSettingsMenuClick(object? sender, EventArgs e)
-    {
-        await ShowSettingsAsync();
-    }
-
     private async Task ShowSettingsAsync()
     {
         if (_settingsForm is not null)
@@ -1391,7 +1174,14 @@ internal sealed class TrayForm : Form
             _logger.Error("Failed to identify the current Windows network for Settings.", ex);
         }
 
+        // The network lookup yields to the UI thread. Another request can finish first.
+        if (_isShuttingDown || _settingsForm != null)
+        {
+            return;
+        }
+
         using var form = new SettingsForm(
+            _xaml,
             _settings,
             currentNetwork,
             _updateService.CheckNowAsync,
@@ -1411,6 +1201,12 @@ internal sealed class TrayForm : Form
             }
 
             var candidate = form.ResultSettings;
+            // A pin may have changed in the tray while the settings editor held a draft.
+            foreach (var profile in candidate.Profiles)
+            {
+                if (_settings.FindProfile(profile.Id) is { } current)
+                    profile.PinnedDevices = [.. current.PinnedDevices];
+            }
 
             try
             {
@@ -1429,11 +1225,15 @@ internal sealed class TrayForm : Form
                 _settings.CheckForUpdatesAutomatically,
                 _settings.UpdateChannel);
 
+            // Editing the router URL or credentials retains the profile ID.
+            // Do not offer the previous router's policy IDs after saving.
+            _policyCache.Clear();
             MarkPolicyCacheStale();
+            RefreshFlyout();
             try
             {
                 await ResetRouterClientAsync();
-                await RefreshActiveProfileAsync(showNotification: false, _lifetimeCts.Token);
+                await RefreshActiveProfileAsync(_lifetimeCts.Token);
                 StartPolicyRefresh(showFailureNotification: false);
             }
             catch (OperationCanceledException) when (_isShuttingDown)
@@ -1442,7 +1242,6 @@ internal sealed class TrayForm : Form
             }
 
             _logger.Info("Settings saved and router session reset.");
-            ShowBalloon(UiText.SettingsTitle, UiText.SettingsSavedMessage, ToolTipIcon.Info);
 
             if (previousAutoStart != _settings.AutoStart)
             {
@@ -1506,10 +1305,7 @@ internal sealed class TrayForm : Form
             return;
         }
 
-        _aboutForm = new AboutForm
-        {
-            StartPosition = FormStartPosition.CenterScreen
-        };
+        _aboutForm = new AboutForm(_xaml);
         _aboutForm.FormClosed += (_, _) =>
         {
             _aboutForm = null;
@@ -1589,20 +1385,17 @@ internal sealed class TrayForm : Form
             NetworkChange.NetworkAddressChanged -= OnNetworkAddressChanged;
             _notifyIcon.Visible = false;
             _notifyIcon.MouseClick -= OnNotifyIconMouseClick;
+            _trayIconTimer.Dispose();
             _notifyIcon.Dispose();
-            _menu.Dispose();
-            _nativePolicyMenu.Dispose();
+            _trayIcons.Dispose();
+            _flyout.Dispose();
+            _policyFlyout.Dispose();
             DisposeRouterClient();
             _connectionCts.Dispose();
             _lifetimeCts.Dispose();
             _interfaceLoadLock.Dispose();
             _policyLoadLock.Dispose();
             _routerOperationLock.Dispose();
-            _inactiveIcon.Dispose();
-            if (_ownsIcon)
-            {
-                _icon.Dispose();
-            }
         }
 
         base.Dispose(disposing);

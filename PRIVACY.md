@@ -1,6 +1,6 @@
 # RouterTray Privacy Policy
 
-Last updated: 12 October 2026.
+Last updated: 28 December 2026.
 
 RouterTray is an independent Windows utility published by **den67rus**.
 This notice describes official Microsoft Store and other official Windows
@@ -17,13 +17,14 @@ computer and choose its router profile. You supply router addresses, profile
 names, and a router username and password or an access token. The application
 uses these details to authenticate with the router you configure.
 
-Router responses provide policy names, current assignments, and device names,
-MAC addresses, and registration details. A response may contain information
-about other devices on that router; RouterTray uses it to find the selected
-device. Selecting a policy sends that device's MAC address and the selected
-policy to the router. If you explicitly register a device during setup, the
-application sends its MAC address and your chosen device name and may ask
-the router to save its configuration.
+When you open the device list or view pinned devices, RouterTray requests
+registered devices and their current policy assignments from the router.
+Responses can include device names, IP and MAC addresses, registration
+details, and policy names. You can change the policy for this computer or
+another registered device. RouterTray sends the selected device's MAC
+address and your policy choice to the router. If you explicitly register
+a device during setup, the application sends its MAC address and your
+chosen device name and may ask the router to save its configuration.
 
 The application has no developer-operated backend, advertising or analytics
 SDK, and does not automatically upload settings, credentials, or diagnostic
@@ -63,6 +64,12 @@ names, router addresses, usernames, network bindings, and other preferences
 are ordinary settings and are not all encrypted. Secrets must also be
 available to the application in memory while authenticating.
 
+Pinning a device for quick access saves its name and MAC address in the
+local router profile as ordinary, unencrypted settings. RouterTray keeps
+the rest of the device list in memory. Unpinning removes the shortcut from
+the current profile and leaves the device's registration and policy on the
+router unchanged.
+
 DPAPI is not protection against every threat, including malware running as
 the same Windows user, a compromised Windows account, or a compromised
 computer. You control Windows account access, router permissions, backups,
@@ -81,9 +88,9 @@ of every backup, exported file, router-side record, or third-party copy.
 
 ## Your choices and deletion
 
-You can edit or remove profiles, choose startup behavior, and change policy
-notifications in Settings. Other installed builds also offer update settings;
-Microsoft Store updates are controlled by Windows and Microsoft Store.
+In Settings, you can edit or remove profiles and choose whether RouterTray
+starts with Windows. Windows and Microsoft Store manage updates for the Store
+version. Other installed builds offer update settings.
 
 Exit RouterTray before manually deleting local settings, logs, and backups.
 The usual unpackaged folder is `%LOCALAPPDATA%\RouterTray`. Windows may

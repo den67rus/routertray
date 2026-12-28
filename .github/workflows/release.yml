@@ -34,17 +34,36 @@ jobs:
       - name: Test
         run: dotnet test RouterTray.slnx -c Release --no-build --no-restore
 
+      - name: Load WinUI windows and menus
+        timeout-minutes: 2
+        run: dotnet run --project tools/StoreScreenshotStudio/StoreScreenshotStudio.csproj -c Release --no-build --no-restore -- --smoke
+
+      - name: Test Microsoft Store behavior
+        run: dotnet test tests/RouterTray.Tests/RouterTray.Tests.csproj -c Release -p:StoreBuild=true -p:TreatWarningsAsErrors=true
+
+      - name: Load Microsoft Store UI without the GitHub updater
+        timeout-minutes: 2
+        run: dotnet run --project tools/StoreScreenshotStudio/StoreScreenshotStudio.csproj -c Release -p:StoreBuild=true -- --smoke
+
       - name: Verify Microsoft Store flavor
         shell: pwsh
         run: |
           dotnet publish src/RouterTray/RouterTray.csproj `
             -c Release `
             -r win-x64 `
-            --self-contained false `
+            --self-contained true `
             -p:StoreBuild=true `
             -p:TreatWarningsAsErrors=true `
             -o artifacts\store-smoke
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path -LiteralPath artifacts\store-smoke\RouterTray.pri -PathType Leaf)) {
+            throw "Missing RouterTray.pri. WinUI cannot load the tray menu themes."
+          }
+          foreach ($file in 'coreclr.dll', 'System.Windows.Forms.dll') {
+            if (!(Test-Path -LiteralPath "artifacts\store-smoke\$file" -PathType Leaf)) {
+              throw "Store must include the .NET Desktop Runtime. Missing $file."
+            }
+          }
           $velopackFiles = @(
             Get-ChildItem -LiteralPath artifacts\store-smoke -Recurse -File |
               Where-Object { $_.Name -like 'Velopack*' }
@@ -135,6 +154,7 @@ jobs:
             PublisherDisplayName = $env:STORE_PUBLISHER_DISPLAY_NAME
           }
           .\packaging\MicrosoftStore\Build-StorePackage.ps1 @parameters
+          .\packaging\MicrosoftStore\Test-StoreSubmission.ps1 -BuildParameters $parameters
 
       - name: Preserve Partner Center package
         uses: actions/upload-artifact@v7
@@ -182,15 +202,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        target: [win-x64, win-arm64, win-x86]
+        # Existing installations and Portable keep their original self-contained feeds.
+        channel: [win-x64, win-arm64, win-x86, win-x64-installed, win-arm64-installed, win-x86-installed]
     concurrency:
-      group: release-${{ github.event.release.id }}-${{ matrix.target }}
+      group: release-${{ github.event.release.id }}-${{ matrix.channel }}
       cancel-in-progress: false
     permissions:
       contents: write
     env:
-      PACK_ID: RouterTray.App
-      TARGET: ${{ matrix.target }}
+      CHANNEL: ${{ matrix.channel }}
       VPK_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - name: Check whether channel is already published
@@ -206,7 +226,7 @@ jobs:
             "User-Agent" = "RouterTray-Release-Workflow"
           }
           $release = Invoke-RestMethod -Uri $env:RELEASE_API_URL -Headers $headers
-          $feedName = "releases.$env:TARGET.json"
+          $feedName = "releases.$env:CHANNEL.json"
           $published = @($release.assets | Where-Object name -EQ $feedName).Count -gt 0
           "published=$($published.ToString().ToLowerInvariant())" |
             Out-File -FilePath $env:GITHUB_OUTPUT -Append
@@ -255,7 +275,6 @@ jobs:
 
           "APP_VERSION=$version" | Out-File -FilePath $env:GITHUB_ENV -Append
           "ASSEMBLY_VERSION=$assemblyVersion" | Out-File -FilePath $env:GITHUB_ENV -Append
-          "FILE_VERSION=$assemblyVersion" | Out-File -FilePath $env:GITHUB_ENV -Append
           "RELEASE_NAME=$releaseName" | Out-File -FilePath $env:GITHUB_ENV -Append
           "IS_PRERELEASE=$($env:RELEASE_PRERELEASE.ToLowerInvariant())" | Out-File -FilePath $env:GITHUB_ENV -Append
 
@@ -271,32 +290,17 @@ jobs:
           }
           Set-Content -LiteralPath "artifacts\release-notes.md" -Value $notes -Encoding utf8NoBOM
 
-      - name: Publish application runtime
+      - name: Download previous release for delta updates
         if: steps.channel.outputs.published != 'true'
         shell: pwsh
         run: |
-          dotnet publish src/RouterTray/RouterTray.csproj `
-            -c Release `
-            -r $env:TARGET `
-            --self-contained true `
-            -o "artifacts\publish\$env:TARGET" `
-            -p:Version=$env:APP_VERSION `
-            -p:InformationalVersion=$env:APP_VERSION `
-            -p:AssemblyVersion=$env:ASSEMBLY_VERSION `
-            -p:FileVersion=$env:FILE_VERSION
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
-      - name: Build Velopack releases
-        if: steps.channel.outputs.published != 'true'
-        shell: pwsh
-        run: |
-          $releaseDir = "artifacts\velopack\$env:TARGET"
+          $releaseDir = "artifacts\velopack\$env:CHANNEL"
           New-Item -ItemType Directory -Force -Path $releaseDir | Out-Null
 
           $downloadArgs = @(
             "vpk", "download", "github",
             "--repoUrl", "https://github.com/${{ github.repository }}",
-            "--channel", $env:TARGET,
+            "--channel", $env:CHANNEL,
             "--outputDir", $releaseDir
           )
           if ($env:IS_PRERELEASE -eq "true") { $downloadArgs += "--pre" }
@@ -304,26 +308,17 @@ jobs:
           $PSNativeCommandUseErrorActionPreference = $false
           dotnet @downloadArgs
           if ($LASTEXITCODE -ne 0) {
-            Write-Warning "No previous Velopack release was downloaded for $env:TARGET; a full package will be created."
+            Write-Warning "No previous release downloaded for $env:CHANNEL. Creating a full package."
           }
+          exit 0
 
-          dotnet vpk pack `
-            --packId $env:PACK_ID `
-            --packVersion $env:APP_VERSION `
-            --packDir "artifacts\publish\$env:TARGET" `
-            --mainExe RouterTray.exe `
-            --packTitle RouterTray `
-            --packAuthors "Denis Sevostyanov" `
-            --releaseNotes "artifacts\release-notes.md" `
-            --icon src/RouterTray/Resources/favicon.ico `
-            --runtime $env:TARGET `
-            --channel $env:TARGET `
-            --outputDir $releaseDir `
-            --shortcuts StartMenuRoot `
-            --aumid RouterTray.App `
-            --delta BestSize `
-            --yes
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build Velopack package and update feed
+        if: steps.channel.outputs.published != 'true'
+        shell: pwsh
+        run: |
+          .\.github\scripts\Build-GitHubPackage.ps1 -Channel $env:CHANNEL `
+            -Version $env:APP_VERSION -AssemblyVersion $env:ASSEMBLY_VERSION `
+            -ReleaseNotes artifacts\release-notes.md
 
       - name: Remove assets from an interrupted channel upload
         if: steps.channel.outputs.published != 'true'
@@ -338,7 +333,7 @@ jobs:
             "User-Agent" = "RouterTray-Release-Workflow"
           }
           $release = Invoke-RestMethod -Uri $env:RELEASE_API_URL -Headers $headers
-          $manifestPath = "artifacts\velopack\$env:TARGET\assets.$env:TARGET.json"
+          $manifestPath = "artifacts\velopack\$env:CHANNEL\assets.$env:CHANNEL.json"
           $assetNames = @(
             (Get-Content -LiteralPath $manifestPath -Raw | ConvertFrom-Json).RelativeFileName
           )
@@ -359,8 +354,8 @@ jobs:
           $uploadArgs = @(
             "vpk", "upload", "github",
             "--repoUrl", "https://github.com/${{ github.repository }}",
-            "--channel", $env:TARGET,
-            "--outputDir", "artifacts\velopack\$env:TARGET",
+            "--channel", $env:CHANNEL,
+            "--outputDir", "artifacts\velopack\$env:CHANNEL",
             "--releaseName", $env:RELEASE_NAME,
             "--tag", $env:RELEASE_TAG,
             "--targetCommitish", "${{ github.sha }}",

@@ -1,7 +1,6 @@
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
 using System.Globalization;
-using System.Reflection;
 using System.Runtime.InteropServices;
 using RouterTray;
 
@@ -18,8 +17,33 @@ internal static class Program
         ApplyCulture("en-US");
 
         global::ApplicationConfiguration.Initialize();
+        using var xaml = new TrayXamlRuntime();
+
+        if (args is ["--smoke"])
+        {
+            WinUiSmoke.Run(xaml);
+            return;
+        }
 
         var repositoryRoot = FindRepositoryRoot();
+        if (args is ["--capture-campaign", var output, ..])
+        {
+            var source = Path.Combine(repositoryRoot, "tools", "StoreScreenshotStudio", "Campaign.json");
+            var languages = System.Text.Json.JsonSerializer.Deserialize<CampaignLocale[]>(File.ReadAllText(source))!;
+            if (args.Length > 3)
+                throw new ArgumentException("Usage: --capture-campaign <directory> [locale]");
+            if (args.Length == 3)
+                languages = [languages.Single(x => x.Locale.Equals(args[2], StringComparison.OrdinalIgnoreCase))];
+            foreach (var language in languages)
+            {
+                ApplyCulture(language.Culture);
+                Console.WriteLine($"Capturing {language.Locale}");
+                var directory = Directory.CreateDirectory(Path.Combine(output, language.Locale));
+                CampaignCapture.Run(xaml, directory.FullName, language);
+            }
+            return;
+        }
+
         var backgroundPath = args.Length > 0
             ? Path.GetFullPath(args[0])
             : Path.Combine(
@@ -91,6 +115,7 @@ internal static class Program
 
             Console.WriteLine($"[{localization.StoreLocale}]");
             var studio = new ScreenshotStudio(
+                xaml,
                 backdrop,
                 outputDirectory,
                 localization);
@@ -132,6 +157,7 @@ internal static class Program
 
     private sealed class ScreenshotStudio
     {
+        private readonly TrayXamlRuntime _xaml;
         private readonly BackdropForm _backdrop;
         private readonly string _outputDirectory;
         private readonly StoreScreenshotLocalization _localization;
@@ -141,10 +167,12 @@ internal static class Program
         private readonly RouterNetworkBinding _labNetwork;
 
         public ScreenshotStudio(
+            TrayXamlRuntime xaml,
             BackdropForm backdrop,
             string outputDirectory,
             StoreScreenshotLocalization localization)
         {
+            _xaml = xaml;
             _backdrop = backdrop;
             _outputDirectory = outputDirectory;
             _localization = localization;
@@ -154,7 +182,7 @@ internal static class Program
 
         public void CapturePolicySwitcher()
         {
-            using var menu = new NativePolicyMenu();
+            using var menu = new PolicyFlyout(_xaml);
             var snapshot = PolicyMenuSnapshot.FromRouter(
                 new[]
                 {
@@ -167,113 +195,125 @@ internal static class Program
             var anchor = new Point(
                 _backdrop.CaptureBounds.Left + (_backdrop.CaptureBounds.Width / 2) + 160,
                 _backdrop.CaptureBounds.Top + (_backdrop.CaptureBounds.Height / 2) + 160);
-            Bitmap? capture = null;
-            Exception? captureFailure = null;
-            using var captureFinished = new ManualResetEventSlim();
-
-            var captureThread = new Thread(() =>
-            {
-                IntPtr menuWindow = IntPtr.Zero;
-                try
-                {
-                    Thread.Sleep(600);
-                    menuWindow = WindowFromPoint(new NativePoint
-                    {
-                        X = anchor.X - 8,
-                        Y = anchor.Y - 8
-                    });
-                    if (menuWindow == IntPtr.Zero)
-                    {
-                        throw new InvalidOperationException("Windows could not locate the native policy menu.");
-                    }
-
-                    capture = CaptureWindow(menuWindow, GetWindowBounds(menuWindow));
-                }
-                catch (Exception ex)
-                {
-                    captureFailure = ex;
-                }
-                finally
-                {
-                    if (menuWindow != IntPtr.Zero)
-                    {
-                        _ = PostMessage(menuWindow, WmCancelMode, UIntPtr.Zero, IntPtr.Zero);
-                    }
-
-                    _ = PostMessage(_backdrop.Handle, WmCancelMode, UIntPtr.Zero, IntPtr.Zero);
-                    captureFinished.Set();
-                }
-            })
-            {
-                IsBackground = true,
-                Name = "RouterTrayNativeMenuCapture"
-            };
-
+            var state = new TrayMenuState(
+                _settings, _settings.SelectedProfileId, Interfaces: null, InterfaceError: false, Policies: snapshot);
             _backdrop.Activate();
             _backdrop.BringToFront();
-            captureThread.Start();
-            _ = menu.Show(_backdrop.Handle, anchor, snapshot);
+            menu.Open(anchor, state, Microsoft.UI.Xaml.ElementTheme.Light);
+            PumpUntil(() => menu.Presenter is { IsLoaded: true });
 
-            if (!captureFinished.Wait(TimeSpan.FromSeconds(8)))
-            {
-                throw new TimeoutException("Timed out while capturing the native policy menu.");
-            }
-
-            if (captureFailure is not null)
-            {
-                throw new InvalidOperationException("Failed to capture the native policy menu.", captureFailure);
-            }
-
-            using (capture ?? throw new InvalidOperationException("The native policy menu capture is empty."))
-            {
-                SaveSingleWindowComposition(
-                    "01-policy-switcher.png",
-                    capture,
-                    new Size(500, 540),
-                    maximumScale: 1.25f,
-                    anchorToTray: true,
-                    eyebrow: string.Empty,
-                    headline: _localization.PolicyHeadline,
-                    supportingText: _localization.PolicyDescription);
-            }
+            // RenderTargetBitmap omits the compositor's acrylic behind the popup.
+            var presenter = menu.Presenter!;
+            presenter.Background = new Microsoft.UI.Xaml.Media.SolidColorBrush(
+                Windows.UI.Color.FromArgb(255, 247, 247, 247));
+            using var capture = RenderIsland(presenter);
+            menu.Dismiss();
+            SaveSingleWindowComposition(
+                "01-policy-switcher.png",
+                capture,
+                new Size(500, 540),
+                maximumScale: 1.25f,
+                anchorToTray: true,
+                eyebrow: string.Empty,
+                headline: _localization.PolicyHeadline,
+                supportingText: _localization.PolicyDescription);
 
             RestoreBackdrop();
         }
 
         public void CaptureRouterProfilesMenu()
         {
-            using var menu = BuildTrayMenu(out var profilesItem);
-            profilesItem.DropDownDirection = ToolStripDropDownDirection.Left;
-            var location = new Point(
-                _backdrop.CaptureBounds.Left + (_backdrop.CaptureBounds.Width / 2) + 180,
-                _backdrop.CaptureBounds.Top + 360);
-
+            var wifi = new NetworkInterfaceInfo(
+                "wifi", "Wi-Fi", "Intel(R) Wi-Fi 6 AX201", "02:00:00:00:00:01",
+                "192.168.1.1", _homeNetwork.NetworkId, _homeNetwork.NetworkName,
+                IsUp: true, IsActive: true, IsPreferred: false, IsWireless: true);
+            var interfaces = new InterfaceSnapshot(
+                [wifi], wifi.Id, wifi.MacAddress, wifi.Gateway, wifi.NetworkId, wifi.NetworkName);
+            var policies = PolicyMenuSnapshot.FromRouter(
+                [new PolicyInfo("privacy-vpn", _localization.PrivacyVpnPolicy)], "privacy-vpn");
+            var state = new TrayMenuState(
+                _settings, _settings.SelectedProfileId, interfaces, InterfaceError: false, Policies: policies);
+            var anchor = new Point(
+                _backdrop.CaptureBounds.Left + _backdrop.CaptureBounds.Width / 2,
+                _backdrop.CaptureBounds.Bottom - 64);
+            using var flyout = new TrayFlyout(_xaml);
             _backdrop.Activate();
-            menu.Show(location);
-            Application.DoEvents();
-            profilesItem.ShowDropDown();
-            Application.DoEvents();
-            Thread.Sleep(450);
+            _backdrop.BringToFront();
+            flyout.Open(anchor, state, Microsoft.UI.Xaml.ElementTheme.Light, profilePickerOpen: true);
 
-            var menuBounds = GetWindowBounds(menu.Handle);
-            var submenuBounds = GetWindowBounds(profilesItem.DropDown.Handle);
-            using var menuCapture = CaptureWindow(menu.Handle, menuBounds);
-            using var submenuCapture = CaptureWindow(profilesItem.DropDown.Handle, submenuBounds);
-            using var combined = CombineWindowCaptures(
-                (menuCapture, menuBounds),
-                (submenuCapture, submenuBounds));
-            SaveSingleWindowComposition(
-                "02-router-profiles.png",
-                combined,
-                new Size(566, 560),
-                maximumScale: 1.2f,
-                anchorToTray: true,
-                eyebrow: string.Empty,
-                headline: _localization.ProfilesHeadline,
-                supportingText: _localization.ProfilesDescription);
-
-            menu.Close();
+            // Loaded precedes the profile rows' entrance and the toggle's transition.
+            // Render the content alone to exclude the compositor's acrylic backdrop.
+            flyout.MenuView.SetAcrylic(false);
+            PumpUntil(() => flyout.Presenter is { IsLoaded: true } && flyout.MenuView.Root.IsLoaded);
+            var transition = System.Diagnostics.Stopwatch.StartNew();
+            PumpUntil(() => transition.ElapsedMilliseconds >= 450);
+            using var popup = RenderIsland(flyout.MenuView.Root);
+            flyout.Dismiss();
             RestoreBackdrop();
+
+            // Center over the R in real-system-tray-en.png, leaving space for the system shadow.
+            const int trayIconCenter = 1439;
+            var scale = Math.Min(700f / popup.Width, 590f / popup.Height);
+            var size = Size.Round(new SizeF(popup.Width * scale, popup.Height * scale));
+            var destination = new Rectangle(
+                trayIconCenter - size.Width / 2, BackdropForm.TrayTaskbarTop - size.Height - 18,
+                size.Width, size.Height);
+            using var output = _backdrop.CreateOutputCanvas(includeTaskbar: true);
+            using (var graphics = Graphics.FromImage(output))
+            {
+                _backdrop.DrawMarketingCopy(
+                    graphics, string.Empty, _localization.ProfilesHeadline, _localization.ProfilesDescription);
+                DrawSoftShadow(graphics, destination);
+                graphics.InterpolationMode = InterpolationMode.HighQualityBicubic;
+                graphics.PixelOffsetMode = PixelOffsetMode.HighQuality;
+                graphics.DrawImage(popup, destination, new Rectangle(Point.Empty, popup.Size), GraphicsUnit.Pixel);
+            }
+
+            var path = Path.Combine(_outputDirectory, "02-router-profiles.png");
+            output.Save(path, ImageFormat.Png);
+            Console.WriteLine(path);
+        }
+
+        // The studio runs a synchronous WinForms STA. Keep XAML dispatching while it renders.
+        private static void PumpUntil(Func<bool> ready)
+        {
+            var timer = System.Diagnostics.Stopwatch.StartNew();
+            while (!ready())
+            {
+                if (timer.Elapsed > TimeSpan.FromSeconds(5))
+                {
+                    throw new TimeoutException("The WinUI island failed to render.");
+                }
+                Application.DoEvents();
+                Thread.Sleep(10);
+            }
+        }
+
+        private static Bitmap RenderIsland(Microsoft.UI.Xaml.FrameworkElement root)
+        {
+            PumpUntil(() => root.IsLoaded && root.ActualWidth > 0 && root.ActualHeight > 0);
+            var target = new Microsoft.UI.Xaml.Media.Imaging.RenderTargetBitmap();
+            var render = target.RenderAsync(root).AsTask();
+            PumpUntil(() => render.IsCompleted);
+            render.GetAwaiter().GetResult();
+            var pixels = target.GetPixelsAsync().AsTask();
+            PumpUntil(() => pixels.IsCompleted);
+            var buffer = pixels.GetAwaiter().GetResult();
+            var bytes = new byte[buffer.Length];
+            using var reader = Windows.Storage.Streams.DataReader.FromBuffer(buffer);
+            reader.ReadBytes(bytes);
+
+            var bitmap = new Bitmap(target.PixelWidth, target.PixelHeight, PixelFormat.Format32bppPArgb);
+            var bits = bitmap.LockBits(new Rectangle(Point.Empty, bitmap.Size), ImageLockMode.WriteOnly, bitmap.PixelFormat);
+            try
+            {
+                Marshal.Copy(bytes, 0, bits.Scan0, bytes.Length);
+            }
+            finally
+            {
+                bitmap.UnlockBits(bits);
+            }
+            return bitmap;
         }
 
         public void WriteCaptions()
@@ -283,85 +323,37 @@ internal static class Program
             Console.WriteLine(path);
         }
 
-        public void CaptureProfileSettings()
+        public void CaptureProfileSettings() =>
+            CaptureSettings(_homeNetwork, "03-profile-settings.png");
+
+        public void CaptureAccessTokenSettings() =>
+            CaptureSettings(_labNetwork, "04-access-token.png");
+
+        public void CaptureApplicationSettings() =>
+            CaptureSettings(_homeNetwork, "05-application-settings.png", applicationPage: true);
+
+        private void CaptureSettings(RouterNetworkBinding currentNetwork, string fileName, bool applicationPage = false)
         {
-            using var form = CreateSettingsForm(_homeNetwork);
-            ShowAndCaptureSettingsForm(
-                form,
-                new Size(1800, 980),
-                "03-profile-settings.png");
-        }
-
-        public void CaptureAccessTokenSettings()
-        {
-            using var form = CreateSettingsForm(_labNetwork);
-            ShowAndCaptureSettingsForm(
-                form,
-                new Size(1800, 980),
-                "04-access-token.png");
-        }
-
-        public void CaptureApplicationSettings()
-        {
-            using var form = CreateSettingsForm(_homeNetwork);
-            form.Show(_backdrop);
-            form.Size = new Size(1040, 520);
-            CenterInCaptureBounds(form);
-            form.TopMost = true;
-            form.BringToFront();
-            Application.DoEvents();
-
-            var tabsField = typeof(SettingsForm).GetField(
-                "_settingsTabs",
-                BindingFlags.Instance | BindingFlags.NonPublic) ??
-                throw new MissingFieldException(typeof(SettingsForm).FullName, "_settingsTabs");
-            var tabs = (TabControl)(tabsField.GetValue(form) ??
-                                    throw new InvalidOperationException("Settings tabs were not initialized."));
-            tabs.SelectedIndex = 1;
-            Application.DoEvents();
-            Thread.Sleep(450);
-
-            using (var capture = CaptureWindow(form.Handle))
-            {
-                SaveSingleWindowComposition(
-                    "05-application-settings.png",
-                    capture,
-                    new Size(1120, 570),
-                    maximumScale: 1f,
-                    verticalOffset: -20);
-            }
-            form.Close();
-            RestoreBackdrop();
-        }
-
-        private SettingsForm CreateSettingsForm(RouterNetworkBinding currentNetwork)
-        {
-            return new SettingsForm(
+            using var form = new SettingsForm(
+                _xaml,
                 _settings,
                 currentNetwork,
                 (_, _) => Task.FromResult(ApplicationUpdateCheckResult.ManagedByPackage),
                 _logger,
                 updatesManagedByPackage: true);
-        }
-
-        private void ShowAndCaptureSettingsForm(Form form, Size size, string fileName)
-        {
+            form.View.Root.RequestedTheme = Microsoft.UI.Xaml.ElementTheme.Light;
             form.Show(_backdrop);
-            form.Size = size;
             CenterInCaptureBounds(form);
             form.TopMost = true;
             form.BringToFront();
-            Application.DoEvents();
-            Thread.Sleep(550);
-
-            using (var capture = CaptureWindow(form.Handle))
+            if (applicationPage)
             {
-                SaveSingleWindowComposition(
-                    fileName,
-                    capture,
-                    new Size(1500, 820),
-                    maximumScale: 1f);
+                form.View.ShowApplicationPage();
             }
+            Application.DoEvents();
+            form.View.Root.UpdateLayout();
+            using var capture = CaptureSettingsWindow(form);
+            SaveSingleWindowComposition(fileName, capture, new Size(1500, 900), maximumScale: 1f);
             form.Close();
             RestoreBackdrop();
         }
@@ -436,42 +428,26 @@ internal static class Program
             Console.WriteLine(path);
         }
 
-        private static Bitmap CombineWindowCaptures(
-            (Bitmap Image, Rectangle Bounds) first,
-            (Bitmap Image, Rectangle Bounds) second)
+        private static Bitmap CaptureSettingsWindow(SettingsForm form)
         {
-            var union = Rectangle.Union(first.Bounds, second.Bounds);
-            var combined = new Bitmap(
-                union.Width,
-                union.Height,
-                PixelFormat.Format32bppArgb);
-            using var graphics = Graphics.FromImage(combined);
-            graphics.Clear(Color.Transparent);
-            graphics.DrawImageUnscaled(
-                first.Image,
-                first.Bounds.Left - union.Left,
-                first.Bounds.Top - union.Top);
-            graphics.DrawImageUnscaled(
-                second.Image,
-                second.Bounds.Left - union.Left,
-                second.Bounds.Top - union.Top);
-            return combined;
-        }
-
-        private static Bitmap CaptureWindow(IntPtr windowHandle)
-        {
+            // PrintWindow supplies the native frame but cannot reliably capture the
+            // compositor-backed child. Draw that island into the exact client rectangle.
+            using var island = RenderIsland(form.View.Root);
+            var windowHandle = form.Handle;
             var windowBounds = GetWindowBounds(windowHandle);
             using var fullWindow = CaptureWindow(windowHandle, windowBounds);
-            if (!TryGetVisibleFrameBounds(windowHandle, windowBounds, out var visibleFrame))
+            var client = form.RectangleToScreen(form.ClientRectangle);
+            client.Offset(-windowBounds.X, -windowBounds.Y);
+            using (var graphics = Graphics.FromImage(fullWindow))
             {
-                return new Bitmap(fullWindow);
+                graphics.DrawImage(island, client, new Rectangle(Point.Empty, island.Size), GraphicsUnit.Pixel);
             }
-
-            var crop = new Rectangle(
-                visibleFrame.Left - windowBounds.Left,
-                visibleFrame.Top - windowBounds.Top,
-                visibleFrame.Width,
-                visibleFrame.Height);
+            // PrintWindow paints the invisible resize margins black. Keep only the
+            // client and caption, even when DWM reports different scaling at high DPI.
+            var top = TryGetVisibleFrameBounds(windowHandle, windowBounds, out var visibleFrame)
+                ? visibleFrame.Top - windowBounds.Top
+                : 0;
+            var crop = Rectangle.FromLTRB(client.Left, top, client.Right, client.Bottom);
             if (crop.Left < 0 ||
                 crop.Top < 0 ||
                 crop.Right > fullWindow.Width ||
@@ -590,60 +566,6 @@ internal static class Program
             Thread.Sleep(250);
         }
 
-        private ContextMenuStrip BuildTrayMenu(out ToolStripMenuItem profilesItem)
-        {
-            var menu = new ContextMenuStrip
-            {
-                ShowImageMargin = true,
-                Font = SystemFonts.MenuFont
-            };
-
-            profilesItem = new ToolStripMenuItem(UiText.MenuProfiles);
-            profilesItem.DropDownItems.Add(new ToolStripMenuItem(
-                UiText.ProfilesActive(_localization.HomeProfile))
-            {
-                Enabled = false
-            });
-            profilesItem.DropDownItems.Add(new ToolStripSeparator());
-            profilesItem.DropDownItems.Add(new ToolStripMenuItem(UiText.ProfilesAutomatic)
-            {
-                Checked = true
-            });
-            profilesItem.DropDownItems.Add(new ToolStripMenuItem(_localization.HomeProfile)
-            {
-                Checked = true
-            });
-            profilesItem.DropDownItems.Add(new ToolStripMenuItem(_localization.OfficeProfile));
-            profilesItem.DropDownItems.Add(new ToolStripMenuItem(_localization.LabProfile));
-
-            var interfacesItem = new ToolStripMenuItem(UiText.MenuInterfaces);
-            interfacesItem.DropDownItems.Add(new ToolStripMenuItem(UiText.InterfacesAutomatic)
-            {
-                Checked = true
-            });
-            interfacesItem.DropDownItems.Add(new ToolStripMenuItem("Wi-Fi · Intel(R) Wi-Fi 6 AX201"));
-            interfacesItem.DropDownItems.Add(new ToolStripMenuItem("Ethernet · Realtek PCIe GbE"));
-
-            var policiesItem = new ToolStripMenuItem(UiText.MenuPolicies);
-            policiesItem.DropDownItems.Add(new ToolStripMenuItem(UiText.PolicyDefaultDisplay));
-            policiesItem.DropDownItems.Add(new ToolStripMenuItem(_localization.DirectPolicy));
-            policiesItem.DropDownItems.Add(new ToolStripMenuItem(_localization.WorkVpnPolicy));
-            policiesItem.DropDownItems.Add(new ToolStripMenuItem(_localization.PrivacyVpnPolicy)
-            {
-                Checked = true
-            });
-            policiesItem.DropDownItems.Add(new ToolStripMenuItem(_localization.FamilyPolicy));
-
-            menu.Items.Add(profilesItem);
-            menu.Items.Add(interfacesItem);
-            menu.Items.Add(policiesItem);
-            menu.Items.Add(new ToolStripMenuItem(UiText.MenuSettings));
-            menu.Items.Add(new ToolStripMenuItem(UiText.MenuAbout));
-            menu.Items.Add(new ToolStripSeparator());
-            menu.Items.Add(new ToolStripMenuItem(UiText.MenuExit));
-            return menu;
-        }
-
         private static (AppSettings Settings, RouterNetworkBinding HomeNetwork, RouterNetworkBinding LabNetwork)
             CreateSampleSettings(StoreScreenshotLocalization localization)
         {
@@ -688,7 +610,7 @@ internal static class Program
                 Id = "cccccccccccccccccccccccccccccccc",
                 Name = localization.LabProfile,
                 Networks = new List<RouterNetworkBinding> { labNetwork.Clone() },
-                RouterUrl = "http://10.0.0.1/",
+                RouterUrl = "https://lab.example/",
                 AuthMode = RouterAuthMode.AccessToken,
                 AccessToken = "rt_demo_5_2_access_token"
             };
@@ -700,8 +622,7 @@ internal static class Program
                 SelectedProfileId = home.Id,
                 AutoStart = true,
                 CheckForUpdatesAutomatically = true,
-                UpdateChannel = ApplicationUpdateChannel.Stable,
-                ShowPolicyNotifications = true
+                UpdateChannel = ApplicationUpdateChannel.Stable
             };
             settings.NormalizeAndValidate();
             return (settings, homeNetwork, labNetwork);
@@ -1011,7 +932,6 @@ internal static class Program
     }
 
     private const uint PrintWindowRenderFullContent = 0x00000002;
-    private const uint WmCancelMode = 0x001F;
     private const int DwmWindowAttributeExtendedFrameBounds = 9;
 
     [StructLayout(LayoutKind.Sequential)]
@@ -1021,13 +941,6 @@ internal static class Program
         public int Top;
         public int Right;
         public int Bottom;
-    }
-
-    [StructLayout(LayoutKind.Sequential)]
-    private struct NativePoint
-    {
-        public int X;
-        public int Y;
     }
 
     [DllImport("user32.dll")]
@@ -1042,17 +955,6 @@ internal static class Program
     private static extern bool GetWindowRect(
         IntPtr windowHandle,
         out NativeRectangle rectangle);
-
-    [DllImport("user32.dll")]
-    private static extern IntPtr WindowFromPoint(NativePoint point);
-
-    [DllImport("user32.dll", SetLastError = true)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool PostMessage(
-        IntPtr windowHandle,
-        uint message,
-        UIntPtr wParam,
-        IntPtr lParam);
 
     [DllImport("dwmapi.dll")]
     private static extern int DwmGetWindowAttribute(

@@ -51,6 +51,72 @@
   <data name="MenuExit" xml:space="preserve">
     <value>Avsluta</value>
   </data>
+  <data name="TrayInterface" xml:space="preserve">
+    <value>Nätverkskort</value>
+  </data>
+  <data name="TrayPolicy" xml:space="preserve">
+    <value>Princip</value>
+  </data>
+  <data name="TrayPcPolicy" xml:space="preserve">
+    <value>Datorprincip</value>
+  </data>
+  <data name="TrayDevices" xml:space="preserve">
+    <value>Enheter</value>
+  </data>
+  <data name="TrayPin" xml:space="preserve">
+    <value>Fäst</value>
+  </data>
+  <data name="TrayAllDevices" xml:space="preserve">
+    <value>Alla enheter</value>
+  </data>
+  <data name="TrayUnpin" xml:space="preserve">
+    <value>Lossa</value>
+  </data>
+  <data name="TrayPinHintTitle" xml:space="preserve">
+    <value>Snabbåtkomst</value>
+  </data>
+  <data name="TrayPinHintText" xml:space="preserve">
+    <value>Öppna listan och klicka på häftstiftet bredvid enheten.</value>
+  </data>
+  <data name="TraySearchDevices" xml:space="preserve">
+    <value>Sök efter namn, IP- eller MAC-adress</value>
+  </data>
+  <data name="TrayDevicesEmpty" xml:space="preserve">
+    <value>Inga andra registrerade enheter</value>
+  </data>
+  <data name="TrayDevicesFailed" xml:space="preserve">
+    <value>Det gick inte att läsa in enheter</value>
+  </data>
+  <data name="TrayDeviceMissing" xml:space="preserve">
+    <value>Enheten hittades inte</value>
+  </data>
+  <data name="TrayDeviceBlocked" xml:space="preserve">
+    <value>Åtkomst blockerad</value>
+  </data>
+  <data name="TrayRetry" xml:space="preserve">
+    <value>Försök igen</value>
+  </data>
+  <data name="TrayBack" xml:space="preserve">
+    <value>Tillbaka</value>
+  </data>
+  <data name="TrayPolicyUnknown" xml:space="preserve">
+    <value>Okänd princip</value>
+  </data>
+  <data name="TrayDevicePolicyFailed" xml:space="preserve">
+    <value>Det gick inte att ändra enhetens princip</value>
+  </data>
+  <data name="TrayPinFailed" xml:space="preserve">
+    <value>Det gick inte att spara fästa enheter</value>
+  </data>
+  <data name="TrayNoMatches" xml:space="preserve">
+    <value>Inga träffar</value>
+  </data>
+  <data name="TrayRefresh" xml:space="preserve">
+    <value>Uppdatera</value>
+  </data>
+  <data name="TrayApplying" xml:space="preserve">
+    <value>Tillämpar…</value>
+  </data>
   <data name="MenuInterfaces" xml:space="preserve">
     <value>Nätverkskort</value>
   </data>
@@ -71,9 +137,6 @@
   </data>
   <data name="PolicyDefaultDisplay" xml:space="preserve">
     <value>Standard</value>
-  </data>
-  <data name="PolicySetMessageFormat" xml:space="preserve">
-    <value>Åtkomstprincipen har angetts till: {0}</value>
   </data>
   <data name="PolicyTitle" xml:space="preserve">
     <value>Åtkomstprincip</value>
@@ -159,17 +222,11 @@
   <data name="SettingsSaveFailedMessage" xml:space="preserve">
     <value>Det gick inte att spara inställningarna.</value>
   </data>
-  <data name="SettingsSavedMessage" xml:space="preserve">
-    <value>Inställningarna har sparats.</value>
-  </data>
   <data name="SettingsShowPassword" xml:space="preserve">
     <value>Visa lösenord</value>
   </data>
   <data name="SettingsShowAccessToken" xml:space="preserve">
     <value>Visa åtkomsttoken</value>
-  </data>
-  <data name="SettingsShowPolicyNotifications" xml:space="preserve">
-    <value>Visa en avisering när åtkomstprincipen ändras</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
     <value>Inställningar</value>
@@ -179,6 +236,30 @@
   </data>
   <data name="SettingsRouterUrlHint" xml:space="preserve">
     <value>Lämna fältet tomt om du vill använda gatewayen för det valda nätverkskortet automatiskt.</value>
+  </data>
+  <data name="TokenHttpsRequiredMessage" xml:space="preserve">
+    <value>Ange routerns HTTPS-adress med ett betrott certifikat för att logga in med en token.</value>
+  </data>
+  <data name="TokenHttpsSearching" xml:space="preserve">
+    <value>Söker efter routerns HTTPS-adress…</value>
+  </data>
+  <data name="TokenHttpsFoundFormat" xml:space="preserve">
+    <value>Hittade HTTPS-adressen {0}. Kontrollera att den tillhör din router.</value>
+  </data>
+  <data name="TokenHttpsNotFoundMessage" xml:space="preserve">
+    <value>För att logga in med en token behöver du HTTPS. Öppna ”Domännamn”, registrera ett namn och vänta tills certifikatet har utfärdats.</value>
+  </data>
+  <data name="TokenHttpsNotFoundFormat" xml:space="preserve">
+    <value>Routern angav ingen HTTPS-adress. Aktivera {0} under ”Domännamn” och vänta tills certifikatet har utfärdats. Du kan också ange en egen HTTPS-adress eller logga in med lösenord.</value>
+  </data>
+  <data name="TokenHttpsCheckFailedMessage" xml:space="preserve">
+    <value>Det gick inte att verifiera HTTPS-adressen. Kontrollera anslutningen och routerns certifikat eller ange adressen manuellt.</value>
+  </data>
+  <data name="TokenHttpsConfigure" xml:space="preserve">
+    <value>Öppna ”Domännamn”</value>
+  </data>
+  <data name="TokenHttpsRetry" xml:space="preserve">
+    <value>Sök igen</value>
   </data>
   <data name="SettingsRouterUrlValidationMessage" xml:space="preserve">
     <value>Ange routerns fullständiga adress, till exempel http://192.168.1.1/, utan inloggningsuppgifter, frågesträng eller fragment.</value>
@@ -196,22 +277,22 @@
     <value>Om</value>
   </data>
   <data name="AboutVersionFormat" xml:space="preserve">
-    <value>{0}</value>
+    <value>Version {0}</value>
   </data>
   <data name="AboutDescription" xml:space="preserve">
-    <value>Verktyg i meddelandefältet för att hantera routerns åtkomstprinciper.</value>
+    <value>Byt åtkomstprincip för Keenetic och Netcraze i meddelandefältet i Windows.</value>
   </data>
   <data name="AboutOk" xml:space="preserve">
-    <value>OK</value>
+    <value>Stäng</value>
   </data>
   <data name="AboutLicenseText" xml:space="preserve">
-    <value>Licensierat under MIT-licensen.</value>
+    <value>MIT-licens</value>
   </data>
   <data name="AboutLicenseUrl" xml:space="preserve">
     <value>https://github.com/den67rus/routertray?tab=MIT-1-ov-file#MIT-1-ov-file</value>
   </data>
   <data name="AboutWebsiteText" xml:space="preserve">
-    <value>https://github.com/den67rus/routertray</value>
+    <value>Projekt på GitHub</value>
   </data>
   <data name="AboutWebsiteUrl" xml:space="preserve">
     <value>https://github.com/den67rus/routertray</value>
@@ -225,17 +306,95 @@
   <data name="ProfilesAutomatic" xml:space="preserve">
     <value>Automatiskt val</value>
   </data>
+  <data name="ProfilesManual" xml:space="preserve">
+    <value>Manuellt val</value>
+  </data>
   <data name="ProfilesActiveFormat" xml:space="preserve">
     <value>Aktiv: {0}</value>
   </data>
   <data name="ProfilesNoneActive" xml:space="preserve">
     <value>Ingen profil för det aktuella nätverket</value>
   </data>
-  <data name="ProfileChangedMessageFormat" xml:space="preserve">
-    <value>Aktiv routerprofil: {0}</value>
-  </data>
   <data name="RouterProfileUnavailableMessage" xml:space="preserve">
     <value>Ingen routerprofil är kopplad till det aktuella nätverket. Koppla nätverket i Inställningar eller välj en profil manuellt.</value>
+  </data>
+  <data name="SettingsProfiles" xml:space="preserve">
+    <value>Profiler</value>
+  </data>
+  <data name="SettingsWizard" xml:space="preserve">
+    <value>Använd guiden</value>
+  </data>
+  <data name="SettingsWizardHint" xml:space="preserve">
+    <value>Hitta och kontrollera routern</value>
+  </data>
+  <data name="SettingsQuickAdd" xml:space="preserve">
+    <value>Lägg till snabbt</value>
+  </data>
+  <data name="SettingsQuickAddHint" xml:space="preserve">
+    <value>Ange uppgifterna manuellt</value>
+  </data>
+  <data name="SettingsOpenWizard" xml:space="preserve">
+    <value>Öppna guiden</value>
+  </data>
+  <data name="SettingsNewProfile" xml:space="preserve">
+    <value>Ny profil</value>
+  </data>
+  <data name="SettingsDraft" xml:space="preserve">
+    <value>Utkast</value>
+  </data>
+  <data name="SettingsAdd" xml:space="preserve">
+    <value>Lägg till</value>
+  </data>
+  <data name="SettingsNoBinding" xml:space="preserve">
+    <value>Ingen koppling</value>
+  </data>
+  <data name="SettingsNetworks" xml:space="preserve">
+    <value>Profilens nätverk</value>
+  </data>
+  <data name="SettingsCurrent" xml:space="preserve">
+    <value>Aktuellt nätverk</value>
+  </data>
+  <data name="SettingsDetach" xml:space="preserve">
+    <value>Ta bort koppling</value>
+  </data>
+  <data name="SettingsRename" xml:space="preserve">
+    <value>Byt namn</value>
+  </data>
+  <data name="SettingsMore" xml:space="preserve">
+    <value>Fler åtgärder</value>
+  </data>
+  <data name="SettingsAutoStartHint" xml:space="preserve">
+    <value>RouterTray visas i meddelandefältet när du loggar in.</value>
+  </data>
+  <data name="SettingsShowDevicesInTray" xml:space="preserve">
+    <value>Visa enheter i meddelandefältets meny</value>
+  </data>
+  <data name="SettingsShowDevicesInTrayHint" xml:space="preserve">
+    <value>Enheterna förblir fästa även om du döljer avsnittet.</value>
+  </data>
+  <data name="SettingsAutoProfile" xml:space="preserve">
+    <value>Välj profil automatiskt</value>
+  </data>
+  <data name="SettingsAutoProfileHint" xml:space="preserve">
+    <value>Använd profilen som är kopplad till det nya nätverket vid nätverksbyte.</value>
+  </data>
+  <data name="SettingsUpdateOptions" xml:space="preserve">
+    <value>Uppdateringsinställningar</value>
+  </data>
+  <data name="SettingsChannelHint" xml:space="preserve">
+    <value>Välj stabila versioner eller förhandsversioner.</value>
+  </data>
+  <data name="SettingsBindFormat" xml:space="preserve">
+    <value>Koppla {0}</value>
+  </data>
+  <data name="SettingsBoundToFormat" xml:space="preserve">
+    <value>Nätverket är för närvarande kopplat till profilen ”{0}”.</value>
+  </data>
+  <data name="SettingsDiscardDraft" xml:space="preserve">
+    <value>Avbryta tillägget av profilen och ta bort utkastet?</value>
+  </data>
+  <data name="SettingsProfileAdded" xml:space="preserve">
+    <value>Profilen har lagts till. Spara ändringarna.</value>
   </data>
   <data name="SettingsProfilesTab" xml:space="preserve">
     <value>Routerprofiler</value>
@@ -321,116 +480,204 @@
   <data name="SetupStepRouter" xml:space="preserve">
     <value>Router</value>
   </data>
-  <data name="SetupStepAuthentication" xml:space="preserve">
-    <value>Inloggning</value>
-  </data>
-  <data name="SetupStepDevice" xml:space="preserve">
-    <value>Enhet</value>
-  </data>
   <data name="SetupStepFinish" xml:space="preserve">
     <value>Kontroll och avslut</value>
   </data>
   <data name="SetupWelcomeTitle" xml:space="preserve">
-    <value>Nu ansluter vi RouterTray till routern</value>
+    <value>Välkommen till RouterTray</value>
   </data>
   <data name="SetupWelcomeSubtitle" xml:space="preserve">
-    <value>Den här guiden skapar din första routerprofil i fem steg och förklarar allt som krävs för en fungerande anslutning.</value>
+    <value>Byt åtkomstprincip för den här datorn direkt i meddelandefältet i Windows.</value>
   </data>
   <data name="SetupAddProfileWelcomeTitle" xml:space="preserve">
     <value>Nu lägger vi till en router till i RouterTray</value>
   </data>
   <data name="SetupAddProfileWelcomeSubtitle" xml:space="preserve">
-    <value>Den här guiden skapar en ny routerprofil i fem steg och utför samma anslutnings- och enhetskontroller som den första konfigurationen.</value>
+    <value>Du kan koppla profilen till det här nätverket så att RouterTray väljer den automatiskt.</value>
   </data>
-  <data name="SetupWelcomeBeforeTitle" xml:space="preserve">
-    <value>Innan du börjar</value>
+  <data name="SetupWelcomeDetecting" xml:space="preserve">
+    <value>Identifierar…</value>
   </data>
-  <data name="SetupWelcomeRouterTitle" xml:space="preserve">
-    <value>Anslut den här datorn till routern</value>
+  <data name="SetupWelcomeConnection" xml:space="preserve">
+    <value>Wi-Fi eller Ethernet</value>
   </data>
-  <data name="SetupWelcomeRouterDescription" xml:space="preserve">
-    <value>Använd Wi-Fi- eller Ethernet-nätverket för den Keenetic- eller Netcraze-router som du vill styra.</value>
+  <data name="SetupWelcomeWifi" xml:space="preserve">
+    <value>Via Wi-Fi</value>
   </data>
-  <data name="SetupWelcomePoliciesTitle" xml:space="preserve">
-    <value>Skapa åtkomstprinciper på routern</value>
+  <data name="SetupWelcomeSearching" xml:space="preserve">
+    <value>Söker efter routern…</value>
   </data>
-  <data name="SetupWelcomePoliciesDescription" xml:space="preserve">
-    <value>RouterTray växlar mellan befintliga principer utan att ändra dem. Guiden kan registrera den här datorn som en enhet i hemnätverket.</value>
+  <data name="SetupWelcomeBrands" xml:space="preserve">
+    <value>Keenetic eller Netcraze</value>
   </data>
-  <data name="SetupWelcomeCredentialsTitle" xml:space="preserve">
-    <value>Ha inloggningsuppgifterna till hands</value>
+  <data name="SetupWelcomeMissing" xml:space="preserve">
+    <value>Routern hittades inte</value>
   </data>
-  <data name="SetupWelcomeCredentialsDescription" xml:space="preserve">
-    <value>Använd ett administratörskonto, en separat användare med åtkomst till webbgränssnittet eller en åtkomsttoken med firmware 5.2 eller senare.</value>
+  <data name="SetupWelcomeTrayTitle" xml:space="preserve">
+    <value>Åtkomstprinciper i meddelandefältet</value>
   </data>
-  <data name="SetupWelcomeSecurityNote" xml:space="preserve">
-    <value>Lösenordet eller token krypteras för den aktuella Windows-användaren och lagras aldrig som klartext.</value>
+  <data name="SetupWelcomeTrayInstruction" xml:space="preserve">
+    <value>Klicka på RouterTray-ikonen bredvid klockan och välj en princip för den här datorn.</value>
+  </data>
+  <data name="SetupWelcomeWizardHint" xml:space="preserve">
+    <value>Guiden hjälper dig att ansluta till routern och registrera enheten.</value>
+  </data>
+  <data name="SetupWelcomePreview" xml:space="preserve">
+    <value>Exempel på meny i meddelandefältet</value>
+  </data>
+  <data name="SetupWelcomePreviewDescription" xml:space="preserve">
+    <value>I exemplet är principen ”Jobb-VPN” vald.</value>
+  </data>
+  <data name="SetupWelcomeDirect" xml:space="preserve">
+    <value>Direkt</value>
+  </data>
+  <data name="SetupWelcomeWork" xml:space="preserve">
+    <value>Jobb-VPN</value>
+  </data>
+  <data name="SetupWelcomeFamily" xml:space="preserve">
+    <value>Familj</value>
   </data>
   <data name="SetupRouterTitle" xml:space="preserve">
-    <value>Var finns routern?</value>
+    <value>Anslutning till routern</value>
   </data>
   <data name="SetupRouterSubtitle" xml:space="preserve">
-    <value>Ge anslutningen ett namn och låt sedan RouterTray hitta routern automatiskt, eller ange adressen själv.</value>
+    <value>Hur ska routern hittas?</value>
   </data>
   <data name="SetupDefaultProfileName" xml:space="preserve">
     <value>Huvudrouter</value>
   </data>
-  <data name="SetupAutomaticAddress" xml:space="preserve">
-    <value>Använd det aktuella nätverkets gateway (rekommenderas)</value>
+  <data name="SetupFindAutomatically" xml:space="preserve">
+    <value>Sök automatiskt</value>
   </data>
-  <data name="SetupAutomaticAddressDescription" xml:space="preserve">
-    <value>Bäst när routern är gateway för det här Wi-Fi- eller Ethernet-nätverket. Ingen adress behöver sparas.</value>
+  <data name="SetupEditRouter" xml:space="preserve">
+    <value>Ändra</value>
+  </data>
+  <data name="SetupAddressDone" xml:space="preserve">
+    <value>Klar</value>
+  </data>
+  <data name="SetupRouterAddressChanged" xml:space="preserve">
+    <value>Routerns adress har ändrats. Kontrollera adressen och ange inloggningsuppgifterna igen.</value>
+  </data>
+  <data name="SetupAutomaticAddress" xml:space="preserve">
+    <value>Automatiskt</value>
+  </data>
+  <data name="SetupLocalAddress" xml:space="preserve">
+    <value>Lokal adress</value>
+  </data>
+  <data name="SetupTokenAddress" xml:space="preserve">
+    <value>HTTPS för inloggning med token</value>
+  </data>
+  <data name="SetupRouterFound" xml:space="preserve">
+    <value>Routern hittades</value>
+  </data>
+  <data name="SetupGatewayFound" xml:space="preserve">
+    <value>Gatewayen hittades</value>
+  </data>
+  <data name="SetupGatewayHint" xml:space="preserve">
+    <value>RouterTray använder det aktuella nätverkets gateway.</value>
+  </data>
+  <data name="SetupTokenAddressHint" xml:space="preserve">
+    <value>Kontrollera adressen innan du loggar in med en token.</value>
+  </data>
+  <data name="SetupPasswordWithoutHttps" xml:space="preserve">
+    <value>Du kan logga in med lösenord utan HTTPS.</value>
   </data>
   <data name="SetupDetectingNetwork" xml:space="preserve">
     <value>Identifierar det aktuella nätverket och dess gateway...</value>
   </data>
   <data name="SetupRouterDetectedFormat" xml:space="preserve">
-    <value>Identifierad routeradress: {0}</value>
+    <value>Hittade {0}</value>
   </data>
   <data name="SetupRouterNotDetected" xml:space="preserve">
     <value>Ingen gateway är synlig just nu. Du kan fortsätta. RouterTray försöker igen när nätverket är tillgängligt.</value>
   </data>
   <data name="SetupManualAddress" xml:space="preserve">
-    <value>Ange routerns adress manuellt</value>
+    <value>Manuellt</value>
   </data>
   <data name="SetupManualAddressDescription" xml:space="preserve">
-    <value>Använd en fullständig HTTP- eller HTTPS-adress, till exempel http://192.168.1.1/.</value>
+    <value>Ange routerns fullständiga adress. Inloggning med en token kräver HTTPS.</value>
   </data>
   <data name="SetupBindCurrentNetwork" xml:space="preserve">
-    <value>Använd den här profilen automatiskt i det aktuella Windows-nätverket</value>
-  </data>
-  <data name="SetupCurrentNetworkFormat" xml:space="preserve">
-    <value>Aktuellt nätverk: {0}</value>
+    <value>Välj den här profilen automatiskt i det här nätverket</value>
   </data>
   <data name="SetupNetworkUnavailable" xml:space="preserve">
     <value>Windows kunde inte identifiera det aktuella nätverket. Du kan välja den här profilen manuellt i meddelandefältet.</value>
   </data>
-  <data name="SetupAuthenticationTitle" xml:space="preserve">
-    <value>Hur ska RouterTray logga in?</value>
-  </data>
-  <data name="SetupAuthenticationSubtitle" xml:space="preserve">
-    <value>Välj en metod. Inloggningsuppgifterna används bara för kommunikation med routern i det lokala nätverket.</value>
-  </data>
   <data name="SetupCredentialsInstruction" xml:space="preserve">
-    <value>Skapa en separat routeranvändare med enbart åtkomst till webbgränssnittet för att följa principen om minsta behörighet. Ett administratörskonto fungerar också.</value>
+    <value>Öppna ”Hantering” → ”Användare och åtkomst”.
+Skapa en användare och ge bara åtkomst till webbgränssnittet.</value>
   </data>
   <data name="SetupPasswordMethodDescription" xml:space="preserve">
-    <value>Fungerar med firmware som stöds på Keenetic och Netcraze via NDW2- eller NDW4-autentisering.</value>
+    <value>Använd ett konto med åtkomst till webbgränssnittet. HTTPS är valfritt.</value>
   </data>
   <data name="SetupTokenMethodDescription" xml:space="preserve">
-    <value>Tillgängligt med firmware 5.2 eller senare. Klistra in den token som routern skapade.</value>
+    <value>Kräver firmware 5.2 eller senare och HTTPS. Klistra in den token som routern skapade.</value>
   </data>
   <data name="SetupOpenRouter" xml:space="preserve">
-    <value>Öppna routerns webbgränssnitt</value>
+    <value>Öppna webbgränssnittet</value>
+  </data>
+  <data name="SetupTokenChoiceHint" xml:space="preserve">
+    <value>En token ersätter lösenordet. Det kräver HTTPS och firmware 5.2 eller senare.</value>
+  </data>
+  <data name="SetupWebPasswordHint" xml:space="preserve">
+    <value>Använd lösenordet till routerns webbgränssnitt, inte Wi-Fi-lösenordet.</value>
+  </data>
+  <data name="SetupCredentialsTitle" xml:space="preserve">
+    <value>Ett separat konto för RouterTray</value>
+  </data>
+  <data name="SetupPasswordStored" xml:space="preserve">
+    <value>Lösenordet lagras krypterat.</value>
+  </data>
+  <data name="SetupTokenStored" xml:space="preserve">
+    <value>Din token lagras krypterad.</value>
+  </data>
+  <data name="SetupPaste" xml:space="preserve">
+    <value>Klistra in</value>
+  </data>
+  <data name="SetupTokenLabel" xml:space="preserve">
+    <value>Token</value>
+  </data>
+  <data name="SetupCreateToken" xml:space="preserve">
+    <value>Skapa token</value>
+  </data>
+  <data name="SetupCreateUser" xml:space="preserve">
+    <value>Skapa användare</value>
+  </data>
+  <data name="SetupHttpsFound" xml:space="preserve">
+    <value>HTTPS-adress hittad</value>
+  </data>
+  <data name="SetupHttpsConfirm" xml:space="preserve">
+    <value>Kontrollera att det är din routers adress.</value>
+  </data>
+  <data name="SetupHttpsMissing" xml:space="preserve">
+    <value>Ingen HTTPS-adress hittades</value>
+  </data>
+  <data name="SetupHttpsRegister" xml:space="preserve">
+    <value>Registrera ett domännamn och vänta tills certifikatet har utfärdats.</value>
+  </data>
+  <data name="SetupHttpsRetryHint" xml:space="preserve">
+    <value>Gå tillbaka till RouterTray och klicka på ”Sök igen”.</value>
+  </data>
+  <data name="SetupTokenPending" xml:space="preserve">
+    <value>Fältet blir tillgängligt när en HTTPS-adress har hittats</value>
+  </data>
+  <data name="SetupHttpsManualHint" xml:space="preserve">
+    <value>Ange routerns HTTPS-adress med ett betrott certifikat.</value>
   </data>
   <data name="SetupDeviceTitle" xml:space="preserve">
-    <value>Kontrollera den här enheten</value>
+    <value>Den här datorn</value>
   </data>
   <data name="SetupDeviceSubtitle" xml:space="preserve">
-    <value>Routern måste känna till datorns MAC-adress för att RouterTray ska kunna tilldela den åtkomstprinciper på ett tillförlitligt sätt.</value>
+    <value>Routern använder adressen för att känna igen datorn och tillämpa den valda åtkomstprincipen.</value>
   </data>
   <data name="SetupDeviceCurrentTitle" xml:space="preserve">
     <value>Aktuell anslutning</value>
+  </data>
+  <data name="SetupDeviceNetwork" xml:space="preserve">
+    <value>Nätverk</value>
+  </data>
+  <data name="SetupDeviceConnection" xml:space="preserve">
+    <value>Anslutning</value>
   </data>
   <data name="SetupDeviceAdapter" xml:space="preserve">
     <value>Nätverkskort</value>
@@ -438,26 +685,44 @@
   <data name="SetupDeviceMacAddress" xml:space="preserve">
     <value>MAC-adress</value>
   </data>
+  <data name="SetupDeviceMacHelpTitle" xml:space="preserve">
+    <value>Vad används MAC-adressen till?</value>
+  </data>
   <data name="SetupDeviceUnavailable" xml:space="preserve">
     <value>Identifierades inte</value>
   </data>
+  <data name="SetupTemporaryMacTitle" xml:space="preserve">
+    <value>Den privata MAC-adressen kan ändras</value>
+  </data>
   <data name="SetupTemporaryMacWarning" xml:space="preserve">
-    <value>En lokalt administrerad MAC-adress identifierades. Windows använder det här formatet för slumpmässiga maskinvaruadresser. Om adressen ändras känner routern inte längre igen datorn och principväxlingen fungerar inte korrekt. Inaktivera ”Slumpmässiga maskinvaruadresser” för det här Wi-Fi-nätverket, anslut igen och välj ”Kontrollera igen”.</value>
+    <value>Om adressen ändras känner routern inte längre igen datorn.</value>
+  </data>
+  <data name="SetupTemporaryMacWifi" xml:space="preserve">
+    <value>Inaktivera slumpmässiga maskinvaruadresser för det här nätverket,</value>
+  </data>
+  <data name="SetupTemporaryMacReconnect" xml:space="preserve">
+    <value>anslut igen och välj ”Kontrollera igen”.</value>
+  </data>
+  <data name="SetupTemporaryMacWired" xml:space="preserve">
+    <value>Om du har ändrat MAC-adressen klickar du på ”Kontrollera igen”.</value>
   </data>
   <data name="SetupTemporaryMacAcknowledge" xml:space="preserve">
     <value>Jag förstår risken och vill fortsätta med den aktuella MAC-adressen</value>
   </data>
   <data name="SetupOpenWifiSettings" xml:space="preserve">
-    <value>Öppna Wi-Fi-inställningarna i Windows</value>
+    <value>Öppna Wi-Fi-inställningar</value>
   </data>
   <data name="SetupDeviceRegistrationTitle" xml:space="preserve">
-    <value>Registrering på routern</value>
+    <value>Registrera datorn</value>
   </data>
   <data name="SetupDeviceRegistrationDescription" xml:space="preserve">
-    <value>Om enheten inte är registrerad ännu ger du den ett tydligt namn och lägger till den i routerns lista över enheter i hemnätverket.</value>
+    <value>Routern måste känna igen datorn för att kunna tillämpa åtkomstprinciper på den.</value>
   </data>
   <data name="SetupDeviceName" xml:space="preserve">
     <value>Enhetsnamn</value>
+  </data>
+  <data name="SetupDeviceNameHint" xml:space="preserve">
+    <value>Namnet visas i routerns enhetslista.</value>
   </data>
   <data name="SetupDeviceNotChecked" xml:space="preserve">
     <value>Enhetens registrering har inte kontrollerats ännu.</value>
@@ -465,17 +730,23 @@
   <data name="SetupCheckingDevice" xml:space="preserve">
     <value>Kontrollerar MAC-adressen på routern...</value>
   </data>
+  <data name="SetupDeviceRegisteredStatus" xml:space="preserve">
+    <value>Registrerad på routern</value>
+  </data>
   <data name="SetupDeviceRegisteredFormat" xml:space="preserve">
-    <value>Enheten är registrerad som ”{0}”.</value>
+    <value>Routern känner igen den här datorn som ”{0}”.</value>
   </data>
   <data name="SetupDeviceRegisteredNoName" xml:space="preserve">
-    <value>Enheten är redan registrerad på routern.</value>
+    <value>Enheten är registrerad</value>
   </data>
   <data name="SetupDeviceNotRegistered" xml:space="preserve">
-    <value>Den här MAC-adressen är inte registrerad. Ange ett namn och välj ”Registrera”.</value>
+    <value>Enheten är ännu inte registrerad</value>
   </data>
   <data name="SetupRegisterDevice" xml:space="preserve">
     <value>Registrera</value>
+  </data>
+  <data name="SetupRegisteringDeviceShort" xml:space="preserve">
+    <value>Registrerar…</value>
   </data>
   <data name="SetupRegisteringDevice" xml:space="preserve">
     <value>Registrerar enheten och sparar routerinställningarna...</value>
@@ -498,26 +769,71 @@
   <data name="SetupDeviceRegistrationFailed" xml:space="preserve">
     <value>Det gick inte att kontrollera eller registrera enheten. Kontrollera routeranvändarens behörigheter och försök igen.</value>
   </data>
-  <data name="SetupFinishTitle" xml:space="preserve">
-    <value>Kontrollera anslutningen</value>
+  <data name="SetupReviewTitle" xml:space="preserve">
+    <value>Profilkontroll</value>
   </data>
-  <data name="SetupFinishSubtitle" xml:space="preserve">
-    <value>Granska profilen och kontrollera att RouterTray kan se den registrerade enheten och läsa in åtkomstprinciperna.</value>
+  <data name="SetupReviewDeviceTitle" xml:space="preserve">
+    <value>Enhet och anslutning</value>
   </data>
-  <data name="SetupSummaryRouter" xml:space="preserve">
-    <value>Router</value>
+  <data name="SetupReviewPoliciesTitle" xml:space="preserve">
+    <value>Åtkomstprinciper</value>
+  </data>
+  <data name="SetupReviewPoliciesPending" xml:space="preserve">
+    <value>RouterTray kontrollerar dem automatiskt efter registreringen.</value>
+  </data>
+  <data name="SetupReviewProfile" xml:space="preserve">
+    <value>Profilinställningar</value>
+  </data>
+  <data name="SetupReviewProfileDetails" xml:space="preserve">
+    <value>Profiluppgifter</value>
+  </data>
+  <data name="SetupReviewResults" xml:space="preserve">
+    <value>Kontrollresultat</value>
+  </data>
+  <data name="SetupReviewAddress" xml:space="preserve">
+    <value>Routeradress</value>
+  </data>
+  <data name="SetupReviewLogin" xml:space="preserve">
+    <value>Inloggning på routern</value>
+  </data>
+  <data name="SetupReviewAutoSelect" xml:space="preserve">
+    <value>Automatiskt profilval</value>
+  </data>
+  <data name="SetupReviewConnected" xml:space="preserve">
+    <value>Anslutningen upprättades</value>
+  </data>
+  <data name="SetupReviewHint" xml:space="preserve">
+    <value>Du kan byta åtkomstprincip i RouterTray-menyn.</value>
+  </data>
+  <data name="SetupReviewNoPolicies" xml:space="preserve">
+    <value>Inga åtkomstprinciper hittades</value>
+  </data>
+  <data name="SetupReviewCreatePolicies" xml:space="preserve">
+    <value>Du kan lägga till profilen nu. Skapa principer på routern för att kunna växla mellan dem.</value>
+  </data>
+  <data name="SetupReviewTimeout" xml:space="preserve">
+    <value>Routern svarade inte</value>
+  </data>
+  <data name="SetupReviewError" xml:space="preserve">
+    <value>Det gick inte att kontrollera anslutningen</value>
+  </data>
+  <data name="SetupReviewLater" xml:space="preserve">
+    <value>Du kan lägga till profilen nu och kontrollera anslutningen senare.</value>
+  </data>
+  <data name="SetupReviewNetworkFormat" xml:space="preserve">
+    <value>I nätverket {0}</value>
+  </data>
+  <data name="SetupReviewCheckNetworkFormat" xml:space="preserve">
+    <value>Kontrollera anslutningen till nätverket {0} och försök igen.</value>
+  </data>
+  <data name="SetupReviewPoliciesFormat" xml:space="preserve">
+    <value>Datorn är registrerad. Antal hittade åtkomstprinciper: {0}.</value>
   </data>
   <data name="SetupSummaryAuthentication" xml:space="preserve">
     <value>Inloggningsmetod</value>
   </data>
-  <data name="SetupSummaryNetwork" xml:space="preserve">
-    <value>Profilval</value>
-  </data>
   <data name="SetupSummaryDevice" xml:space="preserve">
     <value>Enhet</value>
-  </data>
-  <data name="SetupAutomaticAddressSummaryFormat" xml:space="preserve">
-    <value>Automatiskt via {0}</value>
   </data>
   <data name="SetupAutomaticAddressUnavailable" xml:space="preserve">
     <value>Automatiskt via det aktiva nätverkets gateway</value>
@@ -525,32 +841,17 @@
   <data name="SetupNetworkNotBound" xml:space="preserve">
     <value>Välj den här profilen manuellt i meddelandefältet</value>
   </data>
-  <data name="SetupConnectionCheckTitle" xml:space="preserve">
-    <value>Anslutningstest</value>
-  </data>
   <data name="SetupConnectionCheckDescription" xml:space="preserve">
     <value>RouterTray loggar in och begär listan över åtkomstprinciper utan att ändra routerns inställningar.</value>
-  </data>
-  <data name="SetupConnectionNotChecked" xml:space="preserve">
-    <value>Anslutningen har inte kontrollerats ännu.</value>
-  </data>
-  <data name="SetupTestConnection" xml:space="preserve">
-    <value>Testa anslutningen</value>
   </data>
   <data name="SetupTestingConnection" xml:space="preserve">
     <value>Ansluter till routern...</value>
   </data>
-  <data name="SetupConnectionSuccessFormat" xml:space="preserve">
-    <value>Anslutningen upprättades. Principer hittades: {0}.</value>
-  </data>
-  <data name="SetupConnectionSuccessNoPolicies" xml:space="preserve">
-    <value>Anslutningen upprättades, men inga åtkomstprinciper hittades. Skapa dem i routerns webbgränssnitt.</value>
-  </data>
   <data name="SetupConnectionNoEndpoint" xml:space="preserve">
-    <value>Routerns adress är inte tillgänglig. Anslut till routerns nätverk eller gå tillbaka och ange adressen manuellt.</value>
+    <value>Routerns adress är inte tillgänglig. Anslut till routerns nätverk eller ange adressen manuellt i steget ”Anslutning”.</value>
   </data>
   <data name="SetupConnectionAuthFailed" xml:space="preserve">
-    <value>Autentiseringen misslyckades. Gå tillbaka och kontrollera användarnamn, lösenord eller åtkomsttoken.</value>
+    <value>Inloggningen misslyckades. Kontrollera användarnamn och lösenord eller åtkomsttoken i steget ”Anslutning”.</value>
   </data>
   <data name="SetupConnectionUnreachable" xml:space="preserve">
     <value>Det gick inte att nå routern. Kontrollera adressen och nätverksanslutningen.</value>
@@ -560,9 +861,6 @@
   </data>
   <data name="SetupConnectionApiFailed" xml:space="preserve">
     <value>Routern svarade, men dess API kunde inte läsas. Kontrollera stöd för firmware och behörigheter.</value>
-  </data>
-  <data name="SetupConnectionDeviceNotRegistered" xml:space="preserve">
-    <value>Anslutningen fungerar, men den aktuella MAC-adressen är inte längre registrerad på routern. Gå tillbaka till steget ”Enhet”.</value>
   </data>
   <data name="SetupTrayHint" xml:space="preserve">
     <value>Efter konfigurationen finns RouterTray kvar i meddelandefältet i Windows. Vänsterklicka på den blå R-ikonen för att välja en princip och högerklicka för att öppna inställningarna.</value>

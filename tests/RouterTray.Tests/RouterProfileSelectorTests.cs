@@ -101,6 +101,28 @@ public sealed class RouterProfileSelectorTests
     }
 
     [Fact]
+    public async Task Convergence_CancellationDuringLastSnapshotDiscardsTheCandidate()
+    {
+        using var cancellation = new CancellationTokenSource();
+        var settings = CreateSettings(CreateProfile("Home"));
+        var snapshot = CreateSnapshot(CreateInterface("wifi", Guid.NewGuid().ToString(), isActive: true));
+
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => RouterProfileConvergence.ResolveAsync(
+            _ =>
+            {
+                cancellation.Cancel();
+                return Task.FromResult(snapshot);
+            },
+            current => RouterProfileSelector.Resolve(settings, current),
+            maximumAttempts: 1,
+            requiredStableSamples: 1,
+            minimumAttempts: 1,
+            retryDelay: TimeSpan.Zero,
+            isCurrent: null,
+            cancellation.Token));
+    }
+
+    [Fact]
     public async Task Convergence_RetriesMissingProfileDuringStartup()
     {
         var homeNetworkId = Guid.NewGuid().ToString("D");

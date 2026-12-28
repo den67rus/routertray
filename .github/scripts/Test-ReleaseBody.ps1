@@ -16,11 +16,11 @@ $endMarker = '<!-- routertray-downloads:end -->'
 $blockPattern = '(?s)' + [Regex]::Escape($startMarker) + '.*?' + [Regex]::Escape($endMarker)
 $expectedDownloads = [ordered] @{
     'Download x64 installer EXE' = 'RouterTray.App-win-x64-Setup.exe'
-    'Download x64 portable ZIP' = 'RouterTray.App-win-x64-Portable.zip'
+    'Download x64 portable 7z' = 'RouterTray.App-win-x64-Portable.7z'
     'Download ARM64 installer EXE' = 'RouterTray.App-win-arm64-Setup.exe'
-    'Download ARM64 portable ZIP' = 'RouterTray.App-win-arm64-Portable.zip'
+    'Download ARM64 portable 7z' = 'RouterTray.App-win-arm64-Portable.7z'
     'Download x86 installer EXE' = 'RouterTray.App-win-x86-Setup.exe'
-    'Download x86 portable ZIP' = 'RouterTray.App-win-x86-Portable.zip'
+    'Download x86 portable 7z' = 'RouterTray.App-win-x86-Portable.7z'
 }
 $passed = 0
 
@@ -31,7 +31,7 @@ function Assert-True([bool] $Condition, [string] $Message) {
 function New-ReleaseFixture([string] $Tag, [string] $Notes = '') {
     $assets = @(
         foreach ($target in @('arm64', 'x86', 'x64')) {
-            foreach ($package in @('Portable.zip', 'Setup.exe')) {
+            foreach ($package in @('Portable.7z', 'Setup.exe')) {
                 $name = "RouterTray.App-win-$target-$package"
                 [PSCustomObject] @{
                     name = $name
@@ -126,10 +126,10 @@ try {
 
     $invalidCases = @(
         @{ Change = { param($release) $release.tag_name = '' }; Error = '*tag name*' }
-        @{ Change = { param($release) $release.assets = @($release.assets | Where-Object name -NE 'RouterTray.App-win-x86-Portable.zip') }; Error = '*one uploaded release asset*' }
+        @{ Change = { param($release) $release.assets = @($release.assets | Where-Object name -NE 'RouterTray.App-win-x86-Portable.7z') }; Error = '*one uploaded release asset*' }
         @{ Change = { param($release) $release.assets += $release.assets[0] }; Error = '*one uploaded release asset*' }
         @{ Change = { param($release) $release.assets[0].state = 'starter' }; Error = '*one uploaded release asset*' }
-        @{ Change = { param($release) $release.assets[0].browser_download_url = 'http://example.invalid/package.zip' }; Error = '*invalid download URL*' }
+        @{ Change = { param($release) $release.assets[0].browser_download_url = 'http://example.invalid/package.7z' }; Error = '*invalid download URL*' }
         @{ Change = { param($release) $release.body = '<!-- routertray-downloads:start -->' }; Error = '*incomplete generated download block*' }
         @{ Change = { param($release) $release.body = '<!-- routertray-downloads:end --><!-- routertray-downloads:start -->' }; Error = '*incomplete generated download block*' }
         @{ Change = { param($release) $release.body = '<!-- routertray-downloads:start --><!-- routertray-downloads:end --><!-- routertray-downloads:start --><!-- routertray-downloads:end -->' }; Error = '*incomplete generated download block*' }

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="routertray-policy-sha256" content="75895063F7BB3491E7D0FC18F9BE9AE9A5FE39A555112C15202250533225B2D5">
+<meta name="routertray-policy-sha256" content="8B35AE62B298CB5F072FFC757075B35AE89D31CFD633E9FED3DE2640592B713A">
 <title>RouterTray Privacy Policy</title>
 <style>
 body { margin: 0 auto; max-width: 850px; padding: 32px 24px; font: 17px/1.65 system-ui, sans-serif; color: #17202a; background: #fff; }
@@ -15,7 +15,7 @@ a { color: #075aa5; } code { overflow-wrap: anywhere; font-size: .9em; } main { 
 <body>
 <main>
 <h1 id="routertray-privacy-policy">RouterTray Privacy Policy</h1>
-<p>Last updated: 12 October 2026.</p>
+<p>Last updated: 28 December 2026.</p>
 <p>RouterTray is an independent Windows utility published by <strong>den67rus</strong>.
 This notice describes official Microsoft Store and other official Windows
 builds. Modified builds and third-party services may have different practices.
@@ -27,13 +27,14 @@ identifiers, MAC addresses, and gateway addresses to identify the selected
 computer and choose its router profile. You supply router addresses, profile
 names, and a router username and password or an access token. The application
 uses these details to authenticate with the router you configure.</p>
-<p>Router responses provide policy names, current assignments, and device names,
-MAC addresses, and registration details. A response may contain information
-about other devices on that router; RouterTray uses it to find the selected
-device. Selecting a policy sends that device's MAC address and the selected
-policy to the router. If you explicitly register a device during setup, the
-application sends its MAC address and your chosen device name and may ask
-the router to save its configuration.</p>
+<p>When you open the device list or view pinned devices, RouterTray requests
+registered devices and their current policy assignments from the router.
+Responses can include device names, IP and MAC addresses, registration
+details, and policy names. You can change the policy for this computer or
+another registered device. RouterTray sends the selected device's MAC
+address and your policy choice to the router. If you explicitly register
+a device during setup, the application sends its MAC address and your
+chosen device name and may ask the router to save its configuration.</p>
 <p>The application has no developer-operated backend, advertising or analytics
 SDK, and does not automatically upload settings, credentials, or diagnostic
 logs to the developer. It does not inspect browsing history or the contents
@@ -65,6 +66,11 @@ Windows Data Protection API (DPAPI), scoped to that Windows account. Profile
 names, router addresses, usernames, network bindings, and other preferences
 are ordinary settings and are not all encrypted. Secrets must also be
 available to the application in memory while authenticating.</p>
+<p>Pinning a device for quick access saves its name and MAC address in the
+local router profile as ordinary, unencrypted settings. RouterTray keeps
+the rest of the device list in memory. Unpinning removes the shortcut from
+the current profile and leaves the device's registration and policy on the
+router unchanged.</p>
 <p>DPAPI is not protection against every threat, including malware running as
 the same Windows user, a compromised Windows account, or a compromised
 computer. You control Windows account access, router permissions, backups,
@@ -79,9 +85,9 @@ until you or Windows remove them. Removing a profile does not necessarily
 remove older copies. Uninstalling the application does not guarantee deletion
 of every backup, exported file, router-side record, or third-party copy.</p>
 <h2 id="your-choices-and-deletion">Your choices and deletion</h2>
-<p>You can edit or remove profiles, choose startup behavior, and change policy
-notifications in Settings. Other installed builds also offer update settings;
-Microsoft Store updates are controlled by Windows and Microsoft Store.</p>
+<p>In Settings, you can edit or remove profiles and choose whether RouterTray
+starts with Windows. Windows and Microsoft Store manage updates for the Store
+version. Other installed builds offer update settings.</p>
 <p>Exit RouterTray before manually deleting local settings, logs, and backups.
 The usual unpackaged folder is <code>%LOCALAPPDATA%\RouterTray</code>. Windows may
 redirect Store files into the application's per-user package storage under

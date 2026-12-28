@@ -19,11 +19,11 @@ $values = @{
 }
 $downloads = [ordered] @{
     X64_SETUP_URL = 'RouterTray.App-win-x64-Setup.exe'
-    X64_PORTABLE_URL = 'RouterTray.App-win-x64-Portable.zip'
+    X64_PORTABLE_URL = 'RouterTray.App-win-x64-Portable.7z'
     ARM64_SETUP_URL = 'RouterTray.App-win-arm64-Setup.exe'
-    ARM64_PORTABLE_URL = 'RouterTray.App-win-arm64-Portable.zip'
+    ARM64_PORTABLE_URL = 'RouterTray.App-win-arm64-Portable.7z'
     X86_SETUP_URL = 'RouterTray.App-win-x86-Setup.exe'
-    X86_PORTABLE_URL = 'RouterTray.App-win-x86-Portable.zip'
+    X86_PORTABLE_URL = 'RouterTray.App-win-x86-Portable.7z'
 }
 foreach ($download in $downloads.GetEnumerator()) {
     $assets = @($release.assets | Where-Object name -CEQ $download.Value)

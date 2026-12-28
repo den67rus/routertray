@@ -1,0 +1,178 @@
+<StackPanel x:Name="RouterContent"
+            xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <StackPanel.Resources>
+        <Style x:Key="RouterHint" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+        </Style>
+        <Style x:Key="NetworkUnavailable" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{ThemeResource SystemFillColorCautionBrush}"/>
+        </Style>
+    </StackPanel.Resources>
+    <TextBlock x:Name="RouterTitle" FontSize="28" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,12"/>
+    <Grid x:Name="RouterHeader" ColumnDefinitions="Auto,*" MinHeight="76">
+        <Image x:Name="RouterPicture" Width="84" Height="63" Margin="0,0,18,0"
+               Stretch="Fill" IsHitTestVisible="False"/>
+        <Grid Grid.Column="1" VerticalAlignment="Center" ColumnDefinitions="*,Auto"
+              RowDefinitions="Auto,Auto,Auto" RowSpacing="3" ColumnSpacing="8">
+            <TextBlock x:Name="RouterModel" TextWrapping="Wrap" FontWeight="SemiBold" FontSize="20"
+                       VerticalAlignment="Center" MinHeight="32"/>
+            <Button x:Name="RouterEditAddress" Grid.Column="1" Grid.RowSpan="2" HorizontalAlignment="Right" MinHeight="32">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon Glyph="&#xE70F;" FontSize="15"/>
+                    <TextBlock x:Name="RouterEditLabel"/>
+                </StackPanel>
+            </Button>
+            <HyperlinkButton x:Name="RouterFind" Grid.Column="1" HorizontalAlignment="Right" Padding="4,4"
+                             Visibility="Collapsed">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon Glyph="&#xE72C;" FontSize="15"/>
+                    <TextBlock x:Name="RouterFindLabel"/>
+                </StackPanel>
+            </HyperlinkButton>
+            <Grid x:Name="RouterSummary" Grid.Row="1" ColumnDefinitions="Auto,*,Auto"
+                  HorizontalAlignment="Left" MinHeight="32">
+                <FontIcon x:Name="RouterLock" Glyph="&#xE72E;" FontSize="14" Margin="0,0,7,0"
+                          Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                <TextBlock x:Name="RouterAddresses" Grid.Column="1" TextWrapping="Wrap" FontWeight="SemiBold"
+                           VerticalAlignment="Center"/>
+                <HyperlinkButton x:Name="RouterRetry" Grid.Column="2" Padding="0,4" Visibility="Collapsed">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE72C;" FontSize="15"/>
+                        <TextBlock x:Name="RouterRetryLabel"/>
+                    </StackPanel>
+                </HyperlinkButton>
+            </Grid>
+            <Grid x:Name="RouterEditor" Grid.Row="1" Grid.ColumnSpan="2" ColumnDefinitions="*,Auto,Auto"
+                  ColumnSpacing="8" Visibility="Collapsed">
+                <TextBox x:Name="RouterUrl" IsSpellCheckEnabled="False" IsTextPredictionEnabled="False"/>
+                <Button x:Name="RouterAddressDone" Grid.Column="1" MinWidth="76" VerticalAlignment="Stretch"
+                        Style="{StaticResource AccentButtonStyle}"/>
+                <Button x:Name="RouterCancelAddress" Grid.Column="2" Width="32" VerticalAlignment="Stretch" Padding="0">
+                    <FontIcon Glyph="&#xE711;" FontSize="14"/>
+                </Button>
+            </Grid>
+            <TextBlock x:Name="RouterAddressError" Grid.Row="2" Grid.ColumnSpan="2" Visibility="Collapsed"
+                       Foreground="{ThemeResource SystemFillColorCriticalBrush}" TextWrapping="Wrap"/>
+        </Grid>
+    </Grid>
+    <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" Margin="0,11,0,14"/>
+    <TextBox x:Name="RouterProfileName" IsSpellCheckEnabled="False"/>
+    <TextBlock x:Name="RouterAuthTitle" FontSize="16" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,18,0,9"/>
+    <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+        <ToggleButton x:Name="RouterTokenMode" MinHeight="40" HorizontalAlignment="Stretch"
+                      VerticalAlignment="Stretch" Padding="8,6">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                <FontIcon Glyph="&#xE8D7;" FontSize="17"/>
+                <TextBlock x:Name="RouterTokenLabel" Grid.Column="1" TextWrapping="WrapWholeWords"/>
+            </Grid>
+        </ToggleButton>
+        <ToggleButton x:Name="RouterPasswordMode" Grid.Column="1" MinHeight="40" HorizontalAlignment="Stretch"
+                      VerticalAlignment="Stretch" Padding="8,6">
+            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                <FontIcon Glyph="&#xE77B;" FontSize="17"/>
+                <TextBlock x:Name="RouterPasswordLabel" Grid.Column="1" TextWrapping="WrapWholeWords"/>
+            </Grid>
+        </ToggleButton>
+    </Grid>
+
+    <Grid x:Name="RouterFields" Margin="0,10,0,16">
+        <Border x:Name="RouterPasswordFields" VerticalAlignment="Top">
+            <StackPanel>
+                <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,3">
+                    <TextBlock x:Name="RouterLoginLabel" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                    <HyperlinkButton x:Name="RouterCreateUser" Grid.Column="1" Padding="4">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE8A7;" FontSize="14"/>
+                            <TextBlock x:Name="RouterCreateUserLabel"/>
+                        </StackPanel>
+                    </HyperlinkButton>
+                </Grid>
+                <TextBox x:Name="RouterLogin" IsSpellCheckEnabled="False" IsTextPredictionEnabled="False"/>
+                <TextBlock x:Name="RouterSecretLabel" TextWrapping="Wrap" Margin="0,10,0,5"/>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
+                    <PasswordBox x:Name="RouterPassword" PasswordRevealMode="Hidden"/>
+                    <ToggleButton x:Name="RouterShowPassword" Grid.Column="1" Width="34" VerticalAlignment="Stretch" Padding="0">
+                        <FontIcon Glyph="&#xE7B3;" FontSize="16"/>
+                    </ToggleButton>
+                </Grid>
+                <TextBlock x:Name="RouterPasswordHint" Style="{StaticResource RouterHint}" Margin="0,5,0,0"/>
+            </StackPanel>
+        </Border>
+        <Border x:Name="RouterTokenFields" VerticalAlignment="Top">
+            <StackPanel>
+                <Grid ColumnDefinitions="*,Auto" Margin="0,0,0,3">
+                    <TextBlock x:Name="RouterSecretTokenLabel" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                    <HyperlinkButton x:Name="RouterCreateToken" Grid.Column="1" Padding="4">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE8A7;" FontSize="14"/>
+                            <TextBlock x:Name="RouterCreateTokenLabel"/>
+                        </StackPanel>
+                    </HyperlinkButton>
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+                    <PasswordBox x:Name="RouterToken" PasswordRevealMode="Hidden" IsEnabled="False"/>
+                    <Border x:Name="RouterTokenPulse" CornerRadius="4" BorderThickness="2" Opacity="0"
+                            IsHitTestVisible="False" BorderBrush="{ThemeResource AccentFillColorDefaultBrush}"/>
+                    <Border x:Name="RouterTokenPending" Padding="11,4" MinHeight="32" CornerRadius="4"
+                            Background="{ThemeResource ControlFillColorDisabledBrush}"
+                            BorderBrush="{ThemeResource ControlStrokeColorDefaultBrush}" BorderThickness="1">
+                        <TextBlock x:Name="RouterTokenPendingLabel" Style="{StaticResource RouterHint}" VerticalAlignment="Center"/>
+                    </Border>
+                    <ToggleButton x:Name="RouterShowToken" Grid.Column="1" Width="34" VerticalAlignment="Stretch" Padding="0">
+                        <FontIcon Glyph="&#xE7B3;" FontSize="16"/>
+                    </ToggleButton>
+                    <Button x:Name="RouterPaste" Grid.Column="2" VerticalAlignment="Stretch">
+                        <StackPanel Orientation="Horizontal" Spacing="8">
+                            <FontIcon Glyph="&#xE77F;" FontSize="15"/>
+                            <TextBlock x:Name="RouterPasteLabel"/>
+                        </StackPanel>
+                    </Button>
+                </Grid>
+                <Grid x:Name="RouterStorage" ColumnDefinitions="Auto,*" ColumnSpacing="7" Margin="0,7,0,0">
+                    <FontIcon Glyph="&#xE72E;" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                    <TextBlock x:Name="RouterStorageLabel" Grid.Column="1" Style="{StaticResource RouterHint}"/>
+                </Grid>
+                <Grid x:Name="RouterHttps" ColumnDefinitions="Auto,*" ColumnSpacing="10" Padding="12,8" CornerRadius="6"
+                      Margin="0,8,0,0" Background="{ThemeResource SystemFillColorAttentionBackgroundBrush}">
+                    <FontIcon Glyph="&#xE946;" FontSize="16" VerticalAlignment="Top" Margin="0,2,0,0"
+                              Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+                    <StackPanel Grid.Column="1" Spacing="3">
+                        <TextBlock x:Name="RouterHttpsTitle" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                        <TextBlock x:Name="RouterHttpsDetail" Style="{StaticResource RouterHint}"/>
+                        <Grid x:Name="RouterHttpsActions" ColumnDefinitions="*,Auto" ColumnSpacing="10" Margin="0,3,0,0"
+                              HorizontalAlignment="Left">
+                            <Button x:Name="RouterConfigure">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                                    <FontIcon Glyph="&#xE8A7;" FontSize="14"/>
+                                    <TextBlock x:Name="RouterConfigureLabel" Grid.Column="1" TextWrapping="Wrap"/>
+                                </Grid>
+                            </Button>
+                            <HyperlinkButton x:Name="RouterRetryHttps" Grid.Column="1" Padding="4">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE72C;" FontSize="15"/>
+                                    <TextBlock x:Name="RouterRetryHttpsLabel"/>
+                                </StackPanel>
+                            </HyperlinkButton>
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+            </StackPanel>
+        </Border>
+    </Grid>
+    <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="14" Padding="17,13" MinHeight="70" CornerRadius="6"
+          Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+          BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1">
+        <FontIcon x:Name="RouterNetworkIcon" Glyph="&#xE839;" FontSize="21"
+                  Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+        <StackPanel x:Name="RouterNetworkInfo" Grid.Column="1" VerticalAlignment="Center" Spacing="2"
+                    Background="Transparent">
+            <TextBlock x:Name="RouterNetworkName" FontWeight="SemiBold" TextWrapping="Wrap"/>
+            <TextBlock x:Name="RouterNetworkHint" Style="{StaticResource RouterHint}"/>
+        </StackPanel>
+        <ToggleSwitch x:Name="RouterBind" Grid.Column="2" OnContent="" OffContent="" Width="40" MinWidth="0"
+                      IsEnabled="False"/>
+    </Grid>
+</StackPanel>

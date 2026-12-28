@@ -51,6 +51,72 @@
   <data name="MenuExit" xml:space="preserve">
     <value>Lopeta</value>
   </data>
+  <data name="TrayInterface" xml:space="preserve">
+    <value>Sovitin</value>
+  </data>
+  <data name="TrayPolicy" xml:space="preserve">
+    <value>Käytäntö</value>
+  </data>
+  <data name="TrayPcPolicy" xml:space="preserve">
+    <value>PC:n käytäntö</value>
+  </data>
+  <data name="TrayDevices" xml:space="preserve">
+    <value>Laitteet</value>
+  </data>
+  <data name="TrayPin" xml:space="preserve">
+    <value>Kiinnitä</value>
+  </data>
+  <data name="TrayAllDevices" xml:space="preserve">
+    <value>Kaikki laitteet</value>
+  </data>
+  <data name="TrayUnpin" xml:space="preserve">
+    <value>Irrota</value>
+  </data>
+  <data name="TrayPinHintTitle" xml:space="preserve">
+    <value>Pikakäyttö</value>
+  </data>
+  <data name="TrayPinHintText" xml:space="preserve">
+    <value>Avaa luettelo ja napsauta laitteen vieressä olevaa nastaa.</value>
+  </data>
+  <data name="TraySearchDevices" xml:space="preserve">
+    <value>Hae nimellä, IP- tai MAC-osoitteella</value>
+  </data>
+  <data name="TrayDevicesEmpty" xml:space="preserve">
+    <value>Ei muita rekisteröityjä laitteita</value>
+  </data>
+  <data name="TrayDevicesFailed" xml:space="preserve">
+    <value>Laitteiden lataaminen epäonnistui</value>
+  </data>
+  <data name="TrayDeviceMissing" xml:space="preserve">
+    <value>Laitetta ei löytynyt</value>
+  </data>
+  <data name="TrayDeviceBlocked" xml:space="preserve">
+    <value>Pääsy estetty</value>
+  </data>
+  <data name="TrayRetry" xml:space="preserve">
+    <value>Yritä uudelleen</value>
+  </data>
+  <data name="TrayBack" xml:space="preserve">
+    <value>Takaisin</value>
+  </data>
+  <data name="TrayPolicyUnknown" xml:space="preserve">
+    <value>Tuntematon käytäntö</value>
+  </data>
+  <data name="TrayDevicePolicyFailed" xml:space="preserve">
+    <value>Laitteen käytännön muuttaminen epäonnistui</value>
+  </data>
+  <data name="TrayPinFailed" xml:space="preserve">
+    <value>Kiinnitettyjen laitteiden tallentaminen epäonnistui</value>
+  </data>
+  <data name="TrayNoMatches" xml:space="preserve">
+    <value>Ei hakutuloksia</value>
+  </data>
+  <data name="TrayRefresh" xml:space="preserve">
+    <value>Päivitä</value>
+  </data>
+  <data name="TrayApplying" xml:space="preserve">
+    <value>Otetaan käyttöön…</value>
+  </data>
   <data name="MenuInterfaces" xml:space="preserve">
     <value>Verkkosovittimet</value>
   </data>
@@ -71,9 +137,6 @@
   </data>
   <data name="PolicyDefaultDisplay" xml:space="preserve">
     <value>Oletus</value>
-  </data>
-  <data name="PolicySetMessageFormat" xml:space="preserve">
-    <value>Käyttöoikeuskäytännöksi asetettiin: {0}</value>
   </data>
   <data name="PolicyTitle" xml:space="preserve">
     <value>Käyttöoikeuskäytäntö</value>
@@ -159,17 +222,11 @@
   <data name="SettingsSaveFailedMessage" xml:space="preserve">
     <value>Asetusten tallentaminen epäonnistui.</value>
   </data>
-  <data name="SettingsSavedMessage" xml:space="preserve">
-    <value>Asetukset tallennettu.</value>
-  </data>
   <data name="SettingsShowPassword" xml:space="preserve">
     <value>Näytä salasana</value>
   </data>
   <data name="SettingsShowAccessToken" xml:space="preserve">
     <value>Näytä käyttöoikeustunnus</value>
-  </data>
-  <data name="SettingsShowPolicyNotifications" xml:space="preserve">
-    <value>Näytä ilmoitus, kun käyttöoikeuskäytäntö vaihtuu</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
     <value>Asetukset</value>
@@ -179,6 +236,30 @@
   </data>
   <data name="SettingsRouterUrlHint" xml:space="preserve">
     <value>Jätä kenttä tyhjäksi, jos haluat käyttää valitun verkkosovittimen yhdyskäytävää automaattisesti.</value>
+  </data>
+  <data name="TokenHttpsRequiredMessage" xml:space="preserve">
+    <value>Jos kirjaudut käyttöoikeustunnuksella, anna reitittimen HTTPS-osoite, jolla on luotettu varmenne.</value>
+  </data>
+  <data name="TokenHttpsSearching" xml:space="preserve">
+    <value>Etsitään reitittimen HTTPS-osoitetta…</value>
+  </data>
+  <data name="TokenHttpsFoundFormat" xml:space="preserve">
+    <value>HTTPS-osoite {0} löytyi. Varmista, että se kuuluu reitittimellesi.</value>
+  </data>
+  <data name="TokenHttpsNotFoundMessage" xml:space="preserve">
+    <value>Kirjautuminen käyttöoikeustunnuksella vaatii HTTPS-yhteyden. Avaa ”Verkkotunnus”, rekisteröi nimi ja odota varmenteen myöntämistä.</value>
+  </data>
+  <data name="TokenHttpsNotFoundFormat" xml:space="preserve">
+    <value>Reititin ei ilmoittanut HTTPS-osoitetta. Ota {0} käyttöön kohdassa ”Verkkotunnus” ja odota varmenteen myöntämistä. Voit myös antaa oman HTTPS-osoitteesi tai kirjautua salasanalla.</value>
+  </data>
+  <data name="TokenHttpsCheckFailedMessage" xml:space="preserve">
+    <value>HTTPS-osoitetta ei voitu vahvistaa. Tarkista yhteys ja reitittimen varmenne tai kirjoita osoite käsin.</value>
+  </data>
+  <data name="TokenHttpsConfigure" xml:space="preserve">
+    <value>Avaa ”Verkkotunnus”</value>
+  </data>
+  <data name="TokenHttpsRetry" xml:space="preserve">
+    <value>Hae uudelleen</value>
   </data>
   <data name="SettingsRouterUrlValidationMessage" xml:space="preserve">
     <value>Anna reitittimen täydellinen osoite, esimerkiksi http://192.168.1.1/, ilman kirjautumistietoja, kyselymerkkijonoa tai fragmenttia.</value>
@@ -196,22 +277,22 @@
     <value>Tietoja</value>
   </data>
   <data name="AboutVersionFormat" xml:space="preserve">
-    <value>{0}</value>
+    <value>Versio {0}</value>
   </data>
   <data name="AboutDescription" xml:space="preserve">
-    <value>Ilmoitusalueen apuohjelma reitittimen käyttöoikeuskäytäntöjen hallintaan.</value>
+    <value>Vaihda Keenetic- ja Netcraze-käytäntöjä Windowsin ilmaisinalueelta.</value>
   </data>
   <data name="AboutOk" xml:space="preserve">
-    <value>OK</value>
+    <value>Sulje</value>
   </data>
   <data name="AboutLicenseText" xml:space="preserve">
-    <value>Lisensoitu MIT-lisenssillä.</value>
+    <value>MIT-lisenssi</value>
   </data>
   <data name="AboutLicenseUrl" xml:space="preserve">
     <value>https://github.com/den67rus/routertray?tab=MIT-1-ov-file#MIT-1-ov-file</value>
   </data>
   <data name="AboutWebsiteText" xml:space="preserve">
-    <value>https://github.com/den67rus/routertray</value>
+    <value>Projekti GitHubissa</value>
   </data>
   <data name="AboutWebsiteUrl" xml:space="preserve">
     <value>https://github.com/den67rus/routertray</value>
@@ -225,17 +306,95 @@
   <data name="ProfilesAutomatic" xml:space="preserve">
     <value>Automaattinen valinta</value>
   </data>
+  <data name="ProfilesManual" xml:space="preserve">
+    <value>Manuaalinen valinta</value>
+  </data>
   <data name="ProfilesActiveFormat" xml:space="preserve">
     <value>Aktiivinen: {0}</value>
   </data>
   <data name="ProfilesNoneActive" xml:space="preserve">
     <value>Nykyiselle verkolle ei ole profiilia</value>
   </data>
-  <data name="ProfileChangedMessageFormat" xml:space="preserve">
-    <value>Aktiivinen reititinprofiili: {0}</value>
-  </data>
   <data name="RouterProfileUnavailableMessage" xml:space="preserve">
     <value>Nykyiseen verkkoon ei ole liitetty reititinprofiilia. Liitä verkko asetuksissa tai valitse profiili manuaalisesti.</value>
+  </data>
+  <data name="SettingsProfiles" xml:space="preserve">
+    <value>Profiilit</value>
+  </data>
+  <data name="SettingsWizard" xml:space="preserve">
+    <value>Ohjattu toiminto</value>
+  </data>
+  <data name="SettingsWizardHint" xml:space="preserve">
+    <value>Etsi ja tarkista reititin</value>
+  </data>
+  <data name="SettingsQuickAdd" xml:space="preserve">
+    <value>Pikalisäys</value>
+  </data>
+  <data name="SettingsQuickAddHint" xml:space="preserve">
+    <value>Syötä tiedot käsin</value>
+  </data>
+  <data name="SettingsOpenWizard" xml:space="preserve">
+    <value>Avaa ohjattu toiminto</value>
+  </data>
+  <data name="SettingsNewProfile" xml:space="preserve">
+    <value>Uusi profiili</value>
+  </data>
+  <data name="SettingsDraft" xml:space="preserve">
+    <value>Luonnos</value>
+  </data>
+  <data name="SettingsAdd" xml:space="preserve">
+    <value>Lisää</value>
+  </data>
+  <data name="SettingsNoBinding" xml:space="preserve">
+    <value>Ei liitosta</value>
+  </data>
+  <data name="SettingsNetworks" xml:space="preserve">
+    <value>Profiilin verkot</value>
+  </data>
+  <data name="SettingsCurrent" xml:space="preserve">
+    <value>Nykyinen verkko</value>
+  </data>
+  <data name="SettingsDetach" xml:space="preserve">
+    <value>Poista liitos</value>
+  </data>
+  <data name="SettingsRename" xml:space="preserve">
+    <value>Nimeä uudelleen</value>
+  </data>
+  <data name="SettingsMore" xml:space="preserve">
+    <value>Lisää toimintoja</value>
+  </data>
+  <data name="SettingsAutoStartHint" xml:space="preserve">
+    <value>RouterTray näkyy ilmoitusalueella, kun kirjaudut sisään.</value>
+  </data>
+  <data name="SettingsShowDevicesInTray" xml:space="preserve">
+    <value>Näytä laitteet ilmaisinalueen valikossa</value>
+  </data>
+  <data name="SettingsShowDevicesInTrayHint" xml:space="preserve">
+    <value>Laitteet pysyvät kiinnitettyinä, vaikka piilotat osion.</value>
+  </data>
+  <data name="SettingsAutoProfile" xml:space="preserve">
+    <value>Valitse profiili automaattisesti</value>
+  </data>
+  <data name="SettingsAutoProfileHint" xml:space="preserve">
+    <value>Kun verkko vaihtuu, käytä uuteen verkkoon liitettyä profiilia.</value>
+  </data>
+  <data name="SettingsUpdateOptions" xml:space="preserve">
+    <value>Päivitysasetukset</value>
+  </data>
+  <data name="SettingsChannelHint" xml:space="preserve">
+    <value>Valitse vakaat versiot tai esiversiot.</value>
+  </data>
+  <data name="SettingsBindFormat" xml:space="preserve">
+    <value>Liitä {0}</value>
+  </data>
+  <data name="SettingsBoundToFormat" xml:space="preserve">
+    <value>Verkko on nyt liitetty profiiliin ”{0}”.</value>
+  </data>
+  <data name="SettingsDiscardDraft" xml:space="preserve">
+    <value>Peruutetaanko profiilin lisääminen ja poistetaanko luonnos?</value>
+  </data>
+  <data name="SettingsProfileAdded" xml:space="preserve">
+    <value>Profiili lisätty. Tallenna muutokset.</value>
   </data>
   <data name="SettingsProfilesTab" xml:space="preserve">
     <value>Reititinprofiilit</value>
@@ -321,116 +480,204 @@
   <data name="SetupStepRouter" xml:space="preserve">
     <value>Reititin</value>
   </data>
-  <data name="SetupStepAuthentication" xml:space="preserve">
-    <value>Kirjautuminen</value>
-  </data>
-  <data name="SetupStepDevice" xml:space="preserve">
-    <value>Laite</value>
-  </data>
   <data name="SetupStepFinish" xml:space="preserve">
     <value>Tarkistus</value>
   </data>
   <data name="SetupWelcomeTitle" xml:space="preserve">
-    <value>Yhdistetään RouterTray reitittimeesi</value>
+    <value>Tervetuloa RouterTrayhin</value>
   </data>
   <data name="SetupWelcomeSubtitle" xml:space="preserve">
-    <value>Tämä ohjattu toiminto luo ensimmäisen reititinprofiilisi viidessä vaiheessa ja kertoo kaiken toimivaan yhteyteen tarvittavan.</value>
+    <value>Vaihda tämän tietokoneen käyttöoikeuskäytäntöä suoraan Windowsin ilmaisinalueelta.</value>
   </data>
   <data name="SetupAddProfileWelcomeTitle" xml:space="preserve">
     <value>Lisätään RouterTrayhin toinen reititin</value>
   </data>
   <data name="SetupAddProfileWelcomeSubtitle" xml:space="preserve">
-    <value>Tämä ohjattu toiminto luo uuden reititinprofiilin viidessä vaiheessa ja tekee samat yhteys- ja laitetarkistukset kuin ensiasetuksessa.</value>
+    <value>Voit liittää profiilin tähän verkkoon, jolloin RouterTray valitsee sen automaattisesti.</value>
   </data>
-  <data name="SetupWelcomeBeforeTitle" xml:space="preserve">
-    <value>Ennen aloittamista</value>
+  <data name="SetupWelcomeDetecting" xml:space="preserve">
+    <value>Tunnistetaan…</value>
   </data>
-  <data name="SetupWelcomeRouterTitle" xml:space="preserve">
-    <value>Yhdistä tämä tietokone reitittimeen</value>
+  <data name="SetupWelcomeConnection" xml:space="preserve">
+    <value>Wi-Fi tai Ethernet</value>
   </data>
-  <data name="SetupWelcomeRouterDescription" xml:space="preserve">
-    <value>Käytä hallittavan Keenetic- tai Netcraze-reitittimen Wi-Fi- tai Ethernet-verkkoa.</value>
+  <data name="SetupWelcomeWifi" xml:space="preserve">
+    <value>Wi-Fi-yhteys</value>
   </data>
-  <data name="SetupWelcomePoliciesTitle" xml:space="preserve">
-    <value>Luo reitittimeen käyttöoikeuskäytännöt</value>
+  <data name="SetupWelcomeSearching" xml:space="preserve">
+    <value>Etsitään reititintä…</value>
   </data>
-  <data name="SetupWelcomePoliciesDescription" xml:space="preserve">
-    <value>RouterTray vaihtaa olemassa olevien käytäntöjen välillä muuttamatta niitä. Ohjattu toiminto voi rekisteröidä tämän tietokoneen kotiverkon laitteeksi.</value>
+  <data name="SetupWelcomeBrands" xml:space="preserve">
+    <value>Keenetic tai Netcraze</value>
   </data>
-  <data name="SetupWelcomeCredentialsTitle" xml:space="preserve">
-    <value>Pidä kirjautumistiedot valmiina</value>
+  <data name="SetupWelcomeMissing" xml:space="preserve">
+    <value>Reititintä ei löytynyt</value>
   </data>
-  <data name="SetupWelcomeCredentialsDescription" xml:space="preserve">
-    <value>Käytä järjestelmänvalvojan tiliä, erillistä verkkokäyttöliittymään pääsevää käyttäjää tai käyttöoikeustunnusta laiteohjelmistossa 5.2 tai uudemmassa.</value>
+  <data name="SetupWelcomeTrayTitle" xml:space="preserve">
+    <value>Käyttöoikeuskäytännöt ilmaisinalueella</value>
   </data>
-  <data name="SetupWelcomeSecurityNote" xml:space="preserve">
-    <value>Salasana tai käyttöoikeustunnus salataan nykyiselle Windows-käyttäjälle eikä sitä koskaan tallenneta selväkielisenä.</value>
+  <data name="SetupWelcomeTrayInstruction" xml:space="preserve">
+    <value>Napsauta kellon vieressä olevaa RouterTray-kuvaketta ja valitse tälle tietokoneelle käytäntö.</value>
+  </data>
+  <data name="SetupWelcomeWizardHint" xml:space="preserve">
+    <value>Ohjattu toiminto auttaa muodostamaan yhteyden reitittimeen ja rekisteröimään laitteen.</value>
+  </data>
+  <data name="SetupWelcomePreview" xml:space="preserve">
+    <value>Esimerkki ilmaisinalueen valikosta</value>
+  </data>
+  <data name="SetupWelcomePreviewDescription" xml:space="preserve">
+    <value>Esimerkissä on valittuna käytäntö ”Työ-VPN”.</value>
+  </data>
+  <data name="SetupWelcomeDirect" xml:space="preserve">
+    <value>Suora</value>
+  </data>
+  <data name="SetupWelcomeWork" xml:space="preserve">
+    <value>Työ-VPN</value>
+  </data>
+  <data name="SetupWelcomeFamily" xml:space="preserve">
+    <value>Perhe</value>
   </data>
   <data name="SetupRouterTitle" xml:space="preserve">
-    <value>Missä reitittimesi on?</value>
+    <value>Yhteys reitittimeen</value>
   </data>
   <data name="SetupRouterSubtitle" xml:space="preserve">
-    <value>Nimeä yhteys ja anna sitten RouterTrayn etsiä reititin automaattisesti tai kirjoita sen osoite itse.</value>
+    <value>Miten reititin etsitään?</value>
   </data>
   <data name="SetupDefaultProfileName" xml:space="preserve">
     <value>Pääreititin</value>
   </data>
-  <data name="SetupAutomaticAddress" xml:space="preserve">
-    <value>Käytä nykyisen verkon yhdyskäytävää (suositus)</value>
+  <data name="SetupFindAutomatically" xml:space="preserve">
+    <value>Etsi automaattisesti</value>
   </data>
-  <data name="SetupAutomaticAddressDescription" xml:space="preserve">
-    <value>Sopii parhaiten, kun reititin on tämän Wi-Fi- tai Ethernet-verkon yhdyskäytävä. Osoitetta ei tarvitse tallentaa.</value>
+  <data name="SetupEditRouter" xml:space="preserve">
+    <value>Muokkaa</value>
+  </data>
+  <data name="SetupAddressDone" xml:space="preserve">
+    <value>Valmis</value>
+  </data>
+  <data name="SetupRouterAddressChanged" xml:space="preserve">
+    <value>Reitittimen osoite on muuttunut. Tarkista osoite ja syötä kirjautumistiedot uudelleen.</value>
+  </data>
+  <data name="SetupAutomaticAddress" xml:space="preserve">
+    <value>Automaattisesti</value>
+  </data>
+  <data name="SetupLocalAddress" xml:space="preserve">
+    <value>Paikallinen osoite</value>
+  </data>
+  <data name="SetupTokenAddress" xml:space="preserve">
+    <value>HTTPS käyttöoikeustunnukselle</value>
+  </data>
+  <data name="SetupRouterFound" xml:space="preserve">
+    <value>Reititin löytyi</value>
+  </data>
+  <data name="SetupGatewayFound" xml:space="preserve">
+    <value>Yhdyskäytävä löytyi</value>
+  </data>
+  <data name="SetupGatewayHint" xml:space="preserve">
+    <value>Käytössä on nykyisen verkon yhdyskäytävä.</value>
+  </data>
+  <data name="SetupTokenAddressHint" xml:space="preserve">
+    <value>Tarkista osoite ennen kuin kirjaudut käyttöoikeustunnuksella.</value>
+  </data>
+  <data name="SetupPasswordWithoutHttps" xml:space="preserve">
+    <value>Voit kirjautua salasanalla ilman HTTPS-yhteyttä.</value>
   </data>
   <data name="SetupDetectingNetwork" xml:space="preserve">
     <value>Tunnistetaan nykyistä verkkoa ja yhdyskäytävää...</value>
   </data>
   <data name="SetupRouterDetectedFormat" xml:space="preserve">
-    <value>Tunnistettu reitittimen osoite: {0}</value>
+    <value>{0} löytyi</value>
   </data>
   <data name="SetupRouterNotDetected" xml:space="preserve">
     <value>Yhdyskäytävää ei juuri nyt näy. Voit jatkaa; RouterTray yrittää uudelleen, kun verkko on käytettävissä.</value>
   </data>
   <data name="SetupManualAddress" xml:space="preserve">
-    <value>Kirjoita reitittimen osoite käsin</value>
+    <value>Manuaalisesti</value>
   </data>
   <data name="SetupManualAddressDescription" xml:space="preserve">
-    <value>Käytä täydellistä HTTP- tai HTTPS-osoitetta, esimerkiksi http://192.168.1.1/.</value>
+    <value>Kirjoita reitittimen koko osoite. Kirjautuminen käyttöoikeustunnuksella vaatii HTTPS-yhteyden.</value>
   </data>
   <data name="SetupBindCurrentNetwork" xml:space="preserve">
-    <value>Käytä tätä profiilia automaattisesti nykyisessä Windows-verkossa</value>
-  </data>
-  <data name="SetupCurrentNetworkFormat" xml:space="preserve">
-    <value>Nykyinen verkko: {0}</value>
+    <value>Valitse tämä profiili automaattisesti tässä verkossa</value>
   </data>
   <data name="SetupNetworkUnavailable" xml:space="preserve">
     <value>Windows ei tunnistanut nykyistä verkkoa. Voit valita tämän profiilin ilmaisinalueelta käsin.</value>
   </data>
-  <data name="SetupAuthenticationTitle" xml:space="preserve">
-    <value>Miten RouterTrayn tulee kirjautua?</value>
-  </data>
-  <data name="SetupAuthenticationSubtitle" xml:space="preserve">
-    <value>Valitse yksi tapa. Näitä tunnistetietoja käytetään vain yhteydenpitoon reitittimen kanssa paikallisverkossa.</value>
-  </data>
   <data name="SetupCredentialsInstruction" xml:space="preserve">
-    <value>Luo vähimpien oikeuksien periaatteen mukaisesti reitittimeen erillinen käyttäjä ja anna sille vain pääsy verkkokäyttöliittymään. Myös järjestelmänvalvojan tili toimii.</value>
+    <value>Avaa ”Hallinta” → ”Käyttäjät ja käyttöoikeudet”.
+Luo käyttäjä ja anna hänelle pääsy vain verkkokäyttöliittymään.</value>
   </data>
   <data name="SetupPasswordMethodDescription" xml:space="preserve">
-    <value>Toimii tuetuissa Keenetic- ja Netcraze-laiteohjelmistoissa NDW2- tai NDW4-todennuksella.</value>
+    <value>Käytä tiliä, jolla on pääsy verkkokäyttöliittymään. HTTPS on valinnainen.</value>
   </data>
   <data name="SetupTokenMethodDescription" xml:space="preserve">
-    <value>Käytettävissä laiteohjelmistossa 5.2 tai uudemmassa. Liitä reitittimen luoma käyttöoikeustunnus.</value>
+    <value>Vaatii laiteohjelmistoversion 5.2 tai uudemman ja HTTPS-yhteyden. Liitä reitittimen luoma käyttöoikeustunnus.</value>
   </data>
   <data name="SetupOpenRouter" xml:space="preserve">
-    <value>Avaa reitittimen verkkokäyttöliittymä</value>
+    <value>Avaa verkkokäyttöliittymä</value>
+  </data>
+  <data name="SetupTokenChoiceHint" xml:space="preserve">
+    <value>Käyttöoikeustunnus korvaa salasanan. Se vaatii HTTPS-yhteyden ja laiteohjelmistoversion 5.2 tai uudemman.</value>
+  </data>
+  <data name="SetupWebPasswordHint" xml:space="preserve">
+    <value>Käytä reitittimen verkkokäyttöliittymän salasanaa, älä Wi-Fi-salasanaa.</value>
+  </data>
+  <data name="SetupCredentialsTitle" xml:space="preserve">
+    <value>Erillinen tili RouterTraylle</value>
+  </data>
+  <data name="SetupPasswordStored" xml:space="preserve">
+    <value>Salasana tallennetaan salattuna.</value>
+  </data>
+  <data name="SetupTokenStored" xml:space="preserve">
+    <value>Käyttöoikeustunnus tallennetaan salattuna.</value>
+  </data>
+  <data name="SetupPaste" xml:space="preserve">
+    <value>Liitä</value>
+  </data>
+  <data name="SetupTokenLabel" xml:space="preserve">
+    <value>Käyttöoikeustunnus</value>
+  </data>
+  <data name="SetupCreateToken" xml:space="preserve">
+    <value>Luo käyttöoikeustunnus</value>
+  </data>
+  <data name="SetupCreateUser" xml:space="preserve">
+    <value>Luo käyttäjä</value>
+  </data>
+  <data name="SetupHttpsFound" xml:space="preserve">
+    <value>HTTPS-osoite löytyi</value>
+  </data>
+  <data name="SetupHttpsConfirm" xml:space="preserve">
+    <value>Varmista, että osoite kuuluu reitittimellesi.</value>
+  </data>
+  <data name="SetupHttpsMissing" xml:space="preserve">
+    <value>HTTPS-osoitetta ei löytynyt</value>
+  </data>
+  <data name="SetupHttpsRegister" xml:space="preserve">
+    <value>Rekisteröi verkkotunnus ja odota varmenteen myöntämistä.</value>
+  </data>
+  <data name="SetupHttpsRetryHint" xml:space="preserve">
+    <value>Palaa RouterTrayhin ja valitse ”Hae uudelleen”.</value>
+  </data>
+  <data name="SetupTokenPending" xml:space="preserve">
+    <value>Kenttä tulee käyttöön, kun HTTPS-osoite löytyy</value>
+  </data>
+  <data name="SetupHttpsManualHint" xml:space="preserve">
+    <value>Anna reitittimen HTTPS-osoite, jolla on luotettu varmenne.</value>
   </data>
   <data name="SetupDeviceTitle" xml:space="preserve">
-    <value>Tarkista tämä laite</value>
+    <value>Tämä tietokone</value>
   </data>
   <data name="SetupDeviceSubtitle" xml:space="preserve">
-    <value>Reitittimen täytyy tuntea tämän tietokoneen MAC-osoite, jotta RouterTray voi määrittää sille käyttöoikeuskäytännöt luotettavasti.</value>
+    <value>Reititin tunnistaa tietokoneen tämän osoitteen perusteella ja käyttää sille valittua käyttöoikeuskäytäntöä.</value>
   </data>
   <data name="SetupDeviceCurrentTitle" xml:space="preserve">
     <value>Nykyinen yhteys</value>
+  </data>
+  <data name="SetupDeviceNetwork" xml:space="preserve">
+    <value>Verkko</value>
+  </data>
+  <data name="SetupDeviceConnection" xml:space="preserve">
+    <value>Yhteys</value>
   </data>
   <data name="SetupDeviceAdapter" xml:space="preserve">
     <value>Verkkosovitin</value>
@@ -438,26 +685,44 @@
   <data name="SetupDeviceMacAddress" xml:space="preserve">
     <value>MAC-osoite</value>
   </data>
+  <data name="SetupDeviceMacHelpTitle" xml:space="preserve">
+    <value>Mihin MAC-osoitetta tarvitaan?</value>
+  </data>
   <data name="SetupDeviceUnavailable" xml:space="preserve">
     <value>Ei tunnistettu</value>
   </data>
+  <data name="SetupTemporaryMacTitle" xml:space="preserve">
+    <value>Yksityinen MAC-osoite voi muuttua</value>
+  </data>
   <data name="SetupTemporaryMacWarning" xml:space="preserve">
-    <value>Paikallisesti hallinnoitu MAC-osoite havaittiin. Windows käyttää tätä muotoa satunnaisille laiteosoitteille. Jos osoite muuttuu, reititin ei enää tunnista tätä tietokonetta eikä käytäntöjen vaihtaminen toimi oikein. Poista ”Satunnaiset laiteosoitteet” käytöstä tässä Wi-Fi-verkossa, yhdistä uudelleen ja valitse ”Tarkista uudelleen”.</value>
+    <value>Jos osoite muuttuu, reititin ei enää tunnista tietokonetta.</value>
+  </data>
+  <data name="SetupTemporaryMacWifi" xml:space="preserve">
+    <value>Poista satunnaiset laiteosoitteet käytöstä tässä verkossa,</value>
+  </data>
+  <data name="SetupTemporaryMacReconnect" xml:space="preserve">
+    <value>muodosta yhteys uudelleen ja valitse ”Tarkista uudelleen”.</value>
+  </data>
+  <data name="SetupTemporaryMacWired" xml:space="preserve">
+    <value>Jos muutit MAC-osoitetta, valitse ”Tarkista uudelleen”.</value>
   </data>
   <data name="SetupTemporaryMacAcknowledge" xml:space="preserve">
     <value>Ymmärrän riskin ja haluan jatkaa nykyisellä MAC-osoitteella</value>
   </data>
   <data name="SetupOpenWifiSettings" xml:space="preserve">
-    <value>Avaa Windowsin Wi-Fi-asetukset</value>
+    <value>Avaa Wi-Fi-asetukset</value>
   </data>
   <data name="SetupDeviceRegistrationTitle" xml:space="preserve">
-    <value>Rekisteröinti reitittimeen</value>
+    <value>Rekisteröi tietokone</value>
   </data>
   <data name="SetupDeviceRegistrationDescription" xml:space="preserve">
-    <value>Jos laitetta ei ole vielä rekisteröity, anna sille tunnistettava nimi ja lisää se reitittimen kotiverkon laiteluetteloon.</value>
+    <value>Reitittimen on tunnistettava tietokone, jotta se voi soveltaa siihen käyttöoikeuskäytäntöjä.</value>
   </data>
   <data name="SetupDeviceName" xml:space="preserve">
     <value>Laitteen nimi</value>
+  </data>
+  <data name="SetupDeviceNameHint" xml:space="preserve">
+    <value>Tämä nimi näkyy reitittimen laiteluettelossa.</value>
   </data>
   <data name="SetupDeviceNotChecked" xml:space="preserve">
     <value>Laitteen rekisteröintiä ei ole vielä tarkistettu.</value>
@@ -465,17 +730,23 @@
   <data name="SetupCheckingDevice" xml:space="preserve">
     <value>Tarkistetaan MAC-osoitetta reitittimestä...</value>
   </data>
+  <data name="SetupDeviceRegisteredStatus" xml:space="preserve">
+    <value>Rekisteröity reitittimeen</value>
+  </data>
   <data name="SetupDeviceRegisteredFormat" xml:space="preserve">
-    <value>Laite on rekisteröity nimellä ”{0}”.</value>
+    <value>Reititin tunnistaa tämän tietokoneen nimellä ”{0}”.</value>
   </data>
   <data name="SetupDeviceRegisteredNoName" xml:space="preserve">
-    <value>Laite on jo rekisteröity reitittimeen.</value>
+    <value>Laite on rekisteröity</value>
   </data>
   <data name="SetupDeviceNotRegistered" xml:space="preserve">
-    <value>Tätä MAC-osoitetta ei ole rekisteröity. Anna nimi ja valitse ”Rekisteröi”.</value>
+    <value>Laitetta ei ole vielä rekisteröity</value>
   </data>
   <data name="SetupRegisterDevice" xml:space="preserve">
     <value>Rekisteröi</value>
+  </data>
+  <data name="SetupRegisteringDeviceShort" xml:space="preserve">
+    <value>Rekisteröidään…</value>
   </data>
   <data name="SetupRegisteringDevice" xml:space="preserve">
     <value>Rekisteröidään laitetta ja tallennetaan reitittimen asetuksia...</value>
@@ -498,26 +769,71 @@
   <data name="SetupDeviceRegistrationFailed" xml:space="preserve">
     <value>Laitetta ei voitu tarkistaa tai rekisteröidä. Tarkista reititinkäyttäjän oikeudet ja yritä uudelleen.</value>
   </data>
-  <data name="SetupFinishTitle" xml:space="preserve">
-    <value>Tarkista yhteys</value>
+  <data name="SetupReviewTitle" xml:space="preserve">
+    <value>Profiilin tarkistus</value>
   </data>
-  <data name="SetupFinishSubtitle" xml:space="preserve">
-    <value>Tarkista profiili ja varmista, että RouterTray näkee rekisteröidyn laitteen ja pystyy lataamaan käyttöoikeuskäytännöt.</value>
+  <data name="SetupReviewDeviceTitle" xml:space="preserve">
+    <value>Laite ja yhteys</value>
   </data>
-  <data name="SetupSummaryRouter" xml:space="preserve">
-    <value>Reititin</value>
+  <data name="SetupReviewPoliciesTitle" xml:space="preserve">
+    <value>Käyttöoikeuskäytännöt</value>
+  </data>
+  <data name="SetupReviewPoliciesPending" xml:space="preserve">
+    <value>RouterTray tarkistaa käytännöt automaattisesti rekisteröinnin jälkeen.</value>
+  </data>
+  <data name="SetupReviewProfile" xml:space="preserve">
+    <value>Profiilin asetukset</value>
+  </data>
+  <data name="SetupReviewProfileDetails" xml:space="preserve">
+    <value>Profiilin tiedot</value>
+  </data>
+  <data name="SetupReviewResults" xml:space="preserve">
+    <value>Tarkistuksen tulokset</value>
+  </data>
+  <data name="SetupReviewAddress" xml:space="preserve">
+    <value>Reitittimen osoite</value>
+  </data>
+  <data name="SetupReviewLogin" xml:space="preserve">
+    <value>Reitittimeen kirjautuminen</value>
+  </data>
+  <data name="SetupReviewAutoSelect" xml:space="preserve">
+    <value>Automaattinen profiilin valinta</value>
+  </data>
+  <data name="SetupReviewConnected" xml:space="preserve">
+    <value>Yhteys muodostettu</value>
+  </data>
+  <data name="SetupReviewHint" xml:space="preserve">
+    <value>Voit vaihtaa käyttöoikeuskäytäntöä RouterTray-valikosta.</value>
+  </data>
+  <data name="SetupReviewNoPolicies" xml:space="preserve">
+    <value>Käyttöoikeuskäytäntöjä ei löytynyt</value>
+  </data>
+  <data name="SetupReviewCreatePolicies" xml:space="preserve">
+    <value>Voit lisätä profiilin nyt. Luo käytännöt reitittimessä, jotta voit vaihtaa niiden välillä.</value>
+  </data>
+  <data name="SetupReviewTimeout" xml:space="preserve">
+    <value>Reititin ei vastannut</value>
+  </data>
+  <data name="SetupReviewError" xml:space="preserve">
+    <value>Yhteyttä ei voitu tarkistaa</value>
+  </data>
+  <data name="SetupReviewLater" xml:space="preserve">
+    <value>Voit lisätä profiilin nyt ja tarkistaa yhteyden myöhemmin.</value>
+  </data>
+  <data name="SetupReviewNetworkFormat" xml:space="preserve">
+    <value>Verkossa {0}</value>
+  </data>
+  <data name="SetupReviewCheckNetworkFormat" xml:space="preserve">
+    <value>Tarkista yhteys verkkoon {0} ja yritä uudelleen.</value>
+  </data>
+  <data name="SetupReviewPoliciesFormat" xml:space="preserve">
+    <value>Tietokone on rekisteröity. Käyttöoikeuskäytäntöjä löytyi: {0}.</value>
   </data>
   <data name="SetupSummaryAuthentication" xml:space="preserve">
     <value>Kirjautumistapa</value>
   </data>
-  <data name="SetupSummaryNetwork" xml:space="preserve">
-    <value>Profiilin valinta</value>
-  </data>
   <data name="SetupSummaryDevice" xml:space="preserve">
     <value>Laite</value>
-  </data>
-  <data name="SetupAutomaticAddressSummaryFormat" xml:space="preserve">
-    <value>Automaattisesti kohteen {0} kautta</value>
   </data>
   <data name="SetupAutomaticAddressUnavailable" xml:space="preserve">
     <value>Automaattisesti aktiivisen verkon yhdyskäytävän kautta</value>
@@ -525,32 +841,17 @@
   <data name="SetupNetworkNotBound" xml:space="preserve">
     <value>Valitse tämä profiili käsin ilmaisinalueelta</value>
   </data>
-  <data name="SetupConnectionCheckTitle" xml:space="preserve">
-    <value>Yhteystesti</value>
-  </data>
   <data name="SetupConnectionCheckDescription" xml:space="preserve">
     <value>RouterTray kirjautuu sisään ja pyytää käyttöoikeuskäytäntöjen luettelon muuttamatta reitittimen asetuksia.</value>
-  </data>
-  <data name="SetupConnectionNotChecked" xml:space="preserve">
-    <value>Yhteyttä ei ole vielä tarkistettu.</value>
-  </data>
-  <data name="SetupTestConnection" xml:space="preserve">
-    <value>Testaa yhteys</value>
   </data>
   <data name="SetupTestingConnection" xml:space="preserve">
     <value>Yhdistetään reitittimeen...</value>
   </data>
-  <data name="SetupConnectionSuccessFormat" xml:space="preserve">
-    <value>Yhteys muodostettu. Käytäntöjä löytyi: {0}.</value>
-  </data>
-  <data name="SetupConnectionSuccessNoPolicies" xml:space="preserve">
-    <value>Yhteys muodostettiin, mutta käyttöoikeuskäytäntöjä ei löytynyt. Luo ne reitittimen verkkokäyttöliittymässä.</value>
-  </data>
   <data name="SetupConnectionNoEndpoint" xml:space="preserve">
-    <value>Reitittimen osoite ei ole käytettävissä. Yhdistä reitittimen verkkoon tai palaa takaisin ja kirjoita osoite käsin.</value>
+    <value>Reitittimen osoite ei ole käytettävissä. Yhdistä reitittimen verkkoon tai anna osoite käsin vaiheessa ”Yhteys”.</value>
   </data>
   <data name="SetupConnectionAuthFailed" xml:space="preserve">
-    <value>Todennus epäonnistui. Palaa takaisin ja tarkista käyttäjänimi, salasana tai käyttöoikeustunnus.</value>
+    <value>Kirjautuminen epäonnistui. Tarkista käyttäjänimi ja salasana tai käyttöoikeustunnus vaiheessa ”Yhteys”.</value>
   </data>
   <data name="SetupConnectionUnreachable" xml:space="preserve">
     <value>Reitittimeen ei saatu yhteyttä. Tarkista osoite ja verkkoyhteys.</value>
@@ -560,9 +861,6 @@
   </data>
   <data name="SetupConnectionApiFailed" xml:space="preserve">
     <value>Reititin vastasi, mutta sen ohjelmointirajapintaa ei voitu lukea. Tarkista laiteohjelmiston tuki ja käyttöoikeudet.</value>
-  </data>
-  <data name="SetupConnectionDeviceNotRegistered" xml:space="preserve">
-    <value>Yhteys toimii, mutta nykyistä MAC-osoitetta ei ole enää rekisteröity reitittimeen. Palaa vaiheeseen ”Laite”.</value>
   </data>
   <data name="SetupTrayHint" xml:space="preserve">
     <value>Määrityksen jälkeen RouterTray pysyy Windowsin ilmaisinalueella. Valitse käytäntö napsauttamalla sinistä R-kuvaketta hiiren ykköspainikkeella ja avaa asetukset napsauttamalla sitä kakkospainikkeella.</value>

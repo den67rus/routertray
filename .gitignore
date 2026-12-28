@@ -22,6 +22,13 @@ _ReSharper*/
 # Test results
 TestResults/
 
+# Local design notes and static references for the animated setup wizard
+/design-qa.md
+/src/RouterTray/Resources/Welcome/Ethernet.png
+/src/RouterTray/Resources/Welcome/Missing.png
+/src/RouterTray/Resources/Welcome/Searching.png
+/src/RouterTray/Resources/Welcome/Wifi.png
+
 # Logs
 *.log
 

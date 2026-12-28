@@ -51,6 +51,72 @@
   <data name="MenuExit" xml:space="preserve">
     <value>Beenden</value>
   </data>
+  <data name="TrayInterface" xml:space="preserve">
+    <value>Adapter</value>
+  </data>
+  <data name="TrayPolicy" xml:space="preserve">
+    <value>Richtlinie</value>
+  </data>
+  <data name="TrayPcPolicy" xml:space="preserve">
+    <value>PC-Richtlinie</value>
+  </data>
+  <data name="TrayDevices" xml:space="preserve">
+    <value>Geräte</value>
+  </data>
+  <data name="TrayPin" xml:space="preserve">
+    <value>Anheften</value>
+  </data>
+  <data name="TrayAllDevices" xml:space="preserve">
+    <value>Alle Geräte</value>
+  </data>
+  <data name="TrayUnpin" xml:space="preserve">
+    <value>Lösen</value>
+  </data>
+  <data name="TrayPinHintTitle" xml:space="preserve">
+    <value>Schnellzugriff</value>
+  </data>
+  <data name="TrayPinHintText" xml:space="preserve">
+    <value>Öffnen Sie die Liste und klicken Sie auf die Stecknadel neben dem Gerät.</value>
+  </data>
+  <data name="TraySearchDevices" xml:space="preserve">
+    <value>Name, IP- oder MAC-Adresse</value>
+  </data>
+  <data name="TrayDevicesEmpty" xml:space="preserve">
+    <value>Keine weiteren registrierten Geräte</value>
+  </data>
+  <data name="TrayDevicesFailed" xml:space="preserve">
+    <value>Geräte konnten nicht geladen werden</value>
+  </data>
+  <data name="TrayDeviceMissing" xml:space="preserve">
+    <value>Gerät nicht gefunden</value>
+  </data>
+  <data name="TrayDeviceBlocked" xml:space="preserve">
+    <value>Zugriff blockiert</value>
+  </data>
+  <data name="TrayRetry" xml:space="preserve">
+    <value>Erneut versuchen</value>
+  </data>
+  <data name="TrayBack" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="TrayPolicyUnknown" xml:space="preserve">
+    <value>Unbekannte Richtlinie</value>
+  </data>
+  <data name="TrayDevicePolicyFailed" xml:space="preserve">
+    <value>Geräterichtlinie konnte nicht geändert werden</value>
+  </data>
+  <data name="TrayPinFailed" xml:space="preserve">
+    <value>Angeheftete Geräte konnten nicht gespeichert werden</value>
+  </data>
+  <data name="TrayNoMatches" xml:space="preserve">
+    <value>Keine Treffer</value>
+  </data>
+  <data name="TrayRefresh" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="TrayApplying" xml:space="preserve">
+    <value>Wird angewendet…</value>
+  </data>
   <data name="MenuInterfaces" xml:space="preserve">
     <value>Netzwerkadapter</value>
   </data>
@@ -71,9 +137,6 @@
   </data>
   <data name="PolicyDefaultDisplay" xml:space="preserve">
     <value>Standard</value>
-  </data>
-  <data name="PolicySetMessageFormat" xml:space="preserve">
-    <value>Zugangsrichtlinie festgelegt: {0}</value>
   </data>
   <data name="PolicyTitle" xml:space="preserve">
     <value>Zugangsrichtlinie</value>
@@ -159,17 +222,11 @@
   <data name="SettingsSaveFailedMessage" xml:space="preserve">
     <value>Die Einstellungen konnten nicht gespeichert werden.</value>
   </data>
-  <data name="SettingsSavedMessage" xml:space="preserve">
-    <value>Einstellungen gespeichert.</value>
-  </data>
   <data name="SettingsShowPassword" xml:space="preserve">
     <value>Kennwort anzeigen</value>
   </data>
   <data name="SettingsShowAccessToken" xml:space="preserve">
     <value>Zugriffstoken anzeigen</value>
-  </data>
-  <data name="SettingsShowPolicyNotifications" xml:space="preserve">
-    <value>Benachrichtigung beim Wechsel der Zugangsrichtlinie anzeigen</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
     <value>Einstellungen</value>
@@ -179,6 +236,30 @@
   </data>
   <data name="SettingsRouterUrlHint" xml:space="preserve">
     <value>Lassen Sie dieses Feld leer, um automatisch das Gateway des ausgewählten Netzwerkadapters zu verwenden.</value>
+  </data>
+  <data name="TokenHttpsRequiredMessage" xml:space="preserve">
+    <value>Geben Sie für die Anmeldung mit Token die HTTPS-Adresse des Routers mit einem vertrauenswürdigen Zertifikat ein.</value>
+  </data>
+  <data name="TokenHttpsSearching" xml:space="preserve">
+    <value>HTTPS-Adresse des Routers wird gesucht…</value>
+  </data>
+  <data name="TokenHttpsFoundFormat" xml:space="preserve">
+    <value>HTTPS-Adresse {0} gefunden. Prüfen Sie, ob sie zu Ihrem Router gehört.</value>
+  </data>
+  <data name="TokenHttpsNotFoundMessage" xml:space="preserve">
+    <value>Die Anmeldung mit Token erfordert HTTPS. Öffnen Sie „Domainname“, registrieren Sie einen Namen und warten Sie, bis das Zertifikat ausgestellt ist.</value>
+  </data>
+  <data name="TokenHttpsNotFoundFormat" xml:space="preserve">
+    <value>Der Router hat keine HTTPS-Adresse gemeldet. Aktivieren Sie unter „Domainname“ {0} und warten Sie, bis das Zertifikat ausgestellt ist. Sie können auch eine eigene HTTPS-Adresse eingeben oder sich mit einem Passwort anmelden.</value>
+  </data>
+  <data name="TokenHttpsCheckFailedMessage" xml:space="preserve">
+    <value>Die HTTPS-Adresse konnte nicht überprüft werden. Prüfen Sie die Verbindung und das Zertifikat des Routers oder geben Sie die Adresse manuell ein.</value>
+  </data>
+  <data name="TokenHttpsConfigure" xml:space="preserve">
+    <value>„Domainname“ öffnen</value>
+  </data>
+  <data name="TokenHttpsRetry" xml:space="preserve">
+    <value>Erneut suchen</value>
   </data>
   <data name="SettingsRouterUrlValidationMessage" xml:space="preserve">
     <value>Geben Sie die vollständige Routeradresse ein, zum Beispiel http://192.168.1.1/, ohne Anmeldedaten, Abfrage oder Fragment.</value>
@@ -196,22 +277,22 @@
     <value>Info</value>
   </data>
   <data name="AboutVersionFormat" xml:space="preserve">
-    <value>{0}</value>
+    <value>Version {0}</value>
   </data>
   <data name="AboutDescription" xml:space="preserve">
-    <value>Dienstprogramm im Infobereich zur Verwaltung der Zugangsrichtlinien des Routers.</value>
+    <value>Wechseln Sie Keenetic- und Netcraze-Richtlinien im Windows-Infobereich.</value>
   </data>
   <data name="AboutOk" xml:space="preserve">
-    <value>OK</value>
+    <value>Schließen</value>
   </data>
   <data name="AboutLicenseText" xml:space="preserve">
-    <value>Lizenziert unter der MIT-Lizenz.</value>
+    <value>MIT-Lizenz</value>
   </data>
   <data name="AboutLicenseUrl" xml:space="preserve">
     <value>https://github.com/den67rus/routertray?tab=MIT-1-ov-file#MIT-1-ov-file</value>
   </data>
   <data name="AboutWebsiteText" xml:space="preserve">
-    <value>https://github.com/den67rus/routertray</value>
+    <value>Projekt auf GitHub</value>
   </data>
   <data name="AboutWebsiteUrl" xml:space="preserve">
     <value>https://github.com/den67rus/routertray</value>
@@ -225,17 +306,95 @@
   <data name="ProfilesAutomatic" xml:space="preserve">
     <value>Automatische Auswahl</value>
   </data>
+  <data name="ProfilesManual" xml:space="preserve">
+    <value>Manuelle Auswahl</value>
+  </data>
   <data name="ProfilesActiveFormat" xml:space="preserve">
     <value>Aktiv: {0}</value>
   </data>
   <data name="ProfilesNoneActive" xml:space="preserve">
     <value>Kein Profil für das aktuelle Netzwerk</value>
   </data>
-  <data name="ProfileChangedMessageFormat" xml:space="preserve">
-    <value>Aktives Routerprofil: {0}</value>
-  </data>
   <data name="RouterProfileUnavailableMessage" xml:space="preserve">
     <value>Dem aktuellen Netzwerk ist kein Routerprofil zugeordnet. Ordnen Sie das Netzwerk in den Einstellungen zu oder wählen Sie manuell ein Profil aus.</value>
+  </data>
+  <data name="SettingsProfiles" xml:space="preserve">
+    <value>Profile</value>
+  </data>
+  <data name="SettingsWizard" xml:space="preserve">
+    <value>Mit Assistent</value>
+  </data>
+  <data name="SettingsWizardHint" xml:space="preserve">
+    <value>Router suchen und prüfen</value>
+  </data>
+  <data name="SettingsQuickAdd" xml:space="preserve">
+    <value>Schnell hinzufügen</value>
+  </data>
+  <data name="SettingsQuickAddHint" xml:space="preserve">
+    <value>Daten manuell eingeben</value>
+  </data>
+  <data name="SettingsOpenWizard" xml:space="preserve">
+    <value>Assistent öffnen</value>
+  </data>
+  <data name="SettingsNewProfile" xml:space="preserve">
+    <value>Neues Profil</value>
+  </data>
+  <data name="SettingsDraft" xml:space="preserve">
+    <value>Entwurf</value>
+  </data>
+  <data name="SettingsAdd" xml:space="preserve">
+    <value>Hinzufügen</value>
+  </data>
+  <data name="SettingsNoBinding" xml:space="preserve">
+    <value>Nicht zugeordnet</value>
+  </data>
+  <data name="SettingsNetworks" xml:space="preserve">
+    <value>Netzwerke des Profils</value>
+  </data>
+  <data name="SettingsCurrent" xml:space="preserve">
+    <value>Aktuelles Netzwerk</value>
+  </data>
+  <data name="SettingsDetach" xml:space="preserve">
+    <value>Zuordnung lösen</value>
+  </data>
+  <data name="SettingsRename" xml:space="preserve">
+    <value>Umbenennen</value>
+  </data>
+  <data name="SettingsMore" xml:space="preserve">
+    <value>Weitere Aktionen</value>
+  </data>
+  <data name="SettingsAutoStartHint" xml:space="preserve">
+    <value>Nach der Anmeldung erscheint RouterTray im Infobereich.</value>
+  </data>
+  <data name="SettingsShowDevicesInTray" xml:space="preserve">
+    <value>Geräte im Menü des Infobereichs anzeigen</value>
+  </data>
+  <data name="SettingsShowDevicesInTrayHint" xml:space="preserve">
+    <value>Beim Ausblenden dieses Bereichs bleiben die Geräte angeheftet.</value>
+  </data>
+  <data name="SettingsAutoProfile" xml:space="preserve">
+    <value>Profil automatisch auswählen</value>
+  </data>
+  <data name="SettingsAutoProfileHint" xml:space="preserve">
+    <value>Bei einem Netzwerkwechsel das dem neuen Netzwerk zugeordnete Profil verwenden.</value>
+  </data>
+  <data name="SettingsUpdateOptions" xml:space="preserve">
+    <value>Updateeinstellungen</value>
+  </data>
+  <data name="SettingsChannelHint" xml:space="preserve">
+    <value>Wählen Sie stabile Versionen oder Vorschauversionen.</value>
+  </data>
+  <data name="SettingsBindFormat" xml:space="preserve">
+    <value>{0} zuordnen</value>
+  </data>
+  <data name="SettingsBoundToFormat" xml:space="preserve">
+    <value>Dieses Netzwerk ist derzeit dem Profil „{0}“ zugeordnet.</value>
+  </data>
+  <data name="SettingsDiscardDraft" xml:space="preserve">
+    <value>Hinzufügen des Profils abbrechen und Entwurf verwerfen?</value>
+  </data>
+  <data name="SettingsProfileAdded" xml:space="preserve">
+    <value>Profil hinzugefügt. Speichern Sie Ihre Änderungen.</value>
   </data>
   <data name="SettingsProfilesTab" xml:space="preserve">
     <value>Routerprofile</value>
@@ -321,116 +480,204 @@
   <data name="SetupStepRouter" xml:space="preserve">
     <value>Router</value>
   </data>
-  <data name="SetupStepAuthentication" xml:space="preserve">
-    <value>Anmeldung</value>
-  </data>
-  <data name="SetupStepDevice" xml:space="preserve">
-    <value>Gerät</value>
-  </data>
   <data name="SetupStepFinish" xml:space="preserve">
     <value>Prüfen und abschließen</value>
   </data>
   <data name="SetupWelcomeTitle" xml:space="preserve">
-    <value>Verbinden wir RouterTray mit Ihrem Router</value>
+    <value>Willkommen bei RouterTray</value>
   </data>
   <data name="SetupWelcomeSubtitle" xml:space="preserve">
-    <value>Dieser Assistent erstellt in fünf Schritten Ihr erstes Routerprofil und erklärt alles, was für eine funktionierende Verbindung erforderlich ist.</value>
+    <value>Wechseln Sie die Zugangsrichtlinie für diesen PC direkt im Windows-Infobereich.</value>
   </data>
   <data name="SetupAddProfileWelcomeTitle" xml:space="preserve">
     <value>Fügen wir RouterTray einen weiteren Router hinzu</value>
   </data>
   <data name="SetupAddProfileWelcomeSubtitle" xml:space="preserve">
-    <value>Dieser Assistent erstellt in fünf Schritten ein neues Routerprofil und führt dieselben Verbindungs- und Geräteprüfungen wie bei der Ersteinrichtung aus.</value>
+    <value>Sie können das Profil mit diesem Netzwerk verknüpfen, damit RouterTray es automatisch auswählt.</value>
   </data>
-  <data name="SetupWelcomeBeforeTitle" xml:space="preserve">
-    <value>Vor dem Start</value>
+  <data name="SetupWelcomeDetecting" xml:space="preserve">
+    <value>Wird ermittelt…</value>
   </data>
-  <data name="SetupWelcomeRouterTitle" xml:space="preserve">
-    <value>Diesen PC mit dem Router verbinden</value>
+  <data name="SetupWelcomeConnection" xml:space="preserve">
+    <value>WLAN oder Ethernet</value>
   </data>
-  <data name="SetupWelcomeRouterDescription" xml:space="preserve">
-    <value>Verwenden Sie das WLAN- oder Ethernet-Netzwerk des Keenetic- oder Netcraze-Routers, den Sie steuern möchten.</value>
+  <data name="SetupWelcomeWifi" xml:space="preserve">
+    <value>Über WLAN</value>
   </data>
-  <data name="SetupWelcomePoliciesTitle" xml:space="preserve">
-    <value>Zugangsrichtlinien auf dem Router erstellen</value>
+  <data name="SetupWelcomeSearching" xml:space="preserve">
+    <value>Router wird gesucht…</value>
   </data>
-  <data name="SetupWelcomePoliciesDescription" xml:space="preserve">
-    <value>RouterTray schaltet vorhandene Richtlinien um, ohne sie zu ändern. Der Assistent kann diesen PC als Gerät im Heimnetzwerk registrieren.</value>
+  <data name="SetupWelcomeBrands" xml:space="preserve">
+    <value>Keenetic oder Netcraze</value>
   </data>
-  <data name="SetupWelcomeCredentialsTitle" xml:space="preserve">
-    <value>Anmeldedaten bereithalten</value>
+  <data name="SetupWelcomeMissing" xml:space="preserve">
+    <value>Router nicht gefunden</value>
   </data>
-  <data name="SetupWelcomeCredentialsDescription" xml:space="preserve">
-    <value>Verwenden Sie ein Administratorkonto, einen eigenen Benutzer mit Zugriff auf die Weboberfläche oder bei Firmware 5.2 oder neuer ein Zugriffstoken.</value>
+  <data name="SetupWelcomeTrayTitle" xml:space="preserve">
+    <value>Zugangsrichtlinien im Infobereich</value>
   </data>
-  <data name="SetupWelcomeSecurityNote" xml:space="preserve">
-    <value>Ihr Kennwort oder Token wird für den aktuellen Windows-Benutzer verschlüsselt und niemals im Klartext gespeichert.</value>
+  <data name="SetupWelcomeTrayInstruction" xml:space="preserve">
+    <value>Klicken Sie neben der Uhr auf das RouterTray-Symbol und wählen Sie eine Richtlinie für diesen PC.</value>
+  </data>
+  <data name="SetupWelcomeWizardHint" xml:space="preserve">
+    <value>Der Assistent hilft Ihnen, die Verbindung zum Router herzustellen und das Gerät zu registrieren.</value>
+  </data>
+  <data name="SetupWelcomePreview" xml:space="preserve">
+    <value>Beispielmenü im Infobereich</value>
+  </data>
+  <data name="SetupWelcomePreviewDescription" xml:space="preserve">
+    <value>Im Beispiel ist die Richtlinie „Arbeits-VPN“ ausgewählt.</value>
+  </data>
+  <data name="SetupWelcomeDirect" xml:space="preserve">
+    <value>Direkt</value>
+  </data>
+  <data name="SetupWelcomeWork" xml:space="preserve">
+    <value>Arbeits-VPN</value>
+  </data>
+  <data name="SetupWelcomeFamily" xml:space="preserve">
+    <value>Familie</value>
   </data>
   <data name="SetupRouterTitle" xml:space="preserve">
-    <value>Wo befindet sich Ihr Router?</value>
+    <value>Verbindung zum Router</value>
   </data>
   <data name="SetupRouterSubtitle" xml:space="preserve">
-    <value>Benennen Sie diese Verbindung. Lassen Sie RouterTray anschließend den Router automatisch finden oder geben Sie seine Adresse selbst ein.</value>
+    <value>Wie soll der Router gefunden werden?</value>
   </data>
   <data name="SetupDefaultProfileName" xml:space="preserve">
     <value>Hauptrouter</value>
   </data>
-  <data name="SetupAutomaticAddress" xml:space="preserve">
-    <value>Gateway des aktuellen Netzwerks verwenden (empfohlen)</value>
+  <data name="SetupFindAutomatically" xml:space="preserve">
+    <value>Automatisch suchen</value>
   </data>
-  <data name="SetupAutomaticAddressDescription" xml:space="preserve">
-    <value>Geeignet, wenn der Router das Gateway dieses WLAN- oder Ethernet-Netzwerks ist. Es muss keine Adresse gespeichert werden.</value>
+  <data name="SetupEditRouter" xml:space="preserve">
+    <value>Ändern</value>
+  </data>
+  <data name="SetupAddressDone" xml:space="preserve">
+    <value>Fertig</value>
+  </data>
+  <data name="SetupRouterAddressChanged" xml:space="preserve">
+    <value>Die Routeradresse hat sich geändert. Prüfen Sie die Adresse und geben Sie Ihre Anmeldedaten erneut ein.</value>
+  </data>
+  <data name="SetupAutomaticAddress" xml:space="preserve">
+    <value>Automatisch</value>
+  </data>
+  <data name="SetupLocalAddress" xml:space="preserve">
+    <value>Lokale Adresse</value>
+  </data>
+  <data name="SetupTokenAddress" xml:space="preserve">
+    <value>HTTPS für Token-Anmeldung</value>
+  </data>
+  <data name="SetupRouterFound" xml:space="preserve">
+    <value>Router gefunden</value>
+  </data>
+  <data name="SetupGatewayFound" xml:space="preserve">
+    <value>Gateway gefunden</value>
+  </data>
+  <data name="SetupGatewayHint" xml:space="preserve">
+    <value>RouterTray verwendet das Gateway des aktuellen Netzwerks.</value>
+  </data>
+  <data name="SetupTokenAddressHint" xml:space="preserve">
+    <value>Prüfen Sie die Adresse vor der Anmeldung mit Token.</value>
+  </data>
+  <data name="SetupPasswordWithoutHttps" xml:space="preserve">
+    <value>Eine Anmeldung mit Passwort ist auch ohne HTTPS möglich.</value>
   </data>
   <data name="SetupDetectingNetwork" xml:space="preserve">
     <value>Aktuelles Netzwerk und Gateway werden ermittelt...</value>
   </data>
   <data name="SetupRouterDetectedFormat" xml:space="preserve">
-    <value>Ermittelte Routeradresse: {0}</value>
+    <value>{0} gefunden</value>
   </data>
   <data name="SetupRouterNotDetected" xml:space="preserve">
     <value>Derzeit ist kein Gateway sichtbar. Sie können fortfahren; RouterTray versucht es erneut, sobald das Netzwerk verfügbar ist.</value>
   </data>
   <data name="SetupManualAddress" xml:space="preserve">
-    <value>Routeradresse manuell eingeben</value>
+    <value>Manuell</value>
   </data>
   <data name="SetupManualAddressDescription" xml:space="preserve">
-    <value>Geben Sie eine vollständige HTTP- oder HTTPS-Adresse ein, zum Beispiel http://192.168.1.1/.</value>
+    <value>Geben Sie die vollständige Routeradresse ein. Die Anmeldung mit Token erfordert HTTPS.</value>
   </data>
   <data name="SetupBindCurrentNetwork" xml:space="preserve">
-    <value>Dieses Profil im aktuellen Windows-Netzwerk automatisch verwenden</value>
-  </data>
-  <data name="SetupCurrentNetworkFormat" xml:space="preserve">
-    <value>Aktuelles Netzwerk: {0}</value>
+    <value>Dieses Profil in diesem Netzwerk automatisch auswählen</value>
   </data>
   <data name="SetupNetworkUnavailable" xml:space="preserve">
     <value>Windows konnte das aktuelle Netzwerk nicht ermitteln. Sie können dieses Profil im Infobereich manuell auswählen.</value>
   </data>
-  <data name="SetupAuthenticationTitle" xml:space="preserve">
-    <value>Wie soll sich RouterTray anmelden?</value>
-  </data>
-  <data name="SetupAuthenticationSubtitle" xml:space="preserve">
-    <value>Wählen Sie eine Methode. Diese Anmeldedaten werden nur für die Kommunikation mit dem Router in Ihrem lokalen Netzwerk verwendet.</value>
-  </data>
   <data name="SetupCredentialsInstruction" xml:space="preserve">
-    <value>Erstellen Sie für minimale Berechtigungen einen eigenen Routerbenutzer und gewähren Sie ihm nur Zugriff auf die Weboberfläche. Ein Administratorkonto funktioniert ebenfalls.</value>
+    <value>Öffnen Sie „Verwaltung“ → „Benutzer und Zugriff“.
+Erstellen Sie einen Benutzer und erlauben Sie ihm nur den Zugriff auf die Weboberfläche.</value>
   </data>
   <data name="SetupPasswordMethodDescription" xml:space="preserve">
-    <value>Funktioniert mit unterstützter Keenetic- und Netcraze-Firmware über NDW2- oder NDW4-Authentifizierung.</value>
+    <value>Das Konto benötigt Zugriff auf die Weboberfläche. HTTPS ist optional.</value>
   </data>
   <data name="SetupTokenMethodDescription" xml:space="preserve">
-    <value>Verfügbar ab Firmware 5.2. Fügen Sie das vom Router erzeugte Token ein.</value>
+    <value>Erfordert Firmware 5.2 oder neuer und HTTPS. Fügen Sie das vom Router erzeugte Token ein.</value>
   </data>
   <data name="SetupOpenRouter" xml:space="preserve">
-    <value>Weboberfläche des Routers öffnen</value>
+    <value>Weboberfläche öffnen</value>
+  </data>
+  <data name="SetupTokenChoiceHint" xml:space="preserve">
+    <value>Ein Token ersetzt das Kennwort. Es erfordert HTTPS und Firmware 5.2 oder neuer.</value>
+  </data>
+  <data name="SetupWebPasswordHint" xml:space="preserve">
+    <value>Verwenden Sie das Kennwort der Weboberfläche des Routers, nicht das WLAN-Kennwort.</value>
+  </data>
+  <data name="SetupCredentialsTitle" xml:space="preserve">
+    <value>Eigenes Konto für RouterTray</value>
+  </data>
+  <data name="SetupPasswordStored" xml:space="preserve">
+    <value>Das Kennwort wird verschlüsselt gespeichert.</value>
+  </data>
+  <data name="SetupTokenStored" xml:space="preserve">
+    <value>Das Token wird verschlüsselt gespeichert.</value>
+  </data>
+  <data name="SetupPaste" xml:space="preserve">
+    <value>Einfügen</value>
+  </data>
+  <data name="SetupTokenLabel" xml:space="preserve">
+    <value>Token</value>
+  </data>
+  <data name="SetupCreateToken" xml:space="preserve">
+    <value>Token erstellen</value>
+  </data>
+  <data name="SetupCreateUser" xml:space="preserve">
+    <value>Benutzer erstellen</value>
+  </data>
+  <data name="SetupHttpsFound" xml:space="preserve">
+    <value>HTTPS-Adresse gefunden</value>
+  </data>
+  <data name="SetupHttpsConfirm" xml:space="preserve">
+    <value>Prüfen Sie, ob dies die Adresse Ihres Routers ist.</value>
+  </data>
+  <data name="SetupHttpsMissing" xml:space="preserve">
+    <value>Keine HTTPS-Adresse gefunden</value>
+  </data>
+  <data name="SetupHttpsRegister" xml:space="preserve">
+    <value>Registrieren Sie einen Domainnamen und warten Sie, bis das Zertifikat ausgestellt ist.</value>
+  </data>
+  <data name="SetupHttpsRetryHint" xml:space="preserve">
+    <value>Kehren Sie zu RouterTray zurück und klicken Sie auf „Erneut suchen“.</value>
+  </data>
+  <data name="SetupTokenPending" xml:space="preserve">
+    <value>Das Feld wird aktiv, sobald eine HTTPS-Adresse gefunden wurde</value>
+  </data>
+  <data name="SetupHttpsManualHint" xml:space="preserve">
+    <value>Geben Sie die HTTPS-Adresse des Routers mit einem vertrauenswürdigen Zertifikat ein.</value>
   </data>
   <data name="SetupDeviceTitle" xml:space="preserve">
-    <value>Dieses Gerät prüfen</value>
+    <value>Dieser Computer</value>
   </data>
   <data name="SetupDeviceSubtitle" xml:space="preserve">
-    <value>Der Router muss die MAC-Adresse dieses PCs kennen, damit RouterTray ihm zuverlässig Zugangsrichtlinien zuweisen kann.</value>
+    <value>An dieser Adresse erkennt der Router den Computer und wendet die gewählte Zugriffsrichtlinie an.</value>
   </data>
   <data name="SetupDeviceCurrentTitle" xml:space="preserve">
     <value>Aktuelle Verbindung</value>
+  </data>
+  <data name="SetupDeviceNetwork" xml:space="preserve">
+    <value>Netzwerk</value>
+  </data>
+  <data name="SetupDeviceConnection" xml:space="preserve">
+    <value>Verbindung</value>
   </data>
   <data name="SetupDeviceAdapter" xml:space="preserve">
     <value>Netzwerkadapter</value>
@@ -438,26 +685,44 @@
   <data name="SetupDeviceMacAddress" xml:space="preserve">
     <value>MAC-Adresse</value>
   </data>
+  <data name="SetupDeviceMacHelpTitle" xml:space="preserve">
+    <value>Wozu dient die MAC-Adresse?</value>
+  </data>
   <data name="SetupDeviceUnavailable" xml:space="preserve">
     <value>Nicht erkannt</value>
   </data>
+  <data name="SetupTemporaryMacTitle" xml:space="preserve">
+    <value>Die private MAC-Adresse kann sich ändern</value>
+  </data>
   <data name="SetupTemporaryMacWarning" xml:space="preserve">
-    <value>Eine lokal verwaltete MAC-Adresse wurde erkannt. Windows verwendet dieses Format für zufällige Hardwareadressen. Wenn sich die Adresse ändert, erkennt der Router diesen PC nicht mehr und die Richtlinienumschaltung funktioniert nicht korrekt. Deaktivieren Sie „Zufällige Hardwareadressen“ für dieses WLAN, stellen Sie die Verbindung neu her und wählen Sie „Erneut prüfen“.</value>
+    <value>Wenn sich die Adresse ändert, erkennt der Router den Computer nicht mehr.</value>
+  </data>
+  <data name="SetupTemporaryMacWifi" xml:space="preserve">
+    <value>Deaktivieren Sie zufällige Hardwareadressen für dieses Netzwerk.</value>
+  </data>
+  <data name="SetupTemporaryMacReconnect" xml:space="preserve">
+    <value>Verbinden Sie sich erneut und wählen Sie „Erneut prüfen“.</value>
+  </data>
+  <data name="SetupTemporaryMacWired" xml:space="preserve">
+    <value>Wenn Sie die MAC-Adresse geändert haben, klicken Sie auf „Erneut prüfen“.</value>
   </data>
   <data name="SetupTemporaryMacAcknowledge" xml:space="preserve">
     <value>Ich verstehe das Risiko und möchte mit der aktuellen MAC-Adresse fortfahren</value>
   </data>
   <data name="SetupOpenWifiSettings" xml:space="preserve">
-    <value>Windows-WLAN-Einstellungen öffnen</value>
+    <value>WLAN-Einstellungen öffnen</value>
   </data>
   <data name="SetupDeviceRegistrationTitle" xml:space="preserve">
-    <value>Registrierung am Router</value>
+    <value>Computer registrieren</value>
   </data>
   <data name="SetupDeviceRegistrationDescription" xml:space="preserve">
-    <value>Falls das Gerät noch nicht registriert ist, geben Sie ihm einen eindeutigen Namen und fügen Sie es der Heimnetz-Geräteliste des Routers hinzu.</value>
+    <value>Der Router muss diesen Computer erkennen, um Zugangsrichtlinien auf ihn anzuwenden.</value>
   </data>
   <data name="SetupDeviceName" xml:space="preserve">
     <value>Gerätename</value>
+  </data>
+  <data name="SetupDeviceNameHint" xml:space="preserve">
+    <value>Dieser Name erscheint in der Geräteliste des Routers.</value>
   </data>
   <data name="SetupDeviceNotChecked" xml:space="preserve">
     <value>Die Geräteregistrierung wurde noch nicht geprüft.</value>
@@ -465,17 +730,23 @@
   <data name="SetupCheckingDevice" xml:space="preserve">
     <value>MAC-Adresse wird am Router geprüft...</value>
   </data>
+  <data name="SetupDeviceRegisteredStatus" xml:space="preserve">
+    <value>Am Router registriert</value>
+  </data>
   <data name="SetupDeviceRegisteredFormat" xml:space="preserve">
-    <value>Das Gerät ist als „{0}“ registriert.</value>
+    <value>Der Router kennt diesen Computer unter dem Namen „{0}“.</value>
   </data>
   <data name="SetupDeviceRegisteredNoName" xml:space="preserve">
-    <value>Das Gerät ist bereits am Router registriert.</value>
+    <value>Gerät registriert</value>
   </data>
   <data name="SetupDeviceNotRegistered" xml:space="preserve">
-    <value>Diese MAC-Adresse ist nicht registriert. Geben Sie einen Namen ein und wählen Sie „Registrieren“.</value>
+    <value>Gerät noch nicht registriert</value>
   </data>
   <data name="SetupRegisterDevice" xml:space="preserve">
     <value>Registrieren</value>
+  </data>
+  <data name="SetupRegisteringDeviceShort" xml:space="preserve">
+    <value>Registrierung…</value>
   </data>
   <data name="SetupRegisteringDevice" xml:space="preserve">
     <value>Gerät wird registriert und Routereinstellungen werden gespeichert...</value>
@@ -498,26 +769,71 @@
   <data name="SetupDeviceRegistrationFailed" xml:space="preserve">
     <value>Das Gerät konnte nicht geprüft oder registriert werden. Überprüfen Sie die Berechtigungen des Routerbenutzers und versuchen Sie es erneut.</value>
   </data>
-  <data name="SetupFinishTitle" xml:space="preserve">
-    <value>Verbindung prüfen</value>
+  <data name="SetupReviewTitle" xml:space="preserve">
+    <value>Profilprüfung</value>
   </data>
-  <data name="SetupFinishSubtitle" xml:space="preserve">
-    <value>Überprüfen Sie das Profil und stellen Sie sicher, dass RouterTray das registrierte Gerät erkennt und die Zugangsrichtlinien laden kann.</value>
+  <data name="SetupReviewDeviceTitle" xml:space="preserve">
+    <value>Gerät und Verbindung</value>
   </data>
-  <data name="SetupSummaryRouter" xml:space="preserve">
-    <value>Router</value>
+  <data name="SetupReviewPoliciesTitle" xml:space="preserve">
+    <value>Zugangsrichtlinien</value>
+  </data>
+  <data name="SetupReviewPoliciesPending" xml:space="preserve">
+    <value>RouterTray prüft die Richtlinien automatisch nach der Registrierung.</value>
+  </data>
+  <data name="SetupReviewProfile" xml:space="preserve">
+    <value>Profileinstellungen</value>
+  </data>
+  <data name="SetupReviewProfileDetails" xml:space="preserve">
+    <value>Profildaten</value>
+  </data>
+  <data name="SetupReviewResults" xml:space="preserve">
+    <value>Prüfergebnisse</value>
+  </data>
+  <data name="SetupReviewAddress" xml:space="preserve">
+    <value>Routeradresse</value>
+  </data>
+  <data name="SetupReviewLogin" xml:space="preserve">
+    <value>Anmeldung am Router</value>
+  </data>
+  <data name="SetupReviewAutoSelect" xml:space="preserve">
+    <value>Automatische Profilauswahl</value>
+  </data>
+  <data name="SetupReviewConnected" xml:space="preserve">
+    <value>Verbindung hergestellt</value>
+  </data>
+  <data name="SetupReviewHint" xml:space="preserve">
+    <value>Sie können die Zugangsrichtlinie im RouterTray-Menü wechseln.</value>
+  </data>
+  <data name="SetupReviewNoPolicies" xml:space="preserve">
+    <value>Keine Zugangsrichtlinien gefunden</value>
+  </data>
+  <data name="SetupReviewCreatePolicies" xml:space="preserve">
+    <value>Sie können das Profil jetzt hinzufügen. Erstellen Sie Richtlinien auf dem Router, um zwischen ihnen wechseln zu können.</value>
+  </data>
+  <data name="SetupReviewTimeout" xml:space="preserve">
+    <value>Der Router hat nicht geantwortet</value>
+  </data>
+  <data name="SetupReviewError" xml:space="preserve">
+    <value>Verbindung konnte nicht geprüft werden</value>
+  </data>
+  <data name="SetupReviewLater" xml:space="preserve">
+    <value>Sie können das Profil jetzt hinzufügen und die Verbindung später prüfen.</value>
+  </data>
+  <data name="SetupReviewNetworkFormat" xml:space="preserve">
+    <value>Im Netzwerk {0}</value>
+  </data>
+  <data name="SetupReviewCheckNetworkFormat" xml:space="preserve">
+    <value>Prüfen Sie die Verbindung zum Netzwerk {0} und versuchen Sie es erneut.</value>
+  </data>
+  <data name="SetupReviewPoliciesFormat" xml:space="preserve">
+    <value>Computer registriert. Gefundene Zugangsrichtlinien: {0}.</value>
   </data>
   <data name="SetupSummaryAuthentication" xml:space="preserve">
     <value>Anmeldemethode</value>
   </data>
-  <data name="SetupSummaryNetwork" xml:space="preserve">
-    <value>Profilauswahl</value>
-  </data>
   <data name="SetupSummaryDevice" xml:space="preserve">
     <value>Gerät</value>
-  </data>
-  <data name="SetupAutomaticAddressSummaryFormat" xml:space="preserve">
-    <value>Automatisch über {0}</value>
   </data>
   <data name="SetupAutomaticAddressUnavailable" xml:space="preserve">
     <value>Automatisch über das Gateway des aktiven Netzwerks</value>
@@ -525,32 +841,17 @@
   <data name="SetupNetworkNotBound" xml:space="preserve">
     <value>Dieses Profil manuell im Infobereich auswählen</value>
   </data>
-  <data name="SetupConnectionCheckTitle" xml:space="preserve">
-    <value>Verbindungstest</value>
-  </data>
   <data name="SetupConnectionCheckDescription" xml:space="preserve">
     <value>RouterTray meldet sich an und ruft die Liste der Zugangsrichtlinien ab, ohne die Routereinstellungen zu ändern.</value>
-  </data>
-  <data name="SetupConnectionNotChecked" xml:space="preserve">
-    <value>Die Verbindung wurde noch nicht geprüft.</value>
-  </data>
-  <data name="SetupTestConnection" xml:space="preserve">
-    <value>Verbindung testen</value>
   </data>
   <data name="SetupTestingConnection" xml:space="preserve">
     <value>Verbindung zum Router wird hergestellt...</value>
   </data>
-  <data name="SetupConnectionSuccessFormat" xml:space="preserve">
-    <value>Verbindung hergestellt. Gefundene Richtlinien: {0}.</value>
-  </data>
-  <data name="SetupConnectionSuccessNoPolicies" xml:space="preserve">
-    <value>Die Verbindung wurde hergestellt, aber es wurden keine Zugangsrichtlinien gefunden. Erstellen Sie diese in der Weboberfläche des Routers.</value>
-  </data>
   <data name="SetupConnectionNoEndpoint" xml:space="preserve">
-    <value>Die Routeradresse ist nicht verfügbar. Verbinden Sie sich mit dem Routernetzwerk oder gehen Sie zurück und geben Sie die Adresse manuell ein.</value>
+    <value>Die Routeradresse ist nicht verfügbar. Verbinden Sie sich mit dem Routernetzwerk oder geben Sie die Adresse im Schritt „Verbindung“ manuell ein.</value>
   </data>
   <data name="SetupConnectionAuthFailed" xml:space="preserve">
-    <value>Authentifizierung fehlgeschlagen. Gehen Sie zurück und überprüfen Sie Benutzername, Kennwort oder Zugriffstoken.</value>
+    <value>Anmeldung fehlgeschlagen. Überprüfen Sie im Schritt „Verbindung“ den Benutzernamen und das Kennwort oder das Zugriffstoken.</value>
   </data>
   <data name="SetupConnectionUnreachable" xml:space="preserve">
     <value>Der Router ist nicht erreichbar. Überprüfen Sie die Adresse und Ihre Netzwerkverbindung.</value>
@@ -560,9 +861,6 @@
   </data>
   <data name="SetupConnectionApiFailed" xml:space="preserve">
     <value>Der Router hat geantwortet, aber seine API konnte nicht gelesen werden. Überprüfen Sie Firmwareunterstützung und Berechtigungen.</value>
-  </data>
-  <data name="SetupConnectionDeviceNotRegistered" xml:space="preserve">
-    <value>Die Verbindung funktioniert, aber die aktuelle MAC-Adresse ist nicht mehr am Router registriert. Kehren Sie zum Schritt „Gerät“ zurück.</value>
   </data>
   <data name="SetupTrayHint" xml:space="preserve">
     <value>Nach der Einrichtung bleibt RouterTray im Windows-Infobereich. Klicken Sie mit der linken Maustaste auf das blaue R-Symbol, um eine Richtlinie auszuwählen, und mit der rechten Maustaste, um die Einstellungen zu öffnen.</value>

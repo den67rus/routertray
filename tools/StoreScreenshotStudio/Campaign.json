@@ -1,0 +1,548 @@
+[
+  {
+    "Locale": "en-US",
+    "Culture": "en-US",
+    "Home": "Home",
+    "Office": "Office",
+    "Cottage": "Cottage",
+    "Direct": "Direct",
+    "HomeVpn": "Home VPN",
+    "WorkVpn": "Work VPN",
+    "Television": "TV",
+    "Laptop": "Laptop",
+    "Tablet": "Tablet",
+    "Phone": "iPhone",
+    "DarkTheme": "Dark theme",
+    "LightTheme": "Light theme",
+    "Slides": [
+      {
+        "Title": "One router.\nDifferent\nroutes.",
+        "Caption": "Manage Keenetic and Netcraze policies from the Windows system tray."
+      },
+      {
+        "Title": "VPN for the TV.\nNo change for the PC.",
+        "Caption": "For your TV, choose a VPN policy you’ve already set up on the router."
+      },
+      {
+        "Title": "Find it.\nPin it.\nKeep it handy.",
+        "Caption": "Search by name, IP or MAC address. Click the pin to add the device to the main menu."
+      },
+      {
+        "Title": "At home. At work.\nAt the cottage.",
+        "Caption": "Link a profile to a network. RouterTray selects it whenever you connect."
+      },
+      {
+        "Title": "Set up in\nthree steps.",
+        "Caption": "The wizard helps you find your router, connect and check available policies."
+      },
+      {
+        "Title": "",
+        "Caption": "The menu matches your Windows theme"
+      }
+    ]
+  },
+  {
+    "Locale": "da-DK",
+    "Culture": "da-DK",
+    "Home": "Hjem",
+    "Office": "Kontor",
+    "Cottage": "Sommerhus",
+    "Direct": "Direkte",
+    "HomeVpn": "Hjemme-VPN",
+    "WorkVpn": "Arbejds-VPN",
+    "Television": "TV",
+    "Laptop": "Bærbar",
+    "Tablet": "Tablet",
+    "Phone": "iPhone",
+    "DarkTheme": "Mørkt tema",
+    "LightTheme": "Lyst tema",
+    "Slides": [
+      {
+        "Title": "Én router.\nFlere\nruter.",
+        "Caption": "Styr politikker for Keenetic og Netcraze fra meddelelsesområdet i Windows."
+      },
+      {
+        "Title": "VPN på dit tv.\nDin pc kører som før.",
+        "Caption": "Vælg den VPN-politik, du har oprettet på routeren, til dit tv."
+      },
+      {
+        "Title": "Find enheden.\nFastgør den.\nAltid ved hånden.",
+        "Caption": "Søg efter navn, IP- eller MAC-adresse. Klik på nålen for at føje enheden til hovedmenuen."
+      },
+      {
+        "Title": "Hjemme. På jobbet.\nI sommerhuset.",
+        "Caption": "Knyt en profil til et netværk. RouterTray vælger den, når du opretter forbindelse."
+      },
+      {
+        "Title": "Opsætning\ni tre trin.",
+        "Caption": "Guiden hjælper dig med at finde routeren, oprette forbindelse og se politikkerne."
+      },
+      {
+        "Title": "",
+        "Caption": "Menuen følger dit Windows-tema"
+      }
+    ]
+  },
+  {
+    "Locale": "de-DE",
+    "Culture": "de-DE",
+    "Home": "Zuhause",
+    "Office": "Büro",
+    "Cottage": "Ferienhaus",
+    "Direct": "Direkt",
+    "HomeVpn": "Heim-VPN",
+    "WorkVpn": "Firmen-VPN",
+    "Television": "Fernseher",
+    "Laptop": "Laptop",
+    "Tablet": "Tablet",
+    "Phone": "iPhone",
+    "DarkTheme": "Dunkles Design",
+    "LightTheme": "Helles Design",
+    "Slides": [
+      {
+        "Title": "Ein Router.\nMehrere\nRouten.",
+        "Caption": "Keenetic- und Netcraze-Richtlinien im Windows-Infobereich wechseln."
+      },
+      {
+        "Title": "VPN für den Fernseher.\nAm PC bleibt alles gleich.",
+        "Caption": "Wählen Sie für den Fernseher eine auf dem Router eingerichtete VPN-Richtlinie."
+      },
+      {
+        "Title": "Finden.\nAnheften.\nGriffbereit.",
+        "Caption": "Nach Name, IP- oder MAC-Adresse suchen und das Gerät per Stecknadel im Hauptmenü anheften."
+      },
+      {
+        "Title": "Zu Hause. Im Büro.\nIm Ferienhaus.",
+        "Caption": "Verknüpfen Sie ein Profil mit einem Netzwerk. RouterTray wählt es beim Verbinden aus."
+      },
+      {
+        "Title": "Einrichtung\nin 3 Schritten.",
+        "Caption": "Der Assistent findet den Router, hilft beim Verbinden und prüft die Richtlinien."
+      },
+      {
+        "Title": "",
+        "Caption": "Das Menü übernimmt Ihr Windows-Design"
+      }
+    ]
+  },
+  {
+    "Locale": "es-ES",
+    "Culture": "es-ES",
+    "Home": "Casa",
+    "Office": "Oficina",
+    "Cottage": "Casa de campo",
+    "Direct": "Directa",
+    "HomeVpn": "VPN de casa",
+    "WorkVpn": "VPN del trabajo",
+    "Television": "TV",
+    "Laptop": "Portátil",
+    "Tablet": "Tableta",
+    "Phone": "iPhone",
+    "DarkTheme": "Tema oscuro",
+    "LightTheme": "Tema claro",
+    "Slides": [
+      {
+        "Title": "Un router.\nDistintas\nrutas.",
+        "Caption": "Cambia las políticas de Keenetic y Netcraze desde la barra de tareas."
+      },
+      {
+        "Title": "La tele con VPN.\nEl PC como siempre.",
+        "Caption": "Elige para la tele la política de VPN que configuraste en el router."
+      },
+      {
+        "Title": "Busca.\nAncla.\nSiempre a mano.",
+        "Caption": "Busca por nombre, IP o MAC. Pulsa la chincheta para añadir el dispositivo al menú principal."
+      },
+      {
+        "Title": "En casa. En el trabajo.\nEn el campo.",
+        "Caption": "Vincula un perfil a una red y RouterTray lo seleccionará al conectarte."
+      },
+      {
+        "Title": "Configuración\nen tres pasos.",
+        "Caption": "El asistente te ayuda a encontrar el router, conectarte y comprobar las políticas."
+      },
+      {
+        "Title": "",
+        "Caption": "El menú se adapta al tema de Windows"
+      }
+    ]
+  },
+  {
+    "Locale": "fi-FI",
+    "Culture": "fi-FI",
+    "Home": "Koti",
+    "Office": "Toimisto",
+    "Cottage": "Mökki",
+    "Direct": "Suora",
+    "HomeVpn": "Koti-VPN",
+    "WorkVpn": "Työ-VPN",
+    "Television": "TV",
+    "Laptop": "Kannettava",
+    "Tablet": "Tabletti",
+    "Phone": "iPhone",
+    "DarkTheme": "Tumma teema",
+    "LightTheme": "Vaalea teema",
+    "Slides": [
+      {
+        "Title": "Yksi reititin.\nMonta\nreittiä.",
+        "Caption": "Hallitse Keeneticin ja Netcrazen käytäntöjä Windowsin ilmaisinalueelta."
+      },
+      {
+        "Title": "Televisio VPN:n kautta.\nTietokone kuten ennen.",
+        "Caption": "Valitse televisiolle reitittimeen määrittämäsi VPN-käytäntö."
+      },
+      {
+        "Title": "Etsi laite.\nKiinnitä se.\nAina käsillä.",
+        "Caption": "Hae nimellä tai IP- tai MAC-osoitteella. Kiinnitä laite päävalikkoon napsauttamalla nastaa."
+      },
+      {
+        "Title": "Kotona. Töissä.\nMökillä.",
+        "Caption": "Liitä profiili verkkoon. RouterTray valitsee sen, kun muodostat yhteyden."
+      },
+      {
+        "Title": "Käyttöönotto\n3 vaiheessa.",
+        "Caption": "Ohjattu toiminto etsii reitittimen ja tarkistaa yhteyden sekä käytännöt."
+      },
+      {
+        "Title": "",
+        "Caption": "Valikko noudattaa Windowsin teemaa"
+      }
+    ]
+  },
+  {
+    "Locale": "fr-FR",
+    "Culture": "fr-FR",
+    "Home": "Domicile",
+    "Office": "Bureau",
+    "Cottage": "Chalet",
+    "Direct": "Direct",
+    "HomeVpn": "VPN privé",
+    "WorkVpn": "VPN pro",
+    "Television": "TV",
+    "Laptop": "Portable",
+    "Tablet": "Tablette",
+    "Phone": "iPhone",
+    "DarkTheme": "Thème sombre",
+    "LightTheme": "Thème clair",
+    "Slides": [
+      {
+        "Title": "Un routeur.\nPlusieurs\nitinéraires.",
+        "Caption": "Gérez les politiques Keenetic et Netcraze dans la barre des tâches."
+      },
+      {
+        "Title": "Un VPN pour la télé.\nRien ne change sur le PC.",
+        "Caption": "Pour la télé, choisissez la politique VPN configurée sur le routeur."
+      },
+      {
+        "Title": "Trouvez.\nÉpinglez.\nÀ portée de clic.",
+        "Caption": "Recherchez un appareil par nom, IP ou MAC. Cliquez sur l’épingle pour l’ajouter au menu principal."
+      },
+      {
+        "Title": "À la maison.\nAu bureau. Au chalet.",
+        "Caption": "Associez un profil à un réseau. RouterTray le sélectionne dès la connexion."
+      },
+      {
+        "Title": "Configuration\nen 3 étapes.",
+        "Caption": "L’assistant vous aide à trouver le routeur, à vous connecter et à vérifier les politiques."
+      },
+      {
+        "Title": "",
+        "Caption": "Le menu reprend le thème de Windows"
+      }
+    ]
+  },
+  {
+    "Locale": "it-IT",
+    "Culture": "it-IT",
+    "Home": "Casa",
+    "Office": "Ufficio",
+    "Cottage": "Casa al mare",
+    "Direct": "Diretto",
+    "HomeVpn": "VPN di casa",
+    "WorkVpn": "VPN di lavoro",
+    "Television": "TV",
+    "Laptop": "Portatile",
+    "Tablet": "Tablet",
+    "Phone": "iPhone",
+    "DarkTheme": "Tema scuro",
+    "LightTheme": "Tema chiaro",
+    "Slides": [
+      {
+        "Title": "Un router.\nPercorsi\ndiversi.",
+        "Caption": "Gestisci i criteri di Keenetic e Netcraze dall’area di notifica di Windows."
+      },
+      {
+        "Title": "La TV con la VPN.\nIl PC come sempre.",
+        "Caption": "Per la TV, scegli il criterio VPN che hai configurato sul router."
+      },
+      {
+        "Title": "Cerca.\nFissa.\nA portata di clic.",
+        "Caption": "Cerca per nome, IP o MAC. Fai clic sulla puntina per aggiungere il dispositivo al menu principale."
+      },
+      {
+        "Title": "A casa. In ufficio.\nAl mare.",
+        "Caption": "Associa un profilo a una rete. RouterTray lo selezionerà quando ti connetti."
+      },
+      {
+        "Title": "Configurazione\nin tre passi.",
+        "Caption": "La procedura guidata ti aiuta a trovare il router, connetterti e verificare i criteri."
+      },
+      {
+        "Title": "",
+        "Caption": "Il menu si adatta al tema di Windows"
+      }
+    ]
+  },
+  {
+    "Locale": "pl-PL",
+    "Culture": "pl-PL",
+    "Home": "Dom",
+    "Office": "Biuro",
+    "Cottage": "Działka",
+    "Direct": "Bezpośrednio",
+    "HomeVpn": "Domowy VPN",
+    "WorkVpn": "Firmowy VPN",
+    "Television": "Telewizor",
+    "Laptop": "Laptop",
+    "Tablet": "Tablet",
+    "Phone": "iPhone",
+    "DarkTheme": "Ciemny motyw",
+    "LightTheme": "Jasny motyw",
+    "Slides": [
+      {
+        "Title": "Jeden router.\nRóżne\ntrasy.",
+        "Caption": "Zarządzaj zasadami Keenetic i Netcraze z zasobnika systemowego Windows."
+      },
+      {
+        "Title": "Telewizor przez VPN.\nKomputer bez zmian.",
+        "Caption": "Dla telewizora wybierz zasadę VPN skonfigurowaną na routerze."
+      },
+      {
+        "Title": "Znajdź.\nPrzypnij.\nMiej pod ręką.",
+        "Caption": "Wyszukaj urządzenie po nazwie, adresie IP lub MAC. Kliknij pinezkę, aby dodać je do menu głównego."
+      },
+      {
+        "Title": "W domu. W biurze.\nNa działce.",
+        "Caption": "Powiąż profil z siecią. RouterTray wybierze go, gdy się z nią połączysz."
+      },
+      {
+        "Title": "Konfiguracja\nw 3 krokach.",
+        "Caption": "Kreator pomoże znaleźć router, połączyć się z nim i sprawdzić dostępne zasady."
+      },
+      {
+        "Title": "",
+        "Caption": "Menu dopasowuje się do motywu systemu Windows"
+      }
+    ]
+  },
+  {
+    "Locale": "pt-PT",
+    "Culture": "pt-PT",
+    "Home": "Casa",
+    "Office": "Escritório",
+    "Cottage": "Casa de férias",
+    "Direct": "Direta",
+    "HomeVpn": "VPN de casa",
+    "WorkVpn": "VPN de trabalho",
+    "Television": "TV",
+    "Laptop": "Portátil",
+    "Tablet": "Tablet",
+    "Phone": "iPhone",
+    "DarkTheme": "Tema escuro",
+    "LightTheme": "Tema claro",
+    "Slides": [
+      {
+        "Title": "Um router.\nVárias\nrotas.",
+        "Caption": "Gira as políticas da Keenetic e da Netcraze na área de notificação do Windows."
+      },
+      {
+        "Title": "A TV com VPN.\nO PC como sempre.",
+        "Caption": "Para a TV, escolha a política de VPN que configurou no router."
+      },
+      {
+        "Title": "Procure.\nAfixe.\nSempre à mão.",
+        "Caption": "Pesquise por nome, IP ou MAC. Clique no alfinete para adicionar o dispositivo ao menu principal."
+      },
+      {
+        "Title": "Em casa. No escritório.\nNas férias.",
+        "Caption": "Associe um perfil a uma rede. O RouterTray seleciona-o quando se liga à rede."
+      },
+      {
+        "Title": "Configuração\nem três passos.",
+        "Caption": "O assistente ajuda a encontrar o router, estabelecer ligação e verificar as políticas."
+      },
+      {
+        "Title": "",
+        "Caption": "O menu adapta-se ao tema do Windows"
+      }
+    ]
+  },
+  {
+    "Locale": "ru-RU",
+    "Culture": "ru-RU",
+    "Home": "Дом",
+    "Office": "Офис",
+    "Cottage": "Дача",
+    "Direct": "Напрямую",
+    "HomeVpn": "Домашний VPN",
+    "WorkVpn": "Рабочий VPN",
+    "Television": "Телевизор",
+    "Laptop": "Ноутбук",
+    "Tablet": "Планшет",
+    "Phone": "iPhone",
+    "DarkTheme": "Тёмная тема",
+    "LightTheme": "Светлая тема",
+    "Slides": [
+      {
+        "Title": "Один роутер.\nРазные\nмаршруты.",
+        "Caption": "Управляйте политиками Keenetic\nи Netcraze прямо из трея Windows."
+      },
+      {
+        "Title": "Телевизор — через VPN.\nКомпьютер — как обычно.",
+        "Caption": "Выберите для телевизора политику с VPN,\nкоторую вы настроили на роутере."
+      },
+      {
+        "Title": "Нашли.\nЗакрепили.\nВсегда под рукой.",
+        "Caption": "Найдите устройство по имени, IP или MAC.\nНажмите на булавку, и устройство\nпоявится в главном меню."
+      },
+      {
+        "Title": "Дома. В офисе.\nНа даче.",
+        "Caption": "Привяжите профиль к сети, и RouterTray\nвыберет его при подключении."
+      },
+      {
+        "Title": "Настройка\nв три шага.",
+        "Caption": "Мастер поможет найти роутер,\nподключиться и проверить\nдоступные политики."
+      },
+      {
+        "Title": "",
+        "Caption": "Меню подстраивается под тему Windows"
+      }
+    ]
+  },
+  {
+    "Locale": "sv-SE",
+    "Culture": "sv-SE",
+    "Home": "Hemma",
+    "Office": "Kontor",
+    "Cottage": "Stuga",
+    "Direct": "Direkt",
+    "HomeVpn": "Hem-VPN",
+    "WorkVpn": "Jobb-VPN",
+    "Television": "TV",
+    "Laptop": "Bärbar dator",
+    "Tablet": "Surfplatta",
+    "Phone": "iPhone",
+    "DarkTheme": "Mörkt tema",
+    "LightTheme": "Ljust tema",
+    "Slides": [
+      {
+        "Title": "En router.\nFlera\nvägar.",
+        "Caption": "Hantera principer för Keenetic och Netcraze från meddelandefältet i Windows."
+      },
+      {
+        "Title": "Tv:n via VPN.\nDatorn som vanligt.",
+        "Caption": "Välj den VPN-princip som du har ställt in på routern för tv:n."
+      },
+      {
+        "Title": "Sök.\nFäst.\nAlltid till hands.",
+        "Caption": "Sök på namn, IP- eller MAC-adress. Klicka på nålen för att lägga till enheten i huvudmenyn."
+      },
+      {
+        "Title": "Hemma. På jobbet.\nI stugan.",
+        "Caption": "Koppla en profil till ett nätverk. RouterTray väljer den när du ansluter."
+      },
+      {
+        "Title": "Kom igång\ni tre steg.",
+        "Caption": "Guiden hjälper dig att hitta routern, ansluta och kontrollera tillgängliga principer."
+      },
+      {
+        "Title": "",
+        "Caption": "Menyn följer ditt Windows-tema"
+      }
+    ]
+  },
+  {
+    "Locale": "tr-TR",
+    "Culture": "tr-TR",
+    "Home": "Ev",
+    "Office": "Ofis",
+    "Cottage": "Yazlık",
+    "Direct": "Doğrudan",
+    "HomeVpn": "Ev VPN’i",
+    "WorkVpn": "İş VPN’i",
+    "Television": "TV",
+    "Laptop": "Dizüstü",
+    "Tablet": "Tablet",
+    "Phone": "iPhone",
+    "DarkTheme": "Koyu tema",
+    "LightTheme": "Açık tema",
+    "Slides": [
+      {
+        "Title": "Tek yönlendirici.\nFarklı\nrotalar.",
+        "Caption": "Keenetic ve Netcraze politikalarını Windows sistem tepsisinden yönetin."
+      },
+      {
+        "Title": "TV’de VPN.\nPC’de her şey aynı.",
+        "Caption": "TV için yönlendiricide yapılandırdığınız VPN politikasını seçin."
+      },
+      {
+        "Title": "Bulun.\nSabitleyin.\nHep elinizde.",
+        "Caption": "Cihazı adıyla, IP veya MAC adresiyle arayın. Ana menüye eklemek için raptiyeye tıklayın."
+      },
+      {
+        "Title": "Evde. Ofiste.\nYazlıkta.",
+        "Caption": "Profili bir ağla eşleştirin. Ağa bağlandığınızda RouterTray bu profili seçer."
+      },
+      {
+        "Title": "Üç adımda\nkurulum.",
+        "Caption": "Sihirbaz yönlendiriciyi bulur, bağlantıyı ve politikaları kontrol eder."
+      },
+      {
+        "Title": "",
+        "Caption": "Menü Windows temanıza uyum sağlar"
+      }
+    ]
+  },
+  {
+    "Locale": "uk-UA",
+    "Culture": "uk-UA",
+    "Home": "Дім",
+    "Office": "Офіс",
+    "Cottage": "Дача",
+    "Direct": "Напряму",
+    "HomeVpn": "Домашній VPN",
+    "WorkVpn": "Робочий VPN",
+    "Television": "Телевізор",
+    "Laptop": "Ноутбук",
+    "Tablet": "Планшет",
+    "Phone": "iPhone",
+    "DarkTheme": "Темна тема",
+    "LightTheme": "Світла тема",
+    "Slides": [
+      {
+        "Title": "Один роутер.\nРізні\nмаршрути.",
+        "Caption": "Керуйте політиками Keenetic і Netcraze просто з трея Windows."
+      },
+      {
+        "Title": "Телевізор — через VPN.\nКомп’ютер — як завжди.",
+        "Caption": "Виберіть для телевізора політику з VPN, яку ви налаштували на роутері."
+      },
+      {
+        "Title": "Знайшли.\nЗакріпили.\nЗавжди під рукою.",
+        "Caption": "Знайдіть пристрій за назвою, IP чи MAC. Натисніть шпильку, і пристрій з’явиться в головному меню."
+      },
+      {
+        "Title": "Удома. В офісі.\nНа дачі.",
+        "Caption": "Прив’яжіть профіль до мережі, і RouterTray вибере його під час підключення."
+      },
+      {
+        "Title": "Налаштування\nза три кроки.",
+        "Caption": "Майстер допоможе знайти роутер, підключитися й перевірити доступні політики."
+      },
+      {
+        "Title": "",
+        "Caption": "Меню підлаштовується під тему Windows"
+      }
+    ]
+  }
+]

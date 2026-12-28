@@ -51,6 +51,72 @@
   <data name="MenuExit" xml:space="preserve">
     <value>Çıkış</value>
   </data>
+  <data name="TrayInterface" xml:space="preserve">
+    <value>Bağdaştırıcı</value>
+  </data>
+  <data name="TrayPolicy" xml:space="preserve">
+    <value>Politika</value>
+  </data>
+  <data name="TrayPcPolicy" xml:space="preserve">
+    <value>Bilgisayar politikası</value>
+  </data>
+  <data name="TrayDevices" xml:space="preserve">
+    <value>Cihazlar</value>
+  </data>
+  <data name="TrayPin" xml:space="preserve">
+    <value>Sabitle</value>
+  </data>
+  <data name="TrayAllDevices" xml:space="preserve">
+    <value>Tüm cihazlar</value>
+  </data>
+  <data name="TrayUnpin" xml:space="preserve">
+    <value>Sabitlemeyi kaldır</value>
+  </data>
+  <data name="TrayPinHintTitle" xml:space="preserve">
+    <value>Hızlı erişim</value>
+  </data>
+  <data name="TrayPinHintText" xml:space="preserve">
+    <value>Listeyi açıp cihazın yanındaki raptiyeye tıklayın.</value>
+  </data>
+  <data name="TraySearchDevices" xml:space="preserve">
+    <value>Ada, IP veya MAC adresine göre ara</value>
+  </data>
+  <data name="TrayDevicesEmpty" xml:space="preserve">
+    <value>Başka kayıtlı cihaz yok</value>
+  </data>
+  <data name="TrayDevicesFailed" xml:space="preserve">
+    <value>Cihazlar yüklenemedi</value>
+  </data>
+  <data name="TrayDeviceMissing" xml:space="preserve">
+    <value>Cihaz bulunamadı</value>
+  </data>
+  <data name="TrayDeviceBlocked" xml:space="preserve">
+    <value>Erişim engellendi</value>
+  </data>
+  <data name="TrayRetry" xml:space="preserve">
+    <value>Yeniden dene</value>
+  </data>
+  <data name="TrayBack" xml:space="preserve">
+    <value>Geri</value>
+  </data>
+  <data name="TrayPolicyUnknown" xml:space="preserve">
+    <value>Politika bilinmiyor</value>
+  </data>
+  <data name="TrayDevicePolicyFailed" xml:space="preserve">
+    <value>Cihaz politikası değiştirilemedi</value>
+  </data>
+  <data name="TrayPinFailed" xml:space="preserve">
+    <value>Sabitlenen cihazlar kaydedilemedi</value>
+  </data>
+  <data name="TrayNoMatches" xml:space="preserve">
+    <value>Sonuç bulunamadı</value>
+  </data>
+  <data name="TrayRefresh" xml:space="preserve">
+    <value>Yenile</value>
+  </data>
+  <data name="TrayApplying" xml:space="preserve">
+    <value>Uygulanıyor…</value>
+  </data>
   <data name="MenuInterfaces" xml:space="preserve">
     <value>Ağ bağdaştırıcıları</value>
   </data>
@@ -71,9 +137,6 @@
   </data>
   <data name="PolicyDefaultDisplay" xml:space="preserve">
     <value>Varsayılan</value>
-  </data>
-  <data name="PolicySetMessageFormat" xml:space="preserve">
-    <value>Erişim politikası ayarlandı: {0}</value>
   </data>
   <data name="PolicyTitle" xml:space="preserve">
     <value>Erişim politikası</value>
@@ -159,17 +222,11 @@
   <data name="SettingsSaveFailedMessage" xml:space="preserve">
     <value>Ayarlar kaydedilemedi.</value>
   </data>
-  <data name="SettingsSavedMessage" xml:space="preserve">
-    <value>Ayarlar kaydedildi.</value>
-  </data>
   <data name="SettingsShowPassword" xml:space="preserve">
     <value>Parolayı göster</value>
   </data>
   <data name="SettingsShowAccessToken" xml:space="preserve">
     <value>Erişim belirtecini göster</value>
-  </data>
-  <data name="SettingsShowPolicyNotifications" xml:space="preserve">
-    <value>Erişim politikası değiştiğinde bildirim göster</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
     <value>Ayarlar</value>
@@ -179,6 +236,30 @@
   </data>
   <data name="SettingsRouterUrlHint" xml:space="preserve">
     <value>Seçili ağ bağdaştırıcısının ağ geçidini otomatik olarak kullanmak için bu alanı boş bırakın.</value>
+  </data>
+  <data name="TokenHttpsRequiredMessage" xml:space="preserve">
+    <value>Belirteçle oturum açmak için yönlendiricinin güvenilir bir sertifikaya sahip HTTPS adresini girin.</value>
+  </data>
+  <data name="TokenHttpsSearching" xml:space="preserve">
+    <value>Yönlendiricinin HTTPS adresi aranıyor…</value>
+  </data>
+  <data name="TokenHttpsFoundFormat" xml:space="preserve">
+    <value>{0} HTTPS adresi bulundu. Adresin yönlendiricinize ait olduğunu doğrulayın.</value>
+  </data>
+  <data name="TokenHttpsNotFoundMessage" xml:space="preserve">
+    <value>Belirteçle oturum açmak için HTTPS gerekir. “Alan adı” bölümünü açın, bir ad kaydedin ve sertifikanın verilmesini bekleyin.</value>
+  </data>
+  <data name="TokenHttpsNotFoundFormat" xml:space="preserve">
+    <value>Yönlendirici bir HTTPS adresi bildirmedi. “Alan adı” bölümünde {0} hizmetini etkinleştirin ve sertifikanın verilmesini bekleyin. Kendi HTTPS adresinizi de girebilir veya parolayla oturum açabilirsiniz.</value>
+  </data>
+  <data name="TokenHttpsCheckFailedMessage" xml:space="preserve">
+    <value>HTTPS adresi doğrulanamadı. Bağlantıyı ve yönlendiricinin sertifikasını kontrol edin veya adresi el ile girin.</value>
+  </data>
+  <data name="TokenHttpsConfigure" xml:space="preserve">
+    <value>“Alan adı” bölümünü aç</value>
+  </data>
+  <data name="TokenHttpsRetry" xml:space="preserve">
+    <value>Yeniden ara</value>
   </data>
   <data name="SettingsRouterUrlValidationMessage" xml:space="preserve">
     <value>Yönlendiricinin tam adresini girin (örneğin http://192.168.1.1/). Kimlik bilgileri, sorgu veya parça eklemeyin.</value>
@@ -196,22 +277,22 @@
     <value>Hakkında</value>
   </data>
   <data name="AboutVersionFormat" xml:space="preserve">
-    <value>{0}</value>
+    <value>Sürüm {0}</value>
   </data>
   <data name="AboutDescription" xml:space="preserve">
-    <value>Yönlendirici erişim politikalarını yönetmek için sistem tepsisi yardımcı programı.</value>
+    <value>Keenetic ve Netcraze politikalarını Windows bildirim alanından değiştirin.</value>
   </data>
   <data name="AboutOk" xml:space="preserve">
-    <value>Tamam</value>
+    <value>Kapat</value>
   </data>
   <data name="AboutLicenseText" xml:space="preserve">
-    <value>MIT Lisansı ile lisanslanmıştır.</value>
+    <value>MIT Lisansı</value>
   </data>
   <data name="AboutLicenseUrl" xml:space="preserve">
     <value>https://github.com/den67rus/routertray?tab=MIT-1-ov-file#MIT-1-ov-file</value>
   </data>
   <data name="AboutWebsiteText" xml:space="preserve">
-    <value>https://github.com/den67rus/routertray</value>
+    <value>GitHub projesi</value>
   </data>
   <data name="AboutWebsiteUrl" xml:space="preserve">
     <value>https://github.com/den67rus/routertray</value>
@@ -225,17 +306,95 @@
   <data name="ProfilesAutomatic" xml:space="preserve">
     <value>Otomatik seçim</value>
   </data>
+  <data name="ProfilesManual" xml:space="preserve">
+    <value>Manuel seçim</value>
+  </data>
   <data name="ProfilesActiveFormat" xml:space="preserve">
     <value>Etkin: {0}</value>
   </data>
   <data name="ProfilesNoneActive" xml:space="preserve">
     <value>Geçerli ağ için profil yok</value>
   </data>
-  <data name="ProfileChangedMessageFormat" xml:space="preserve">
-    <value>Etkin yönlendirici profili: {0}</value>
-  </data>
   <data name="RouterProfileUnavailableMessage" xml:space="preserve">
     <value>Geçerli ağa bağlı bir yönlendirici profili yok. Ağı Ayarlar'da eşleyin veya el ile bir profil seçin.</value>
+  </data>
+  <data name="SettingsProfiles" xml:space="preserve">
+    <value>Profiller</value>
+  </data>
+  <data name="SettingsWizard" xml:space="preserve">
+    <value>Sihirbazı kullan</value>
+  </data>
+  <data name="SettingsWizardHint" xml:space="preserve">
+    <value>Yönlendiriciyi bul ve denetle</value>
+  </data>
+  <data name="SettingsQuickAdd" xml:space="preserve">
+    <value>Hızlı ekle</value>
+  </data>
+  <data name="SettingsQuickAddHint" xml:space="preserve">
+    <value>Bilgileri elle gir</value>
+  </data>
+  <data name="SettingsOpenWizard" xml:space="preserve">
+    <value>Sihirbazı aç</value>
+  </data>
+  <data name="SettingsNewProfile" xml:space="preserve">
+    <value>Yeni profil</value>
+  </data>
+  <data name="SettingsDraft" xml:space="preserve">
+    <value>Taslak</value>
+  </data>
+  <data name="SettingsAdd" xml:space="preserve">
+    <value>Ekle</value>
+  </data>
+  <data name="SettingsNoBinding" xml:space="preserve">
+    <value>Eşleme yok</value>
+  </data>
+  <data name="SettingsNetworks" xml:space="preserve">
+    <value>Profilin ağları</value>
+  </data>
+  <data name="SettingsCurrent" xml:space="preserve">
+    <value>Geçerli ağ</value>
+  </data>
+  <data name="SettingsDetach" xml:space="preserve">
+    <value>Eşlemeyi kaldır</value>
+  </data>
+  <data name="SettingsRename" xml:space="preserve">
+    <value>Yeniden adlandır</value>
+  </data>
+  <data name="SettingsMore" xml:space="preserve">
+    <value>Diğer işlemler</value>
+  </data>
+  <data name="SettingsAutoStartHint" xml:space="preserve">
+    <value>Oturum açtığınızda RouterTray bildirim alanında görünür.</value>
+  </data>
+  <data name="SettingsShowDevicesInTray" xml:space="preserve">
+    <value>Cihazları sistem tepsisi menüsünde göster</value>
+  </data>
+  <data name="SettingsShowDevicesInTrayHint" xml:space="preserve">
+    <value>Bu bölümü gizleseniz de cihazlar sabitlenmiş olarak kalır.</value>
+  </data>
+  <data name="SettingsAutoProfile" xml:space="preserve">
+    <value>Profili otomatik seç</value>
+  </data>
+  <data name="SettingsAutoProfileHint" xml:space="preserve">
+    <value>Ağ değiştiğinde yeni ağla eşlenmiş profili kullan.</value>
+  </data>
+  <data name="SettingsUpdateOptions" xml:space="preserve">
+    <value>Güncelleme ayarları</value>
+  </data>
+  <data name="SettingsChannelHint" xml:space="preserve">
+    <value>Kararlı sürümleri veya önizleme sürümlerini seçin.</value>
+  </data>
+  <data name="SettingsBindFormat" xml:space="preserve">
+    <value>{0} ağını eşle</value>
+  </data>
+  <data name="SettingsBoundToFormat" xml:space="preserve">
+    <value>Bu ağ şu anda “{0}” profiliyle eşlenmiş.</value>
+  </data>
+  <data name="SettingsDiscardDraft" xml:space="preserve">
+    <value>Profil ekleme işlemi iptal edilip taslak silinsin mi?</value>
+  </data>
+  <data name="SettingsProfileAdded" xml:space="preserve">
+    <value>Profil eklendi. Değişikliklerinizi kaydedin.</value>
   </data>
   <data name="SettingsProfilesTab" xml:space="preserve">
     <value>Yönlendirici profilleri</value>
@@ -321,116 +480,204 @@
   <data name="SetupStepRouter" xml:space="preserve">
     <value>Yönlendirici</value>
   </data>
-  <data name="SetupStepAuthentication" xml:space="preserve">
-    <value>Oturum açma</value>
-  </data>
-  <data name="SetupStepDevice" xml:space="preserve">
-    <value>Cihaz</value>
-  </data>
   <data name="SetupStepFinish" xml:space="preserve">
     <value>Kontrol ve tamamlama</value>
   </data>
   <data name="SetupWelcomeTitle" xml:space="preserve">
-    <value>RouterTray'i yönlendiricinize bağlayalım</value>
+    <value>RouterTray ile tanışın</value>
   </data>
   <data name="SetupWelcomeSubtitle" xml:space="preserve">
-    <value>Bu sihirbaz beş adımda ilk yönlendirici profilinizi oluşturur ve çalışan bir bağlantı için gereken her şeyi açıklar.</value>
+    <value>Bu bilgisayarın erişim politikasını doğrudan Windows bildirim alanından değiştirin.</value>
   </data>
   <data name="SetupAddProfileWelcomeTitle" xml:space="preserve">
     <value>RouterTray'e başka bir yönlendirici ekleyelim</value>
   </data>
   <data name="SetupAddProfileWelcomeSubtitle" xml:space="preserve">
-    <value>Bu sihirbaz beş adımda yeni bir yönlendirici profili oluşturur ve ilk kurulumdaki bağlantı ve cihaz kontrollerinin aynısını gerçekleştirir.</value>
+    <value>RouterTray’in profili otomatik olarak seçmesi için profili bu ağla ilişkilendirebilirsiniz.</value>
   </data>
-  <data name="SetupWelcomeBeforeTitle" xml:space="preserve">
-    <value>Başlamadan önce</value>
+  <data name="SetupWelcomeDetecting" xml:space="preserve">
+    <value>Algılanıyor…</value>
   </data>
-  <data name="SetupWelcomeRouterTitle" xml:space="preserve">
-    <value>Bu bilgisayarı yönlendiriciye bağlayın</value>
+  <data name="SetupWelcomeConnection" xml:space="preserve">
+    <value>Wi-Fi veya Ethernet</value>
   </data>
-  <data name="SetupWelcomeRouterDescription" xml:space="preserve">
-    <value>Yönetmek istediğiniz Keenetic veya Netcraze yönlendiricinin Wi-Fi ya da Ethernet ağını kullanın.</value>
+  <data name="SetupWelcomeWifi" xml:space="preserve">
+    <value>Wi-Fi üzerinden</value>
   </data>
-  <data name="SetupWelcomePoliciesTitle" xml:space="preserve">
-    <value>Yönlendiricide erişim politikaları oluşturun</value>
+  <data name="SetupWelcomeSearching" xml:space="preserve">
+    <value>Yönlendirici aranıyor…</value>
   </data>
-  <data name="SetupWelcomePoliciesDescription" xml:space="preserve">
-    <value>RouterTray mevcut politikaları değiştirmeden aralarında geçiş yapar. Sihirbaz bu bilgisayarı ev ağı cihazı olarak kaydedebilir.</value>
+  <data name="SetupWelcomeBrands" xml:space="preserve">
+    <value>Keenetic veya Netcraze</value>
   </data>
-  <data name="SetupWelcomeCredentialsTitle" xml:space="preserve">
-    <value>Oturum açma bilgilerini hazırlayın</value>
+  <data name="SetupWelcomeMissing" xml:space="preserve">
+    <value>Yönlendirici bulunamadı</value>
   </data>
-  <data name="SetupWelcomeCredentialsDescription" xml:space="preserve">
-    <value>Yönetici hesabı, web arayüzüne erişebilen ayrı bir kullanıcı veya ürün yazılımı 5.2 ve sonrasında bir erişim belirteci kullanın.</value>
+  <data name="SetupWelcomeTrayTitle" xml:space="preserve">
+    <value>Bildirim alanında erişim politikaları</value>
   </data>
-  <data name="SetupWelcomeSecurityNote" xml:space="preserve">
-    <value>Parolanız veya belirteciniz geçerli Windows kullanıcısı için şifrelenir ve hiçbir zaman düz metin olarak saklanmaz.</value>
+  <data name="SetupWelcomeTrayInstruction" xml:space="preserve">
+    <value>Saatin yanındaki RouterTray simgesine tıklayıp bu bilgisayar için bir politika seçin.</value>
+  </data>
+  <data name="SetupWelcomeWizardHint" xml:space="preserve">
+    <value>Sihirbaz, yönlendiriciye bağlanmanıza ve cihazı kaydetmenize yardımcı olur.</value>
+  </data>
+  <data name="SetupWelcomePreview" xml:space="preserve">
+    <value>Örnek bildirim alanı menüsü</value>
+  </data>
+  <data name="SetupWelcomePreviewDescription" xml:space="preserve">
+    <value>Örnekte “İş VPN'i” politikası seçilidir.</value>
+  </data>
+  <data name="SetupWelcomeDirect" xml:space="preserve">
+    <value>Doğrudan</value>
+  </data>
+  <data name="SetupWelcomeWork" xml:space="preserve">
+    <value>İş VPN'i</value>
+  </data>
+  <data name="SetupWelcomeFamily" xml:space="preserve">
+    <value>Aile</value>
   </data>
   <data name="SetupRouterTitle" xml:space="preserve">
-    <value>Yönlendiriciniz nerede?</value>
+    <value>Yönlendiriciye bağlantı</value>
   </data>
   <data name="SetupRouterSubtitle" xml:space="preserve">
-    <value>Bu bağlantıya bir ad verin, ardından RouterTray'in yönlendiriciyi otomatik bulmasına izin verin veya adresini kendiniz girin.</value>
+    <value>Yönlendirici nasıl bulunsun?</value>
   </data>
   <data name="SetupDefaultProfileName" xml:space="preserve">
     <value>Ana yönlendirici</value>
   </data>
-  <data name="SetupAutomaticAddress" xml:space="preserve">
-    <value>Geçerli ağın ağ geçidini kullan (önerilir)</value>
+  <data name="SetupFindAutomatically" xml:space="preserve">
+    <value>Otomatik bul</value>
   </data>
-  <data name="SetupAutomaticAddressDescription" xml:space="preserve">
-    <value>Yönlendirici bu Wi-Fi veya Ethernet ağının ağ geçidiyse en uygun seçenektir. Adres kaydetmek gerekmez.</value>
+  <data name="SetupEditRouter" xml:space="preserve">
+    <value>Düzenle</value>
+  </data>
+  <data name="SetupAddressDone" xml:space="preserve">
+    <value>Tamam</value>
+  </data>
+  <data name="SetupRouterAddressChanged" xml:space="preserve">
+    <value>Yönlendiricinin adresi değişti. Adresi kontrol edip oturum açma bilgilerinizi yeniden girin.</value>
+  </data>
+  <data name="SetupAutomaticAddress" xml:space="preserve">
+    <value>Otomatik</value>
+  </data>
+  <data name="SetupLocalAddress" xml:space="preserve">
+    <value>Yerel adres</value>
+  </data>
+  <data name="SetupTokenAddress" xml:space="preserve">
+    <value>Belirteçle giriş için HTTPS</value>
+  </data>
+  <data name="SetupRouterFound" xml:space="preserve">
+    <value>Yönlendirici bulundu</value>
+  </data>
+  <data name="SetupGatewayFound" xml:space="preserve">
+    <value>Ağ geçidi bulundu</value>
+  </data>
+  <data name="SetupGatewayHint" xml:space="preserve">
+    <value>Geçerli ağın ağ geçidi kullanılıyor.</value>
+  </data>
+  <data name="SetupTokenAddressHint" xml:space="preserve">
+    <value>Belirteçle oturum açmadan önce adresi kontrol edin.</value>
+  </data>
+  <data name="SetupPasswordWithoutHttps" xml:space="preserve">
+    <value>HTTPS olmadan parolayla oturum açabilirsiniz.</value>
   </data>
   <data name="SetupDetectingNetwork" xml:space="preserve">
     <value>Geçerli ağ ve ağ geçidi algılanıyor...</value>
   </data>
   <data name="SetupRouterDetectedFormat" xml:space="preserve">
-    <value>Algılanan yönlendirici adresi: {0}</value>
+    <value>{0} bulundu</value>
   </data>
   <data name="SetupRouterNotDetected" xml:space="preserve">
     <value>Şu anda görünür bir ağ geçidi yok. Devam edebilirsiniz; ağ kullanılabilir olduğunda RouterTray yeniden dener.</value>
   </data>
   <data name="SetupManualAddress" xml:space="preserve">
-    <value>Yönlendirici adresini el ile gir</value>
+    <value>El ile</value>
   </data>
   <data name="SetupManualAddressDescription" xml:space="preserve">
-    <value>Eksiksiz bir HTTP veya HTTPS adresi kullanın; örneğin http://192.168.1.1/.</value>
+    <value>Yönlendiricinin tam adresini girin. Belirteçle oturum açmak için HTTPS gerekir.</value>
   </data>
   <data name="SetupBindCurrentNetwork" xml:space="preserve">
-    <value>Bu profili geçerli Windows ağında otomatik olarak kullan</value>
-  </data>
-  <data name="SetupCurrentNetworkFormat" xml:space="preserve">
-    <value>Geçerli ağ: {0}</value>
+    <value>Bu ağda bu profili otomatik olarak seç</value>
   </data>
   <data name="SetupNetworkUnavailable" xml:space="preserve">
     <value>Windows geçerli ağı tanımlayamadı. Bu profili bildirim alanından el ile seçebilirsiniz.</value>
   </data>
-  <data name="SetupAuthenticationTitle" xml:space="preserve">
-    <value>RouterTray nasıl oturum açsın?</value>
-  </data>
-  <data name="SetupAuthenticationSubtitle" xml:space="preserve">
-    <value>Bir yöntem seçin. Bu kimlik bilgileri yalnızca yerel ağınız üzerinden yönlendiriciyle iletişim kurmak için kullanılır.</value>
-  </data>
   <data name="SetupCredentialsInstruction" xml:space="preserve">
-    <value>En az ayrıcalık için ayrı bir yönlendirici kullanıcısı oluşturun ve yalnızca web arayüzü erişimi verin. Yönetici hesabı da kullanılabilir.</value>
+    <value>“Yönetim” → “Kullanıcılar ve erişim” bölümünü açın.
+Bir kullanıcı oluşturun ve yalnızca web arayüzüne erişim izni verin.</value>
   </data>
   <data name="SetupPasswordMethodDescription" xml:space="preserve">
-    <value>NDW2 veya NDW4 kimlik doğrulamasıyla desteklenen Keenetic ve Netcraze ürün yazılımlarında çalışır.</value>
+    <value>Web arayüzüne erişimi olan bir hesap kullanın. HTTPS isteğe bağlıdır.</value>
   </data>
   <data name="SetupTokenMethodDescription" xml:space="preserve">
-    <value>Ürün yazılımı 5.2 ve sonrasında kullanılabilir. Yönlendiricinin oluşturduğu belirteci yapıştırın.</value>
+    <value>HTTPS ve ürün yazılımının 5.2 veya daha yeni bir sürümü gerekir. Yönlendiricinin oluşturduğu belirteci yapıştırın.</value>
   </data>
   <data name="SetupOpenRouter" xml:space="preserve">
-    <value>Yönlendiricinin web arayüzünü aç</value>
+    <value>Web arayüzünü aç</value>
+  </data>
+  <data name="SetupTokenChoiceHint" xml:space="preserve">
+    <value>Belirteç parolanın yerini alır. HTTPS ve ürün yazılımının 5.2 veya daha yeni bir sürümü gerekir.</value>
+  </data>
+  <data name="SetupWebPasswordHint" xml:space="preserve">
+    <value>Wi-Fi parolası yerine yönlendiricinin web arayüzü parolasını kullanın.</value>
+  </data>
+  <data name="SetupCredentialsTitle" xml:space="preserve">
+    <value>RouterTray için ayrı bir hesap</value>
+  </data>
+  <data name="SetupPasswordStored" xml:space="preserve">
+    <value>Parola şifrelenerek saklanır.</value>
+  </data>
+  <data name="SetupTokenStored" xml:space="preserve">
+    <value>Belirteç şifrelenerek saklanır.</value>
+  </data>
+  <data name="SetupPaste" xml:space="preserve">
+    <value>Yapıştır</value>
+  </data>
+  <data name="SetupTokenLabel" xml:space="preserve">
+    <value>Belirteç</value>
+  </data>
+  <data name="SetupCreateToken" xml:space="preserve">
+    <value>Belirteç oluştur</value>
+  </data>
+  <data name="SetupCreateUser" xml:space="preserve">
+    <value>Kullanıcı oluştur</value>
+  </data>
+  <data name="SetupHttpsFound" xml:space="preserve">
+    <value>HTTPS adresi bulundu</value>
+  </data>
+  <data name="SetupHttpsConfirm" xml:space="preserve">
+    <value>Bu adresin yönlendiricinize ait olduğundan emin olun.</value>
+  </data>
+  <data name="SetupHttpsMissing" xml:space="preserve">
+    <value>HTTPS adresi bulunamadı</value>
+  </data>
+  <data name="SetupHttpsRegister" xml:space="preserve">
+    <value>Bir alan adı kaydedin ve sertifikanın verilmesini bekleyin.</value>
+  </data>
+  <data name="SetupHttpsRetryHint" xml:space="preserve">
+    <value>RouterTray’e dönüp “Yeniden ara” düğmesine tıklayın.</value>
+  </data>
+  <data name="SetupTokenPending" xml:space="preserve">
+    <value>HTTPS adresi bulunduğunda bu alan etkinleşir</value>
+  </data>
+  <data name="SetupHttpsManualHint" xml:space="preserve">
+    <value>Yönlendiricinin güvenilir bir sertifikaya sahip HTTPS adresini girin.</value>
   </data>
   <data name="SetupDeviceTitle" xml:space="preserve">
-    <value>Bu cihazı kontrol edin</value>
+    <value>Bu bilgisayar</value>
   </data>
   <data name="SetupDeviceSubtitle" xml:space="preserve">
-    <value>RouterTray'in bu bilgisayara güvenilir biçimde erişim politikaları atayabilmesi için yönlendiricinin bilgisayarın MAC adresini bilmesi gerekir.</value>
+    <value>Yönlendirici bu adresi kullanarak bilgisayarı tanır ve seçilen erişim politikasını uygular.</value>
   </data>
   <data name="SetupDeviceCurrentTitle" xml:space="preserve">
     <value>Geçerli bağlantı</value>
+  </data>
+  <data name="SetupDeviceNetwork" xml:space="preserve">
+    <value>Ağ</value>
+  </data>
+  <data name="SetupDeviceConnection" xml:space="preserve">
+    <value>Bağlantı</value>
   </data>
   <data name="SetupDeviceAdapter" xml:space="preserve">
     <value>Ağ bağdaştırıcısı</value>
@@ -438,26 +685,44 @@
   <data name="SetupDeviceMacAddress" xml:space="preserve">
     <value>MAC adresi</value>
   </data>
+  <data name="SetupDeviceMacHelpTitle" xml:space="preserve">
+    <value>MAC adresi neden gerekli?</value>
+  </data>
   <data name="SetupDeviceUnavailable" xml:space="preserve">
     <value>Algılanmadı</value>
   </data>
+  <data name="SetupTemporaryMacTitle" xml:space="preserve">
+    <value>Özel MAC adresi değişebilir</value>
+  </data>
   <data name="SetupTemporaryMacWarning" xml:space="preserve">
-    <value>Yerel olarak yönetilen bir MAC adresi algılandı. Windows bu biçimi rastgele donanım adresleri için kullanır. Adres değişirse yönlendirici bu bilgisayarı artık tanımaz ve politika geçişi doğru çalışmaz. Bu Wi-Fi ağı için “Rastgele donanım adresleri” seçeneğini kapatın, yeniden bağlanın ve “Yeniden kontrol et” seçeneğini belirleyin.</value>
+    <value>Adres değişirse yönlendirici bilgisayarı artık tanımaz.</value>
+  </data>
+  <data name="SetupTemporaryMacWifi" xml:space="preserve">
+    <value>Bu ağ için rastgele donanım adreslerini kapatın,</value>
+  </data>
+  <data name="SetupTemporaryMacReconnect" xml:space="preserve">
+    <value>yeniden bağlanın ve “Yeniden kontrol et” seçeneğini seçin.</value>
+  </data>
+  <data name="SetupTemporaryMacWired" xml:space="preserve">
+    <value>MAC adresini değiştirdiyseniz “Yeniden kontrol et” düğmesine tıklayın.</value>
   </data>
   <data name="SetupTemporaryMacAcknowledge" xml:space="preserve">
     <value>Riski anlıyorum ve geçerli MAC adresiyle devam etmek istiyorum</value>
   </data>
   <data name="SetupOpenWifiSettings" xml:space="preserve">
-    <value>Windows Wi-Fi ayarlarını aç</value>
+    <value>Wi-Fi ayarlarını aç</value>
   </data>
   <data name="SetupDeviceRegistrationTitle" xml:space="preserve">
-    <value>Yönlendiriciye kayıt</value>
+    <value>Bu bilgisayarı kaydedin</value>
   </data>
   <data name="SetupDeviceRegistrationDescription" xml:space="preserve">
-    <value>Cihaz henüz kayıtlı değilse tanınabilir bir ad verin ve yönlendiricinin ev ağı cihazları listesine ekleyin.</value>
+    <value>Yönlendiricinin erişim politikalarını uygulayabilmesi için bu bilgisayarı tanıması gerekir.</value>
   </data>
   <data name="SetupDeviceName" xml:space="preserve">
     <value>Cihaz adı</value>
+  </data>
+  <data name="SetupDeviceNameHint" xml:space="preserve">
+    <value>Bu ad yönlendiricinin cihaz listesinde görünür.</value>
   </data>
   <data name="SetupDeviceNotChecked" xml:space="preserve">
     <value>Cihaz kaydı henüz kontrol edilmedi.</value>
@@ -465,17 +730,23 @@
   <data name="SetupCheckingDevice" xml:space="preserve">
     <value>Yönlendiricide MAC adresi kontrol ediliyor...</value>
   </data>
+  <data name="SetupDeviceRegisteredStatus" xml:space="preserve">
+    <value>Yönlendiricide kayıtlı</value>
+  </data>
   <data name="SetupDeviceRegisteredFormat" xml:space="preserve">
-    <value>Cihaz “{0}” olarak kayıtlı.</value>
+    <value>Yönlendirici bu bilgisayarı “{0}” adıyla tanıyor.</value>
   </data>
   <data name="SetupDeviceRegisteredNoName" xml:space="preserve">
-    <value>Cihaz yönlendiricide zaten kayıtlı.</value>
+    <value>Cihaz kayıtlı</value>
   </data>
   <data name="SetupDeviceNotRegistered" xml:space="preserve">
-    <value>Bu MAC adresi kayıtlı değil. Bir ad girin ve “Kaydet” seçeneğini belirleyin.</value>
+    <value>Cihaz henüz kayıtlı değil</value>
   </data>
   <data name="SetupRegisterDevice" xml:space="preserve">
     <value>Kaydet</value>
+  </data>
+  <data name="SetupRegisteringDeviceShort" xml:space="preserve">
+    <value>Kaydediliyor…</value>
   </data>
   <data name="SetupRegisteringDevice" xml:space="preserve">
     <value>Cihaz kaydediliyor ve yönlendirici ayarları saklanıyor...</value>
@@ -498,26 +769,71 @@
   <data name="SetupDeviceRegistrationFailed" xml:space="preserve">
     <value>Cihaz kontrol edilemedi veya kaydedilemedi. Yönlendirici kullanıcısının izinlerini doğrulayıp yeniden deneyin.</value>
   </data>
-  <data name="SetupFinishTitle" xml:space="preserve">
-    <value>Bağlantıyı kontrol edin</value>
+  <data name="SetupReviewTitle" xml:space="preserve">
+    <value>Profil kontrolü</value>
   </data>
-  <data name="SetupFinishSubtitle" xml:space="preserve">
-    <value>Profili gözden geçirin ve RouterTray'in kayıtlı cihazı görebildiğini ve erişim politikalarını yükleyebildiğini doğrulayın.</value>
+  <data name="SetupReviewDeviceTitle" xml:space="preserve">
+    <value>Cihaz ve bağlantı</value>
   </data>
-  <data name="SetupSummaryRouter" xml:space="preserve">
-    <value>Yönlendirici</value>
+  <data name="SetupReviewPoliciesTitle" xml:space="preserve">
+    <value>Erişim politikaları</value>
+  </data>
+  <data name="SetupReviewPoliciesPending" xml:space="preserve">
+    <value>RouterTray kayıt sonrasında politikaları otomatik olarak kontrol eder.</value>
+  </data>
+  <data name="SetupReviewProfile" xml:space="preserve">
+    <value>Profil ayarları</value>
+  </data>
+  <data name="SetupReviewProfileDetails" xml:space="preserve">
+    <value>Profil bilgileri</value>
+  </data>
+  <data name="SetupReviewResults" xml:space="preserve">
+    <value>Kontrol sonuçları</value>
+  </data>
+  <data name="SetupReviewAddress" xml:space="preserve">
+    <value>Yönlendirici adresi</value>
+  </data>
+  <data name="SetupReviewLogin" xml:space="preserve">
+    <value>Yönlendiricide oturum açma</value>
+  </data>
+  <data name="SetupReviewAutoSelect" xml:space="preserve">
+    <value>Otomatik profil seçimi</value>
+  </data>
+  <data name="SetupReviewConnected" xml:space="preserve">
+    <value>Bağlantı kuruldu</value>
+  </data>
+  <data name="SetupReviewHint" xml:space="preserve">
+    <value>Erişim politikasını RouterTray menüsünden değiştirebilirsiniz.</value>
+  </data>
+  <data name="SetupReviewNoPolicies" xml:space="preserve">
+    <value>Erişim politikası bulunamadı</value>
+  </data>
+  <data name="SetupReviewCreatePolicies" xml:space="preserve">
+    <value>Profili şimdi ekleyebilirsiniz. Politikalar arasında geçiş yapmak için yönlendiricide politika oluşturun.</value>
+  </data>
+  <data name="SetupReviewTimeout" xml:space="preserve">
+    <value>Yönlendirici yanıt vermedi</value>
+  </data>
+  <data name="SetupReviewError" xml:space="preserve">
+    <value>Bağlantı kontrol edilemedi</value>
+  </data>
+  <data name="SetupReviewLater" xml:space="preserve">
+    <value>Profili şimdi ekleyip bağlantıyı daha sonra kontrol edebilirsiniz.</value>
+  </data>
+  <data name="SetupReviewNetworkFormat" xml:space="preserve">
+    <value>{0} ağında</value>
+  </data>
+  <data name="SetupReviewCheckNetworkFormat" xml:space="preserve">
+    <value>{0} ağına bağlantınızı kontrol edip yeniden deneyin.</value>
+  </data>
+  <data name="SetupReviewPoliciesFormat" xml:space="preserve">
+    <value>Bilgisayar kaydedildi. Bulunan erişim politikası sayısı: {0}.</value>
   </data>
   <data name="SetupSummaryAuthentication" xml:space="preserve">
     <value>Oturum açma yöntemi</value>
   </data>
-  <data name="SetupSummaryNetwork" xml:space="preserve">
-    <value>Profil seçimi</value>
-  </data>
   <data name="SetupSummaryDevice" xml:space="preserve">
     <value>Cihaz</value>
-  </data>
-  <data name="SetupAutomaticAddressSummaryFormat" xml:space="preserve">
-    <value>{0} üzerinden otomatik</value>
   </data>
   <data name="SetupAutomaticAddressUnavailable" xml:space="preserve">
     <value>Etkin ağın ağ geçidi üzerinden otomatik</value>
@@ -525,32 +841,17 @@
   <data name="SetupNetworkNotBound" xml:space="preserve">
     <value>Bu profili bildirim alanından el ile seç</value>
   </data>
-  <data name="SetupConnectionCheckTitle" xml:space="preserve">
-    <value>Bağlantı testi</value>
-  </data>
   <data name="SetupConnectionCheckDescription" xml:space="preserve">
     <value>RouterTray oturum açar ve yönlendirici ayarlarını değiştirmeden erişim politikalarının listesini ister.</value>
-  </data>
-  <data name="SetupConnectionNotChecked" xml:space="preserve">
-    <value>Bağlantı henüz kontrol edilmedi.</value>
-  </data>
-  <data name="SetupTestConnection" xml:space="preserve">
-    <value>Bağlantıyı test et</value>
   </data>
   <data name="SetupTestingConnection" xml:space="preserve">
     <value>Yönlendiriciye bağlanılıyor...</value>
   </data>
-  <data name="SetupConnectionSuccessFormat" xml:space="preserve">
-    <value>Bağlantı kuruldu. Bulunan politika sayısı: {0}.</value>
-  </data>
-  <data name="SetupConnectionSuccessNoPolicies" xml:space="preserve">
-    <value>Bağlantı kuruldu ancak erişim politikası bulunamadı. Politikaları yönlendiricinin web arayüzünde oluşturun.</value>
-  </data>
   <data name="SetupConnectionNoEndpoint" xml:space="preserve">
-    <value>Yönlendirici adresi kullanılamıyor. Yönlendiricinin ağına bağlanın veya geri dönüp adresi el ile girin.</value>
+    <value>Yönlendirici adresi kullanılamıyor. Yönlendiricinin ağına bağlanın veya “Bağlantı” adımında adresi el ile girin.</value>
   </data>
   <data name="SetupConnectionAuthFailed" xml:space="preserve">
-    <value>Kimlik doğrulama başarısız. Geri dönüp kullanıcı adını, parolayı veya erişim belirtecini kontrol edin.</value>
+    <value>Oturum açılamadı. “Bağlantı” adımında kullanıcı adını ve parolayı veya erişim belirtecini kontrol edin.</value>
   </data>
   <data name="SetupConnectionUnreachable" xml:space="preserve">
     <value>Yönlendiriciye ulaşılamadı. Adresi ve ağ bağlantınızı kontrol edin.</value>
@@ -560,9 +861,6 @@
   </data>
   <data name="SetupConnectionApiFailed" xml:space="preserve">
     <value>Yönlendirici yanıt verdi ancak API'si okunamadı. Ürün yazılımı desteğini ve izinleri kontrol edin.</value>
-  </data>
-  <data name="SetupConnectionDeviceNotRegistered" xml:space="preserve">
-    <value>Bağlantı çalışıyor ancak geçerli MAC adresi artık yönlendiricide kayıtlı değil. “Cihaz” adımına dönün.</value>
   </data>
   <data name="SetupTrayHint" xml:space="preserve">
     <value>Kurulumdan sonra RouterTray Windows bildirim alanında kalır. Politika seçmek için mavi R simgesine sol, ayarları açmak için sağ tıklayın.</value>

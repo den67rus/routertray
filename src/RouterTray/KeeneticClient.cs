@@ -57,7 +57,7 @@ internal sealed class KeeneticClient : IDisposable
             login,
             password,
             accessToken,
-            CreateHttpHandler(authMode),
+            CreateHttpHandler(),
             null)
     {
     }
@@ -86,15 +86,15 @@ internal sealed class KeeneticClient : IDisposable
         _http.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
     }
 
-    private static HttpClientHandler CreateHttpHandler(RouterAuthMode authMode)
+    private static HttpClientHandler CreateHttpHandler()
     {
         return new HttpClientHandler
         {
             CookieContainer = new CookieContainer(),
             AutomaticDecompression = DecompressionMethods.All,
             CheckCertificateRevocationList = true,
-            // A custom token header must never be forwarded to a redirect target.
-            AllowAutoRedirect = authMode != RouterAuthMode.AccessToken
+            // Never replay tokens, authentication proofs or RCI writes at a redirect target.
+            AllowAutoRedirect = false
         };
     }
 
@@ -102,6 +102,12 @@ internal sealed class KeeneticClient : IDisposable
     {
         if (_authMode == RouterAuthMode.AccessToken)
         {
+            // Older profiles may still resolve to an HTTP gateway. Never send a token there.
+            if (!RouterEndpoint.SupportsAccessToken(_baseUri))
+            {
+                throw KeeneticAuthException.TokenHttpsRequired();
+            }
+
             if (string.IsNullOrWhiteSpace(_accessToken))
             {
                 throw new KeeneticAuthException("Access token is required.");
@@ -400,8 +406,8 @@ internal sealed class KeeneticClient : IDisposable
 
     public async Task SetPolicyAsync(string policy, string deviceMac, CancellationToken ct = default)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(deviceMac);
-        var payload = new { mac = deviceMac, permit = true, policy = policy };
+        ArgumentException.ThrowIfNullOrWhiteSpace(policy);
+        var payload = new { mac = NormalizeRequiredMac(deviceMac), permit = true, policy };
 
         using var response = await SendJsonWithAuthAsync("rci/ip/hotspot/host", payload, ct);
         await EnsureSuccessOrThrow(response, "set policy", ct);
@@ -409,11 +415,249 @@ internal sealed class KeeneticClient : IDisposable
 
     public async Task ClearPolicyAsync(string deviceMac, CancellationToken ct = default)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(deviceMac);
-        var payload = new { mac = deviceMac, no = true };
+        var payload = new { mac = NormalizeRequiredMac(deviceMac), no = true };
 
         using var response = await SendJsonWithAuthAsync("rci/ip/hotspot/host/policy", payload, ct);
         await EnsureSuccessOrThrow(response, "clear policy", ct);
+    }
+
+    public Task<IReadOnlyList<RouterDevice>> GetDevicesAsync(CancellationToken ct = default) =>
+        LoadDevicesAsync(forWrite: false, ct);
+
+    public async Task SetDevicePolicyAsync(
+        string? policyId,
+        string deviceMac,
+        CancellationToken ct = default)
+    {
+        var mac = NormalizeRequiredMac(deviceMac);
+        if (policyId is not null)
+        {
+            ArgumentException.ThrowIfNullOrWhiteSpace(policyId);
+        }
+
+        // The menu may have been open while a client was removed or blocked.
+        var devices = await LoadDevicesAsync(forWrite: true, ct);
+        var device = devices.FirstOrDefault(item => item.MacAddress == mac);
+        if (device is null || device.Permitted == false)
+        {
+            throw new KeeneticRequestException("The device is no longer registered or is blocked.");
+        }
+
+        ct.ThrowIfCancellationRequested();
+        if (policyId is null)
+        {
+            await ClearPolicyAsync(mac, ct);
+            return;
+        }
+
+        // Unlike the local adapter, another client must retain its existing access rules.
+        using var response = await SendJsonWithAuthAsync(
+            "rci/ip/hotspot/host", new { mac, policy = policyId }, ct);
+        await EnsureSuccessOrThrow(response, "set device policy", ct);
+    }
+
+    private async Task<IReadOnlyList<RouterDevice>> LoadDevicesAsync(bool forWrite, CancellationToken ct)
+    {
+        var known = await ReadHostListAsync("rci/known/host", optional: false, ct, requireComplete: forWrite);
+        if (known is { Count: 0 })
+        {
+            return [];
+        }
+
+        var hotspot = await ReadHostListAsync("rci/show/ip/hotspot", optional: known != null && !forWrite, ct,
+            requireComplete: forWrite);
+        var registered = known ?? hotspot ??
+            throw new KeeneticRequestException("The router does not provide a list of registered devices.");
+        var assignments = await ReadHostListAsync("rci/ip/hotspot/host", optional: !forWrite, ct);
+        if (forWrite && assignments is null)
+        {
+            throw new KeeneticRequestException("Cannot verify the device's access rules.");
+        }
+
+        var devices = new List<RouterDevice>();
+        foreach (var group in registered)
+        {
+            var mac = group.Key;
+            var live = hotspot?[mac] ?? [];
+            var configured = assignments?[mac] ?? [];
+            var host = known is null ? group.FirstOrDefault(HasRegistrationEvidence) : group.First();
+            if (host.ValueKind == JsonValueKind.Undefined ||
+                group.Any(IsUnregistered) || live.Any(IsUnregistered))
+            {
+                continue;
+            }
+
+            var name = DeviceName(host) ?? live.Select(DeviceName).FirstOrDefault(n => n != null) ?? string.Empty;
+            var ip = live.Select(DeviceIp).FirstOrDefault(address => address != null) ?? DeviceIp(host);
+            var policy = assignments is null
+                ? DevicePolicy(live.Where(item => item.ValueKind == JsonValueKind.Object), configured: false)
+                : DevicePolicy(configured, configured: true);
+            var permitted = DevicePermission(group.Concat(live).Concat(configured));
+            devices.Add(new RouterDevice(mac, name, ip, policy, permitted));
+        }
+
+        return devices;
+    }
+
+    private async Task<ILookup<string, JsonElement>?> ReadHostListAsync(
+        string path, bool optional, CancellationToken ct, bool requireComplete = true)
+    {
+        try
+        {
+            using var response = await SendWithAuthAsync(
+                () => SendRciRequestAsync(HttpMethod.Get, path, null, ct), ct);
+            if (response.StatusCode is HttpStatusCode.NotFound or HttpStatusCode.MethodNotAllowed)
+            {
+                return null;
+            }
+
+            return await ParseHostListAsync(response, ct, requireComplete);
+        }
+        catch (Exception ex) when (optional && !ct.IsCancellationRequested &&
+            ex is KeeneticRequestException or HttpRequestException or TaskCanceledException)
+        {
+            // Keep registered clients visible when optional status or policy data is unavailable.
+            return null;
+        }
+    }
+
+    private static async Task<ILookup<string, JsonElement>> ParseHostListAsync(
+        HttpResponseMessage response, CancellationToken ct, bool requireComplete = true)
+    {
+        var root = await EnsureSuccessOrThrow(response, "get device list", ct);
+        var hosts = EnumerateHosts(root, requireComplete).ToLookup(item => item.Mac, item => item.Host);
+        if (hosts.Count == 0 && !IsEmptyHostList(root))
+        {
+            throw new KeeneticRequestException("Invalid device list response shape.");
+        }
+
+        return hosts;
+    }
+
+    private static bool IsEmptyHostList(JsonElement element) =>
+        element.ValueKind == JsonValueKind.Array && element.GetArrayLength() == 0 ||
+        element.ValueKind == JsonValueKind.Object && (element.GetPropertyCount() == 0 ||
+            TryGetHostContainer(element, out var hosts) && IsEmptyHostList(hosts));
+
+    private static bool TryGetHostContainer(JsonElement element, out JsonElement hosts)
+    {
+        if (!TryGetPropertyIgnoreCase(element, "host", out hosts))
+        {
+            return TryGetPropertyIgnoreCase(element, "hosts", out hosts);
+        }
+        if (TryGetPropertyIgnoreCase(element, "hosts", out _))
+        {
+            throw new KeeneticRequestException("Ambiguous device list response.");
+        }
+        return true;
+    }
+
+    private static IEnumerable<(string Mac, JsonElement Host)> EnumerateHosts(
+        JsonElement element, bool requireComplete)
+    {
+        if (element.ValueKind == JsonValueKind.Array)
+        {
+            return element.EnumerateArray().SelectMany(item => EnumerateHosts(item, requireComplete));
+        }
+        if (element.ValueKind != JsonValueKind.Object)
+        {
+            throw new KeeneticRequestException("Invalid device list entry.");
+        }
+
+        // The envelope's own MAC and nested access point metadata are not clients.
+        if (TryGetHostContainer(element, out var hosts))
+        {
+            return EnumerateHosts(hosts, requireComplete);
+        }
+        if (TryGetPropertyIgnoreCase(element, "mac", out var address))
+        {
+            if (address.ValueKind == JsonValueKind.String &&
+                MacAddressInspector.TryNormalize(address.GetString(), out var mac))
+            {
+                return new[] { (mac, element) };
+            }
+
+            // A discovery list can include broadcast addresses. Never use a partial
+            // list to infer a default policy or to authorize a change.
+            if (!requireComplete) return [];
+            throw new KeeneticRequestException("Invalid device MAC address.");
+        }
+
+        return element.EnumerateObject().Select(ParseHostProperty);
+    }
+
+    private static (string Mac, JsonElement Host) ParseHostProperty(JsonProperty property)
+    {
+        if (!MacAddressInspector.TryNormalize(property.Name, out var key) ||
+            property.Value.ValueKind is not (JsonValueKind.Object or JsonValueKind.String) ||
+            TryGetPropertyIgnoreCase(property.Value, "mac", out var address) &&
+                (address.ValueKind != JsonValueKind.String ||
+                 !MacAddressInspector.TryNormalize(address.GetString(), out var other) || other != key))
+        {
+            throw new KeeneticRequestException("Invalid MAC-keyed device list entry.");
+        }
+        return (key, property.Value);
+    }
+
+    private static bool IsUnregistered(JsonElement host) =>
+        TryGetBooleanLike(host, "registered", out var registered) && !registered ||
+        TryGetBooleanLike(host, "known", out var known) && !known;
+
+    private static string? DeviceName(JsonElement host)
+    {
+        var name = host.ValueKind == JsonValueKind.String ? host.GetString() :
+            GetStringPropertyIgnoreCase(host, "name") ??
+            GetStringPropertyIgnoreCase(host, "description") ??
+            GetStringPropertyIgnoreCase(host, "hostname");
+        return string.IsNullOrWhiteSpace(name) || name.Any(char.IsControl) ? null : name.Trim();
+    }
+
+    private static string? DeviceIp(JsonElement host)
+    {
+        var text = GetStringPropertyIgnoreCase(host, "ip") ?? GetStringPropertyIgnoreCase(host, "address");
+        return IPAddress.TryParse(text, out var ip) && !ip.Equals(IPAddress.Any) && !ip.Equals(IPAddress.IPv6Any)
+            ? ip.ToString() : null;
+    }
+
+    private static string? DevicePolicy(IEnumerable<JsonElement> entries, bool configured)
+    {
+        // Only a complete configuration can establish the default by absence of an assignment.
+        string? fallback = configured ? string.Empty : null;
+        foreach (var entry in entries)
+        {
+            if (TryGetPolicyValue(entry)?.Trim() is { } id)
+            {
+                return string.Equals(id, DefaultPolicy, StringComparison.OrdinalIgnoreCase) ? string.Empty : id;
+            }
+
+            if (TryGetPropertyIgnoreCase(entry, "policy", out var policy))
+            {
+                fallback = policy.ValueKind is JsonValueKind.String or JsonValueKind.Null ? string.Empty : null;
+            }
+        }
+        return fallback;
+    }
+
+    private static bool? DevicePermission(IEnumerable<JsonElement> entries)
+    {
+        bool? permitted = null;
+        foreach (var entry in entries)
+        {
+            if (TryGetBooleanLike(entry, "permit", out var permit) && !permit ||
+                TryGetBooleanLike(entry, "permitted", out var allowed) && !allowed ||
+                TryGetBooleanLike(entry, "access", out var hasAccess) && !hasAccess ||
+                TryGetBooleanLike(entry, "blocked", out var blocked) && blocked ||
+                TryGetBooleanLike(entry, "deny", out var denied) && denied)
+            {
+                return false;
+            }
+
+            if (permit || allowed || hasAccess)
+            {
+                permitted = true;
+            }
+        }
+        return permitted;
     }
 
     public async Task<KnownHostInfo?> GetKnownHostAsync(
@@ -421,16 +665,17 @@ internal sealed class KeeneticClient : IDisposable
         CancellationToken ct = default)
     {
         var normalizedMac = NormalizeRequiredMac(deviceMac);
-        using var response = await SendWithAuthAsync(
-            () => SendRciRequestAsync(HttpMethod.Get, "rci/known/host", null, ct), ct);
-
-        if (response.StatusCode is HttpStatusCode.MethodNotAllowed or HttpStatusCode.NotFound)
+        var known = await ReadHostListAsync("rci/known/host", optional: false, ct);
+        var hosts = known ?? await ReadHostListAsync("rci/show/ip/hotspot", optional: false, ct) ??
+            throw new KeeneticRequestException("The router does not provide a list of registered devices.");
+        var entries = hosts[normalizedMac];
+        var host = known is null ? entries.FirstOrDefault(HasRegistrationEvidence) : entries.FirstOrDefault();
+        if (host.ValueKind == JsonValueKind.Undefined || entries.Any(IsUnregistered))
         {
-            return await GetKnownHostFromHotspotAsync(normalizedMac, ct);
+            return null;
         }
 
-        await EnsureSuccessOrThrow(response, "get known host", ct);
-        return await ParseKnownHostAsync(response, normalizedMac, false, ct);
+        return new KnownHostInfo(normalizedMac, DeviceName(host) ?? string.Empty);
     }
 
     public async Task<KnownHostInfo> RegisterKnownHostAsync(
@@ -462,37 +707,17 @@ internal sealed class KeeneticClient : IDisposable
 
     public async Task<string> GetCurrentPolicyAsync(string deviceMac, CancellationToken ct = default)
     {
-        ArgumentException.ThrowIfNullOrWhiteSpace(deviceMac);
-        using var response = await SendWithAuthAsync(
-            () => SendRciRequestAsync(HttpMethod.Get, "rci/ip/hotspot/host", null, ct), ct);
-
-        if (response.StatusCode == HttpStatusCode.MethodNotAllowed ||
-            response.StatusCode == HttpStatusCode.NotFound)
+        var mac = NormalizeRequiredMac(deviceMac);
+        var assignments = await ReadHostListAsync("rci/ip/hotspot/host", optional: false, ct);
+        if (assignments is null)
         {
-            return await GetCurrentPolicyByPostAsync(deviceMac, ct);
+            using var response = await SendJsonWithAuthAsync("rci/ip/hotspot/host", new { mac }, ct);
+            assignments = await ParseHostListAsync(response, ct);
         }
 
-        await EnsureSuccessOrThrow(response, "get policy", ct);
-        return await ParsePolicyAsync(response, deviceMac, ct);
-    }
-
-    private async Task<string> GetCurrentPolicyByPostAsync(string deviceMac, CancellationToken ct)
-    {
-        var payload = new { mac = deviceMac };
-        using var response = await SendJsonWithAuthAsync("rci/ip/hotspot/host", payload, ct);
-
-        await EnsureSuccessOrThrow(response, "get policy", ct);
-        return await ParsePolicyAsync(response, deviceMac, ct);
-    }
-
-    private async Task<KnownHostInfo?> GetKnownHostFromHotspotAsync(
-        string normalizedMac,
-        CancellationToken ct)
-    {
-        using var response = await SendWithAuthAsync(
-            () => SendRciRequestAsync(HttpMethod.Get, "rci/show/ip/hotspot", null, ct), ct);
-        await EnsureSuccessOrThrow(response, "get hotspot hosts", ct);
-        return await ParseKnownHostAsync(response, normalizedMac, true, ct);
+        var policy = DevicePolicy(assignments[mac], configured: true) ??
+            throw new KeeneticRequestException("Invalid policy assignment.");
+        return policy.Length == 0 ? DefaultPolicy : policy;
     }
 
     private async Task SaveConfigurationAsync(CancellationToken ct)
@@ -509,57 +734,6 @@ internal sealed class KeeneticClient : IDisposable
         await EnsureSuccessOrThrow(response, "save configuration", ct);
     }
 
-    private static async Task<KnownHostInfo?> ParseKnownHostAsync(
-        HttpResponseMessage response,
-        string normalizedMac,
-        bool requireRegistrationEvidence,
-        CancellationToken ct)
-    {
-        var json = await response.Content.ReadAsStringAsync(ct);
-        if (string.IsNullOrWhiteSpace(json))
-        {
-            return null;
-        }
-
-        try
-        {
-            using var document = JsonDocument.Parse(json);
-            return FindKnownHost(
-                document.RootElement,
-                normalizedMac,
-                requireRegistrationEvidence);
-        }
-        catch (JsonException ex)
-        {
-            throw new KeeneticRequestException("Invalid known-host response JSON.", ex);
-        }
-    }
-
-    private async Task<string> ParsePolicyAsync(
-        HttpResponseMessage response,
-        string deviceMac,
-        CancellationToken ct)
-    {
-        var json = await response.Content.ReadAsStringAsync(ct);
-        if (string.IsNullOrWhiteSpace(json))
-        {
-            return DefaultPolicy;
-        }
-
-        try
-        {
-            using var doc = JsonDocument.Parse(json);
-            var policy = TryGetPolicyFromHostList(doc.RootElement, deviceMac) ??
-                         FindPolicyByMac(doc.RootElement, deviceMac);
-
-            return NormalizePolicy(policy);
-        }
-        catch (JsonException ex)
-        {
-            throw new KeeneticRequestException("Invalid policy response JSON.", ex);
-        }
-    }
-
     public async Task<IReadOnlyList<PolicyInfo>> GetPoliciesAsync(CancellationToken ct = default)
     {
         using var response = await SendWithAuthAsync(
@@ -571,7 +745,6 @@ internal sealed class KeeneticClient : IDisposable
             return await GetPoliciesFromLegacyEndpointAsync(ct);
         }
 
-        await EnsureSuccessOrThrow(response, "get policies", ct);
         return await ParsePoliciesAsync(response, ct);
     }
 
@@ -584,19 +757,45 @@ internal sealed class KeeneticClient : IDisposable
             response.StatusCode == HttpStatusCode.NotFound)
         {
             using var postResponse = await SendJsonWithAuthAsync("rci/ip/policy", new { }, ct);
-            await EnsureSuccessOrThrow(postResponse, "get policies", ct);
             return await ParsePoliciesAsync(postResponse, ct);
         }
 
-        await EnsureSuccessOrThrow(response, "get policies", ct);
         return await ParsePoliciesAsync(response, ct);
+    }
+
+    // Only the initial password challenge is a credential-free GET. Validate each
+    // redirect before contacting its destination, including any HTTP-to-HTTPS upgrade.
+    private async Task<HttpResponseMessage> GetChallengeResponseAsync(CancellationToken ct)
+    {
+        var uri = GetRequestUri("auth");
+        for (var redirects = 0; ; redirects++)
+        {
+            var response = await _http.GetAsync(uri, ct);
+            if (response.StatusCode is not (HttpStatusCode.MovedPermanently or HttpStatusCode.Found or
+                HttpStatusCode.SeeOther or HttpStatusCode.TemporaryRedirect or HttpStatusCode.PermanentRedirect))
+            {
+                if (redirects > 0 && response.StatusCode is HttpStatusCode.OK or HttpStatusCode.Unauthorized)
+                {
+                    _baseUri = new Uri(uri, ".");
+                }
+                return response;
+            }
+
+            using (response)
+            {
+                if (redirects >= 3 || response.Headers.Location is not { } location)
+                {
+                    throw new KeeneticRequestException("Invalid router authentication redirect.");
+                }
+
+                uri = ResolveAuthenticationEndpoint(uri, location.OriginalString, allowUpgrade: true);
+            }
+        }
     }
 
     private async Task<AuthenticationChallenge> GetAuthenticationChallengeAsync(CancellationToken ct)
     {
-        var authUri = GetRequestUri("auth");
-        using var response = await _http.GetAsync(authUri, ct);
-        UpdateBaseUriAfterRedirect(authUri, response, "auth");
+        using var response = await GetChallengeResponseAsync(ct);
 
         if (response.StatusCode == HttpStatusCode.OK)
         {
@@ -630,8 +829,11 @@ internal sealed class KeeneticClient : IDisposable
         Uri? ndw4Endpoint = null;
         if (supportsNdw4)
         {
-            var endpoint = ParseNdw4Endpoint(authenticateHeader) ?? "/auth";
-            ndw4Endpoint = ResolveAuthenticationEndpoint(endpoint);
+            var endpoint = ParseNdw4Endpoint(authenticateHeader);
+            // Firmware may advertise its own root even behind a reverse proxy.
+            ndw4Endpoint = endpoint is null or "/auth"
+                ? GetRequestUri("auth")
+                : ResolveAuthenticationEndpoint(_baseUri, endpoint, allowUpgrade: false);
         }
 
         return new AuthenticationChallenge(
@@ -680,17 +882,16 @@ internal sealed class KeeneticClient : IDisposable
         return match.Success ? match.Groups["endpoint"].Value : null;
     }
 
-    private Uri ResolveAuthenticationEndpoint(string endpoint)
+    private Uri ResolveAuthenticationEndpoint(Uri current, string endpoint, bool allowUpgrade)
     {
-        if (!Uri.TryCreate(_baseUri, endpoint, out var resolved) ||
-            (resolved.Scheme != Uri.UriSchemeHttp && resolved.Scheme != Uri.UriSchemeHttps) ||
-            !string.Equals(resolved.Scheme, _baseUri.Scheme, StringComparison.OrdinalIgnoreCase) ||
-            !string.Equals(resolved.Authority, _baseUri.Authority, StringComparison.OrdinalIgnoreCase) ||
-            !resolved.AbsolutePath.EndsWith("/auth", StringComparison.OrdinalIgnoreCase) ||
-            !string.IsNullOrEmpty(resolved.Query) ||
-            !string.IsNullOrEmpty(resolved.Fragment))
+        if (!Uri.TryCreate(current, endpoint, out var resolved) || !RouterEndpoint.IsRouterUrl(resolved) ||
+            !string.Equals(resolved.IdnHost, current.IdnHost, StringComparison.OrdinalIgnoreCase) ||
+            !(resolved.Scheme == current.Scheme && resolved.Port == current.Port ||
+              allowUpgrade && current.Scheme == Uri.UriSchemeHttp && resolved.Scheme == Uri.UriSchemeHttps) ||
+            !resolved.AbsolutePath.StartsWith(_baseUri.AbsolutePath, StringComparison.Ordinal) ||
+            !resolved.AbsolutePath.EndsWith("/auth", StringComparison.OrdinalIgnoreCase))
         {
-            throw new KeeneticRequestException("Router advertised an unsafe NDW4 authentication endpoint.");
+            throw new KeeneticRequestException("Router advertised an unsafe authentication endpoint.");
         }
 
         return resolved;
@@ -729,8 +930,14 @@ internal sealed class KeeneticClient : IDisposable
         if (_authMode == RouterAuthMode.AccessToken &&
             IsAuthenticationFailure(response.StatusCode))
         {
+            var detail = GetHeaderValue(response, "X-Detail");
             response.Dispose();
             _isAuthenticated = false;
+            if (string.Equals(detail?.Split(',', 2)[0].Trim(), "0x2310", StringComparison.OrdinalIgnoreCase))
+            {
+                throw KeeneticAuthException.TokenHttpsRequired();
+            }
+
             throw new KeeneticAuthException("Invalid or unauthorized access token.");
         }
 
@@ -810,7 +1017,7 @@ internal sealed class KeeneticClient : IDisposable
             new(true, false, false, null, null, null);
     }
 
-    internal static async Task EnsureSuccessOrThrow(
+    private static async Task<JsonElement> EnsureSuccessOrThrow(
         HttpResponseMessage response,
         string operation,
         CancellationToken ct)
@@ -823,10 +1030,27 @@ internal sealed class KeeneticClient : IDisposable
                 TruncateErrorBody(body));
         }
 
-        if (TryGetRciError(body, out var errorMessage))
+        if (string.IsNullOrWhiteSpace(body))
+        {
+            return default;
+        }
+
+        JsonElement root;
+        try
+        {
+            root = JsonElement.Parse(body);
+        }
+        catch (JsonException ex)
+        {
+            throw new KeeneticRequestException($"{operation} returned invalid JSON.", ex);
+        }
+
+        if (TryFindRciError(root, out var errorMessage))
         {
             throw new KeeneticRequestException($"{operation} failed: {errorMessage}");
         }
+
+        return root;
     }
 
     private static string TruncateErrorBody(string body)
@@ -839,122 +1063,6 @@ internal sealed class KeeneticClient : IDisposable
     private Uri GetRequestUri(string relativePath)
     {
         return new Uri(_baseUri, relativePath);
-    }
-
-    private void UpdateBaseUriAfterRedirect(
-        Uri requestedUri,
-        HttpResponseMessage response,
-        string relativePath)
-    {
-        var finalUri = response.RequestMessage?.RequestUri;
-        if (finalUri is null ||
-            string.Equals(
-                requestedUri.OriginalString,
-                finalUri.OriginalString,
-                StringComparison.OrdinalIgnoreCase))
-        {
-            return;
-        }
-
-        if (finalUri.Scheme != Uri.UriSchemeHttp && finalUri.Scheme != Uri.UriSchemeHttps)
-        {
-            throw new KeeneticRequestException("Router redirected authentication to an unsupported URL.");
-        }
-
-        if (_baseUri.Scheme == Uri.UriSchemeHttps && finalUri.Scheme != Uri.UriSchemeHttps)
-        {
-            throw new KeeneticRequestException("Router attempted to downgrade HTTPS authentication to HTTP.");
-        }
-
-        var suffix = relativePath.TrimStart('/');
-        if (!finalUri.AbsolutePath.EndsWith(suffix, StringComparison.OrdinalIgnoreCase))
-        {
-            throw new KeeneticRequestException("Router redirected authentication to an unexpected path.");
-        }
-
-        var basePath = finalUri.AbsolutePath[..^suffix.Length];
-        if (!basePath.EndsWith('/'))
-        {
-            basePath += "/";
-        }
-
-        _baseUri = new Uri(finalUri.GetLeftPart(UriPartial.Authority) + basePath, UriKind.Absolute);
-    }
-
-    internal static KnownHostInfo? FindKnownHost(
-        JsonElement element,
-        string deviceMac,
-        bool requireRegistrationEvidence = false)
-    {
-        if (!MacAddressInspector.TryNormalize(deviceMac, out var normalizedMac))
-        {
-            return null;
-        }
-
-        return FindKnownHostCore(element, normalizedMac, requireRegistrationEvidence);
-    }
-
-    private static KnownHostInfo? FindKnownHostCore(
-        JsonElement element,
-        string normalizedMac,
-        bool requireRegistrationEvidence)
-    {
-        switch (element.ValueKind)
-        {
-            case JsonValueKind.Object:
-                if (TryGetStringIgnoreCase(element, "mac", out var macValue) &&
-                    MacEquals(macValue, normalizedMac) &&
-                    (!requireRegistrationEvidence || HasRegistrationEvidence(element)))
-                {
-                    return new KnownHostInfo(
-                        normalizedMac,
-                        GetStringPropertyIgnoreCase(element, "name") ??
-                        GetStringPropertyIgnoreCase(element, "description") ??
-                        GetStringPropertyIgnoreCase(element, "hostname") ??
-                        string.Empty);
-                }
-
-                foreach (var property in element.EnumerateObject())
-                {
-                    if (MacEquals(property.Name, normalizedMac) &&
-                        (!requireRegistrationEvidence || HasRegistrationEvidence(property.Value)))
-                    {
-                        return new KnownHostInfo(
-                            normalizedMac,
-                            GetStringPropertyIgnoreCase(property.Value, "name") ??
-                            GetStringPropertyIgnoreCase(property.Value, "description") ??
-                            string.Empty);
-                    }
-
-                    var nested = FindKnownHostCore(
-                        property.Value,
-                        normalizedMac,
-                        requireRegistrationEvidence);
-                    if (nested is not null)
-                    {
-                        return nested;
-                    }
-                }
-
-                break;
-
-            case JsonValueKind.Array:
-                foreach (var item in element.EnumerateArray())
-                {
-                    var nested = FindKnownHostCore(
-                        item,
-                        normalizedMac,
-                        requireRegistrationEvidence);
-                    if (nested is not null)
-                    {
-                        return nested;
-                    }
-                }
-
-                break;
-        }
-
-        return null;
     }
 
     private static bool HasRegistrationEvidence(JsonElement element)
@@ -995,7 +1103,7 @@ internal sealed class KeeneticClient : IDisposable
 
         if (property.ValueKind == JsonValueKind.String)
         {
-            var text = property.GetString();
+            var text = property.GetString()?.Trim();
             if (bool.TryParse(text, out value))
             {
                 return true;
@@ -1012,6 +1120,19 @@ internal sealed class KeeneticClient : IDisposable
                 value = false;
                 return true;
             }
+
+            if (name == "access")
+            {
+                switch (text?.ToLowerInvariant())
+                {
+                    case "permit" or "permitted" or "allow" or "allowed":
+                        value = true;
+                        return true;
+                    case "deny" or "denied" or "blocked":
+                        value = false;
+                        return true;
+                }
+            }
         }
 
         if (property.ValueKind == JsonValueKind.Number && property.TryGetInt32(out var numeric))
@@ -1020,7 +1141,8 @@ internal sealed class KeeneticClient : IDisposable
             return true;
         }
 
-        return false;
+        // An absent flag is normal. An unreadable flag cannot be treated as absent.
+        throw new KeeneticRequestException($"Invalid device '{name}' flag.");
     }
 
     private static string? GetStringPropertyIgnoreCase(JsonElement element, string name)
@@ -1049,98 +1171,30 @@ internal sealed class KeeneticClient : IDisposable
         string name,
         out JsonElement property)
     {
+        property = default;
         if (element.ValueKind == JsonValueKind.Object)
         {
             foreach (var candidate in element.EnumerateObject())
             {
                 if (string.Equals(candidate.Name, name, StringComparison.OrdinalIgnoreCase))
                 {
+                    if (property.ValueKind != JsonValueKind.Undefined)
+                    {
+                        throw new KeeneticRequestException($"Ambiguous device '{name}' field.");
+                    }
                     property = candidate.Value;
-                    return true;
                 }
             }
         }
 
-        property = default;
-        return false;
-    }
-
-    private static string? FindPolicyByMac(JsonElement element, string mac)
-    {
-        switch (element.ValueKind)
-        {
-            case JsonValueKind.Object:
-                if (TryGetString(element, "mac", out var macValue) && MacEquals(macValue, mac))
-                {
-                    return NormalizePolicy(TryGetPolicyValue(element));
-                }
-
-                foreach (var property in element.EnumerateObject())
-                {
-                    if (MacEquals(property.Name, mac))
-                    {
-                        return NormalizePolicy(TryGetPolicyValue(property.Value));
-                    }
-
-                    var found = FindPolicyByMac(property.Value, mac);
-                    if (!string.IsNullOrWhiteSpace(found))
-                    {
-                        return found;
-                    }
-                }
-                break;
-
-            case JsonValueKind.Array:
-                foreach (var item in element.EnumerateArray())
-                {
-                    var found = FindPolicyByMac(item, mac);
-                    if (!string.IsNullOrWhiteSpace(found))
-                    {
-                        return found;
-                    }
-                }
-                break;
-        }
-
-        return null;
-    }
-
-    private static string? TryGetPolicyFromHostList(JsonElement element, string mac)
-    {
-        if (element.ValueKind == JsonValueKind.Object &&
-            element.TryGetProperty("host", out var hostElement))
-        {
-            return TryGetPolicyFromHostList(hostElement, mac);
-        }
-
-        if (element.ValueKind != JsonValueKind.Array)
-        {
-            return null;
-        }
-
-        foreach (var item in element.EnumerateArray())
-        {
-            if (item.ValueKind != JsonValueKind.Object)
-            {
-                continue;
-            }
-
-            if (!TryGetString(item, "mac", out var macValue) || !MacEquals(macValue, mac))
-            {
-                continue;
-            }
-
-            return NormalizePolicy(TryGetPolicyValue(item));
-        }
-
-        return null;
+        return property.ValueKind != JsonValueKind.Undefined;
     }
 
     private static string? TryGetPolicyValue(JsonElement element)
     {
         if (element.ValueKind == JsonValueKind.Object)
         {
-            if (element.TryGetProperty("policy", out var policyProperty))
+            if (TryGetPropertyIgnoreCase(element, "policy", out var policyProperty))
             {
                 if (policyProperty.ValueKind == JsonValueKind.String)
                 {
@@ -1150,16 +1204,16 @@ internal sealed class KeeneticClient : IDisposable
 
                 if (policyProperty.ValueKind == JsonValueKind.Object)
                 {
-                    var value = GetStringProperty(policyProperty, "id") ??
-                                GetStringProperty(policyProperty, "policy") ??
-                                GetStringProperty(policyProperty, "name") ??
-                                GetStringProperty(policyProperty, "description");
+                    var value = GetStringPropertyIgnoreCase(policyProperty, "id") ??
+                                GetStringPropertyIgnoreCase(policyProperty, "policy") ??
+                                GetStringPropertyIgnoreCase(policyProperty, "name") ??
+                                GetStringPropertyIgnoreCase(policyProperty, "description");
                     return string.IsNullOrWhiteSpace(value) ? null : value;
                 }
             }
 
-            var policyId = GetStringProperty(element, "policy-id") ??
-                           GetStringProperty(element, "policyId");
+            var policyId = GetStringPropertyIgnoreCase(element, "policy-id") ??
+                           GetStringPropertyIgnoreCase(element, "policyId");
             if (!string.IsNullOrWhiteSpace(policyId))
             {
                 return policyId;
@@ -1179,28 +1233,10 @@ internal sealed class KeeneticClient : IDisposable
         HttpResponseMessage response,
         CancellationToken ct)
     {
-        var json = await response.Content.ReadAsStringAsync(ct);
-        if (string.IsNullOrWhiteSpace(json))
+        var root = await EnsureSuccessOrThrow(response, "get policies", ct);
+        if (root.ValueKind == JsonValueKind.Undefined)
         {
             return Array.Empty<PolicyInfo>();
-        }
-
-        try
-        {
-            using var doc = JsonDocument.Parse(json);
-            return ExtractPolicies(doc.RootElement);
-        }
-        catch (JsonException ex)
-        {
-            throw new KeeneticRequestException("Invalid policies response JSON.", ex);
-        }
-    }
-
-    internal static IReadOnlyList<PolicyInfo> ExtractPolicies(JsonElement root)
-    {
-        if (TryFindRciError(root, out var errorMessage))
-        {
-            throw new KeeneticRequestException($"get policies failed: {errorMessage}");
         }
 
         var policyMap = root;
@@ -1234,25 +1270,6 @@ internal sealed class KeeneticClient : IDisposable
         }
 
         return NormalizePolicies(policies);
-    }
-
-    private static bool TryGetRciError(string json, out string? message)
-    {
-        message = null;
-        if (string.IsNullOrWhiteSpace(json))
-        {
-            return false;
-        }
-
-        try
-        {
-            using var document = JsonDocument.Parse(json);
-            return TryFindRciError(document.RootElement, out message);
-        }
-        catch (JsonException)
-        {
-            return false;
-        }
     }
 
     private static bool TryFindRciError(JsonElement element, out string? message)
@@ -1361,41 +1378,12 @@ internal sealed class KeeneticClient : IDisposable
                property.TryGetInt32(out value);
     }
 
-    private static bool MacEquals(string? left, string? right)
-    {
-        if (string.IsNullOrWhiteSpace(left) || string.IsNullOrWhiteSpace(right))
-        {
-            return false;
-        }
-
-        return NormalizeMac(left) == NormalizeMac(right);
-    }
-
     private static string NormalizeRequiredMac(string value)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(value);
         return MacAddressInspector.TryNormalize(value, out var normalized)
             ? normalized
             : throw new ArgumentException("A valid unicast MAC address is required.", nameof(value));
-    }
-
-    private static string NormalizeMac(string value)
-    {
-        var sb = new StringBuilder(value.Length);
-        foreach (var ch in value)
-        {
-            if (Uri.IsHexDigit(ch))
-            {
-                sb.Append(char.ToUpperInvariant(ch));
-            }
-        }
-
-        return sb.ToString();
-    }
-
-    private static string NormalizePolicy(string? policy)
-    {
-        return string.IsNullOrWhiteSpace(policy) ? DefaultPolicy : policy;
     }
 
     private static string ComputeMd5Hex(string input)
@@ -1480,8 +1468,20 @@ internal sealed class PolicyInfo
 
 internal sealed record KnownHostInfo(string MacAddress, string Name);
 
+internal sealed record RouterDevice(
+    string MacAddress,
+    string Name,
+    string? IpAddress,
+    string? PolicyId,
+    bool? Permitted);
+
 internal sealed class KeeneticAuthException : Exception
 {
+    public bool RequiresHttps { get; private init; }
+
+    public static KeeneticAuthException TokenHttpsRequired() =>
+        new("Access token authentication requires HTTPS.") { RequiresHttps = true };
+
     public KeeneticAuthException()
     {
     }

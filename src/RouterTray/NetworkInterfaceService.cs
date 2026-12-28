@@ -75,7 +75,11 @@ internal sealed class NetworkInterfaceService
                 networkIdentity?.Name,
                 isUp,
                 isActive,
-                isPreferred));
+                isPreferred,
+                netInterface.NetworkInterfaceType == NetworkInterfaceType.Wireless80211,
+                netInterface.NetworkInterfaceType is NetworkInterfaceType.Ethernet or
+                    NetworkInterfaceType.Ethernet3Megabit or NetworkInterfaceType.FastEthernetFx or
+                    NetworkInterfaceType.FastEthernetT or NetworkInterfaceType.GigabitEthernet));
         }
 
         var activeInfo = interfaces.FirstOrDefault(info => info.IsActive);
@@ -95,9 +99,23 @@ internal sealed class NetworkInterfaceService
             activeInfo?.NetworkName);
     }
 
-    public Uri? ResolveRouterUri(string configuredRouterUrl, InterfaceSnapshot snapshot)
+    public static Uri? ResolveRouterUri(RouterProfile profile, InterfaceSnapshot snapshot, bool automaticProfileSelection)
     {
-        return RouterEndpoint.Resolve(configuredRouterUrl, snapshot.ActiveGateway);
+        // The preferred adapter (or its fallback) can be on a different network
+        // from the one that selected this profile in the first snapshot.
+        if (automaticProfileSelection && profile.Networks.Count > 0 &&
+            !profile.IsBoundTo(snapshot.ActiveNetworkId))
+        {
+            // A configured address can use a different interface for its MAC,
+            // but the network that selected the profile must still be connected.
+            if (string.IsNullOrWhiteSpace(profile.RouterUrl) ||
+                !snapshot.Interfaces.Any(adapter => adapter.IsUp && profile.IsBoundTo(adapter.NetworkId)))
+            {
+                return null;
+            }
+        }
+
+        return RouterEndpoint.Resolve(profile.RouterUrl, snapshot.ActiveGateway);
     }
 
     private static NetworkInterface? FindPreferredInterface(
@@ -264,7 +282,9 @@ internal sealed record NetworkInterfaceInfo(
     string? NetworkName,
     bool IsUp,
     bool IsActive,
-    bool IsPreferred);
+    bool IsPreferred,
+    bool IsWireless = false,
+    bool IsEthernet = false);
 
 internal sealed record InterfaceSnapshot(
     IReadOnlyList<NetworkInterfaceInfo> Interfaces,

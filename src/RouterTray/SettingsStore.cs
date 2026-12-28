@@ -15,7 +15,14 @@ internal static class SettingsStore
         {
             try
             {
-                var settings = AppSettings.Load(settingsPath);
+                var settings = AppSettings.Load(settingsPath, out var hasStoredProfile);
+                // Migrating a synthesized default would overwrite the last usable backup.
+                if (!hasStoredProfile && backupExists && LoadBackup(backupPath) is { } restored)
+                {
+                    PreserveCorruptFile(settingsPath);
+                    return restored;
+                }
+
                 return new SettingsLoadResult(
                     settings,
                     settingsPath,
@@ -26,49 +33,33 @@ internal static class SettingsStore
             catch (Exception primaryException) when (IsRecoverable(primaryException))
             {
                 PreserveCorruptFile(settingsPath);
-
-                if (File.Exists(backupPath))
-                {
-                    try
-                    {
-                        return new SettingsLoadResult(
-                            AppSettings.Load(backupPath),
-                            backupPath,
-                            NeedsSave: true,
-                            Recovered: true,
-                            IsFirstRun: false);
-                    }
-                    catch (Exception backupException) when (IsRecoverable(backupException))
-                    {
-                        // Continue with the packaged defaults below.
-                    }
-                }
-
-                return LoadFallback(fallbackPath, recovered: true, isFirstRun: false);
             }
         }
 
-        if (backupExists)
+        if (backupExists && LoadBackup(backupPath) is { } backup)
         {
-            try
-            {
-                return new SettingsLoadResult(
-                    AppSettings.Load(backupPath),
-                    backupPath,
-                    NeedsSave: true,
-                    Recovered: true,
-                    IsFirstRun: false);
-            }
-            catch (Exception backupException) when (IsRecoverable(backupException))
-            {
-                // Continue with the packaged defaults below.
-            }
+            return backup;
         }
 
         return LoadFallback(
             fallbackPath,
-            recovered: backupExists,
+            recovered: !isFirstRun,
             isFirstRun: isFirstRun);
+    }
+
+    private static SettingsLoadResult? LoadBackup(string path)
+    {
+        try
+        {
+            var settings = AppSettings.Load(path, out var hasStoredProfile);
+            return hasStoredProfile
+                ? new SettingsLoadResult(settings, path, NeedsSave: true, Recovered: true, IsFirstRun: false)
+                : null;
+        }
+        catch (Exception ex) when (IsRecoverable(ex))
+        {
+            return null;
+        }
     }
 
     private static SettingsLoadResult LoadFallback(

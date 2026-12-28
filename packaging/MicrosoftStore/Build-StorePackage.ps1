@@ -297,6 +297,8 @@ try {
             '-c', 'Release', '-r', $runtimeIdentifier,
             '--self-contained', 'true', '-o', $publishDirectory,
             '-p:StoreBuild=true', '-p:TreatWarningsAsErrors=true',
+            # MakeAppx wraps a desktop publish, so supply the package resource map explicitly.
+            '-p:ProjectPriFileName=resources.pri', "-p:ProjectPriIndexName=$IdentityName",
             '-p:NuGetAudit=true', '-p:NuGetAuditMode=all',
             "-p:Version=$Version", "-p:InformationalVersion=$Version",
             "-p:AssemblyVersion=$Version", "-p:FileVersion=$Version"

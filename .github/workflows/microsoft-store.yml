@@ -7,11 +7,6 @@ name: Microsoft Store Package
         description: Store package version in Major.Minor.Build.0 format
         required: true
         type: string
-      source_ref:
-        description: Branch or tag containing the application to package
-        required: true
-        default: main
-        type: string
       publish:
         description: Submit the package to Microsoft Store for certification
         required: true
@@ -36,7 +31,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
         with:
-          ref: ${{ inputs.source_ref }}
+          # Select the branch/tag at dispatch (--ref). Keep the workflow, tests and
+          # packaging scripts at the same commit, including on a manual retry.
+          ref: ${{ github.sha }}
 
       - name: Setup .NET
         uses: actions/setup-dotnet@v5
@@ -74,7 +71,10 @@ jobs:
             throw "Configure these GitHub Actions variables/secrets from Partner Center: $($missing -join ', ')."
           }
 
-      - name: Build MSIX bundle and Store upload package
+      - name: Test Microsoft Store behavior
+        run: dotnet test tests/RouterTray.Tests/RouterTray.Tests.csproj -c Release -p:StoreBuild=true -p:TreatWarningsAsErrors=true
+
+      - name: Build and validate MSIX bundle and Store upload package
         shell: pwsh
         run: |
           $parameters = @{
@@ -84,6 +84,7 @@ jobs:
             PublisherDisplayName = $env:STORE_PUBLISHER_DISPLAY_NAME
           }
           .\packaging\MicrosoftStore\Build-StorePackage.ps1 @parameters
+          .\packaging\MicrosoftStore\Test-StoreSubmission.ps1 -BuildParameters $parameters
 
       - name: Upload Partner Center submission
         uses: actions/upload-artifact@v7

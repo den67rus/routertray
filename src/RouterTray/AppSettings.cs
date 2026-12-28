@@ -48,6 +48,21 @@ internal sealed class RouterNetworkBinding
     }
 }
 
+internal sealed record PinnedDevice(string MacAddress, string Name)
+{
+    internal static PinnedDevice? Create(string? macAddress, string? name)
+    {
+        if (!MacAddressInspector.TryNormalize(macAddress, out var mac))
+        {
+            return null;
+        }
+
+        // A router may return a registered device without a display name.
+        var label = string.IsNullOrWhiteSpace(name) || name.Any(char.IsControl) ? mac : name.Trim();
+        return new PinnedDevice(mac, label);
+    }
+}
+
 internal sealed class RouterProfile
 {
     public string Id { get; set; } = Guid.NewGuid().ToString("D");
@@ -59,6 +74,27 @@ internal sealed class RouterProfile
     public RouterAuthMode AuthMode { get; set; } = RouterAuthMode.Password;
     public string AccessToken { get; set; } = string.Empty;
     public string PreferredInterfaceId { get; set; } = string.Empty;
+    public List<PinnedDevice> PinnedDevices { get; set; } = [];
+
+    public bool PinDevice(string macAddress, string name)
+    {
+        var device = PinnedDevice.Create(macAddress, name);
+        if (device is null || PinnedDevices.Any(pin => pin.MacAddress == device.MacAddress))
+        {
+            return false;
+        }
+
+        PinnedDevices.Add(device);
+        return true;
+    }
+
+    public bool UnpinDevice(string macAddress) =>
+        MacAddressInspector.TryNormalize(macAddress, out var mac) &&
+        PinnedDevices.RemoveAll(pin => pin.MacAddress == mac) > 0;
+
+    public bool IsDevicePinned(string macAddress) =>
+        MacAddressInspector.TryNormalize(macAddress, out var mac) &&
+        PinnedDevices.Any(pin => pin.MacAddress == mac);
 
     public RouterProfile Clone()
     {
@@ -72,7 +108,8 @@ internal sealed class RouterProfile
             Password = Password,
             AuthMode = AuthMode,
             AccessToken = AccessToken,
-            PreferredInterfaceId = PreferredInterfaceId
+            PreferredInterfaceId = PreferredInterfaceId,
+            PinnedDevices = [.. PinnedDevices]
         };
     }
 
@@ -124,6 +161,12 @@ internal sealed class RouterProfile
             .ThenBy(binding => binding.NetworkId, StringComparer.OrdinalIgnoreCase)
             .ToList();
 
+        PinnedDevices = (PinnedDevices ?? [])
+            .Select(pin => PinnedDevice.Create(pin?.MacAddress, pin?.Name))
+            .OfType<PinnedDevice>()
+            .DistinctBy(pin => pin.MacAddress)
+            .ToList();
+
         RouterUrl = RouterEndpoint.NormalizeConfiguredUrl(RouterUrl);
         Login = Login.Trim();
         AccessToken = AccessToken.Trim();
@@ -136,6 +179,7 @@ internal sealed class RouterProfile
 internal sealed class AppSettings
 {
     public const string RouterUrlExample = "http://192.168.1.1/";
+    public const string TokenRouterUrlExample = "https://router.example/";
     private static readonly Guid LegacyTemplateProfileId =
         new("00000000-0000-0000-0000-000000000001");
 
@@ -158,14 +202,16 @@ internal sealed class AppSettings
     public bool AutoStart { get; set; } = true;
     public bool CheckForUpdatesAutomatically { get; set; } = true;
     public ApplicationUpdateChannel UpdateChannel { get; set; } = ApplicationUpdateChannel.Stable;
-    public bool ShowPolicyNotifications { get; set; }
+    public bool ShowDevicesInTray { get; set; } = true;
 
     internal bool ContainsLegacyPlaintextPassword { get; private set; }
     internal bool RequiresMigrationSave { get; private set; }
 
     public RouterProfile? SelectedProfile => FindProfile(SelectedProfileId) ?? Profiles.FirstOrDefault();
 
-    public static AppSettings Load(string path)
+    public static AppSettings Load(string path) => Load(path, out _);
+
+    internal static AppSettings Load(string path, out bool hasStoredProfile)
     {
         if (!File.Exists(path))
         {
@@ -178,6 +224,13 @@ internal sealed class AppSettings
 
         var hasLegacyPassword = stored.Password is not null;
         var isLegacyFormat = stored.Profiles is null;
+        // Legacy templates used empty strings for credentials. Their presence still
+        // distinguishes an intentional profile from a file with no profile data.
+        hasStoredProfile = isLegacyFormat
+            ? stored.RouterUrl is not null || stored.Login is not null || hasLegacyPassword ||
+              stored.ProtectedPassword is not null || stored.ProtectedAccessToken is not null ||
+              stored.PreferredInterfaceId is not null
+            : stored.Profiles!.Count > 0;
         if (!isLegacyFormat && stored.Profiles!.Any(profile => profile is null))
         {
             throw new InvalidDataException("Settings contain an invalid router profile.");
@@ -200,7 +253,7 @@ internal sealed class AppSettings
             AutoStart = stored.AutoStart,
             CheckForUpdatesAutomatically = stored.CheckForUpdatesAutomatically,
             UpdateChannel = stored.UpdateChannel,
-            ShowPolicyNotifications = stored.ShowPolicyNotifications,
+            ShowDevicesInTray = stored.ShowDevicesInTray,
             ContainsLegacyPlaintextPassword = hasLegacyPassword,
             RequiresMigrationSave = isLegacyFormat
         };
@@ -219,7 +272,7 @@ internal sealed class AppSettings
             AutoStart = AutoStart,
             CheckForUpdatesAutomatically = CheckForUpdatesAutomatically,
             UpdateChannel = UpdateChannel,
-            ShowPolicyNotifications = ShowPolicyNotifications,
+            ShowDevicesInTray = ShowDevicesInTray,
             ContainsLegacyPlaintextPassword = ContainsLegacyPlaintextPassword,
             RequiresMigrationSave = RequiresMigrationSave
         };
@@ -259,7 +312,7 @@ internal sealed class AppSettings
             AutoStart = AutoStart,
             CheckForUpdatesAutomatically = CheckForUpdatesAutomatically,
             UpdateChannel = UpdateChannel,
-            ShowPolicyNotifications = ShowPolicyNotifications
+            ShowDevicesInTray = ShowDevicesInTray
         };
 
         var json = JsonSerializer.Serialize(stored, SaveOptions);
@@ -394,8 +447,34 @@ internal sealed class AppSettings
             Password = password,
             AuthMode = stored.AuthMode,
             AccessToken = accessToken,
-            PreferredInterfaceId = stored.PreferredInterfaceId ?? string.Empty
+            PreferredInterfaceId = stored.PreferredInterfaceId ?? string.Empty,
+            PinnedDevices = LoadPinnedDevices(stored.PinnedDevices)
         };
+    }
+
+    private static List<PinnedDevice> LoadPinnedDevices(JsonElement? value)
+    {
+        List<PinnedDevice> pins = [];
+        if (value is not { ValueKind: JsonValueKind.Array } array)
+        {
+            return pins;
+        }
+
+        foreach (var item in array.EnumerateArray())
+        {
+            try
+            {
+                if (item.Deserialize<PinnedDevice>(LoadOptions) is { } device)
+                {
+                    pins.Add(device);
+                }
+            }
+            catch (JsonException)
+            {
+                // A damaged shortcut must not trigger recovery of the entire settings file.
+            }
+        }
+        return pins;
     }
 
     private static StoredProfile StoreProfile(RouterProfile profile)
@@ -418,7 +497,10 @@ internal sealed class AppSettings
             ProtectedAccessToken = string.IsNullOrEmpty(profile.AccessToken)
                 ? string.Empty
                 : SecretProtector.ProtectAccessToken(profile.AccessToken),
-            PreferredInterfaceId = profile.PreferredInterfaceId
+            PreferredInterfaceId = profile.PreferredInterfaceId,
+            PinnedDevices = profile.PinnedDevices.Count == 0
+                ? null
+                : JsonSerializer.SerializeToElement(profile.PinnedDevices)
         };
     }
 
@@ -431,7 +513,7 @@ internal sealed class AppSettings
         public bool CheckForUpdatesAutomatically { get; set; } = true;
         [JsonConverter(typeof(JsonStringEnumConverter<ApplicationUpdateChannel>))]
         public ApplicationUpdateChannel UpdateChannel { get; set; } = ApplicationUpdateChannel.Stable;
-        public bool ShowPolicyNotifications { get; set; }
+        public bool ShowDevicesInTray { get; set; } = true;
 
         // Read-only migration fields used by the single-profile formats.
         public string? RouterUrl { get; set; }
@@ -449,6 +531,7 @@ internal sealed class AppSettings
         public string? Id { get; set; }
         public string? Name { get; set; }
         public List<StoredNetworkBinding>? Networks { get; set; }
+        public JsonElement? PinnedDevices { get; set; }
         public string? RouterUrl { get; set; }
         public string? Login { get; set; }
         public string? ProtectedPassword { get; set; }

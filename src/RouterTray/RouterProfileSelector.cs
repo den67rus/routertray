@@ -91,6 +91,7 @@ internal static class RouterProfileConvergence
             }
 
             var snapshot = await snapshotProvider(ct);
+            ct.ThrowIfCancellationRequested();
             if (isCurrent?.Invoke() == false)
             {
                 return null;

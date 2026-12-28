@@ -64,3 +64,18 @@ Project: https://aka.ms/WinSDKProjectURL
 
 The `Licenses` directory is generated from the restored NuGet packages,
 including both runtime packs, rather than from a fixed runtime version.
+
+## Windows App SDK 2.7.2
+
+RouterTray includes WinUI 3 and its Windows App SDK dependencies from
+[Microsoft.WindowsAppSDK.WinUI](https://www.nuget.org/packages/Microsoft.WindowsAppSDK.WinUI/2.7.2).
+Copyright (c) Microsoft Corporation. All rights reserved.
+The NuGet packages include Microsoft's Windows App SDK license and notices.
+
+## Tray menu icons
+
+The menu uses [Solar Linear by 480 Design](https://www.figma.com/community/file/1166831539721848736)
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), via
+[Iconify](https://github.com/iconify/icon-sets/blob/master/json/solar.json).
+The router, policy and exit symbols adapt Wi-Fi Router, Share and Logout 2
+as simplified XAML paths. The remaining icons use the Windows icon font.

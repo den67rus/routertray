@@ -51,6 +51,72 @@
   <data name="MenuExit" xml:space="preserve">
     <value>Afslut</value>
   </data>
+  <data name="TrayInterface" xml:space="preserve">
+    <value>Netværkskort</value>
+  </data>
+  <data name="TrayPolicy" xml:space="preserve">
+    <value>Politik</value>
+  </data>
+  <data name="TrayPcPolicy" xml:space="preserve">
+    <value>Pc-politik</value>
+  </data>
+  <data name="TrayDevices" xml:space="preserve">
+    <value>Enheder</value>
+  </data>
+  <data name="TrayPin" xml:space="preserve">
+    <value>Fastgør</value>
+  </data>
+  <data name="TrayAllDevices" xml:space="preserve">
+    <value>Alle enheder</value>
+  </data>
+  <data name="TrayUnpin" xml:space="preserve">
+    <value>Frigør</value>
+  </data>
+  <data name="TrayPinHintTitle" xml:space="preserve">
+    <value>Hurtig adgang</value>
+  </data>
+  <data name="TrayPinHintText" xml:space="preserve">
+    <value>Åbn listen, og klik på knappenålen ud for enheden.</value>
+  </data>
+  <data name="TraySearchDevices" xml:space="preserve">
+    <value>Søg efter navn, IP- eller MAC-adresse</value>
+  </data>
+  <data name="TrayDevicesEmpty" xml:space="preserve">
+    <value>Ingen andre registrerede enheder</value>
+  </data>
+  <data name="TrayDevicesFailed" xml:space="preserve">
+    <value>Enhederne kunne ikke indlæses</value>
+  </data>
+  <data name="TrayDeviceMissing" xml:space="preserve">
+    <value>Enheden blev ikke fundet</value>
+  </data>
+  <data name="TrayDeviceBlocked" xml:space="preserve">
+    <value>Adgang blokeret</value>
+  </data>
+  <data name="TrayRetry" xml:space="preserve">
+    <value>Prøv igen</value>
+  </data>
+  <data name="TrayBack" xml:space="preserve">
+    <value>Tilbage</value>
+  </data>
+  <data name="TrayPolicyUnknown" xml:space="preserve">
+    <value>Ukendt politik</value>
+  </data>
+  <data name="TrayDevicePolicyFailed" xml:space="preserve">
+    <value>Enhedens politik kunne ikke ændres</value>
+  </data>
+  <data name="TrayPinFailed" xml:space="preserve">
+    <value>Fastgjorte enheder kunne ikke gemmes</value>
+  </data>
+  <data name="TrayNoMatches" xml:space="preserve">
+    <value>Ingen resultater</value>
+  </data>
+  <data name="TrayRefresh" xml:space="preserve">
+    <value>Opdater</value>
+  </data>
+  <data name="TrayApplying" xml:space="preserve">
+    <value>Anvender…</value>
+  </data>
   <data name="MenuInterfaces" xml:space="preserve">
     <value>Netværkskort</value>
   </data>
@@ -71,9 +137,6 @@
   </data>
   <data name="PolicyDefaultDisplay" xml:space="preserve">
     <value>Standard</value>
-  </data>
-  <data name="PolicySetMessageFormat" xml:space="preserve">
-    <value>Adgangspolitik indstillet til: {0}</value>
   </data>
   <data name="PolicyTitle" xml:space="preserve">
     <value>Adgangspolitik</value>
@@ -159,17 +222,11 @@
   <data name="SettingsSaveFailedMessage" xml:space="preserve">
     <value>Indstillingerne kunne ikke gemmes.</value>
   </data>
-  <data name="SettingsSavedMessage" xml:space="preserve">
-    <value>Indstillingerne er gemt.</value>
-  </data>
   <data name="SettingsShowPassword" xml:space="preserve">
     <value>Vis adgangskode</value>
   </data>
   <data name="SettingsShowAccessToken" xml:space="preserve">
     <value>Vis adgangstoken</value>
-  </data>
-  <data name="SettingsShowPolicyNotifications" xml:space="preserve">
-    <value>Vis en meddelelse ved skift af adgangspolitik</value>
   </data>
   <data name="SettingsTitle" xml:space="preserve">
     <value>Indstillinger</value>
@@ -179,6 +236,30 @@
   </data>
   <data name="SettingsRouterUrlHint" xml:space="preserve">
     <value>Lad feltet stå tomt for automatisk at bruge gatewayen for det valgte netværkskort.</value>
+  </data>
+  <data name="TokenHttpsRequiredMessage" xml:space="preserve">
+    <value>For at logge ind med et token skal du angive routerens HTTPS-adresse med et certifikat, der er tillid til.</value>
+  </data>
+  <data name="TokenHttpsSearching" xml:space="preserve">
+    <value>Søger efter routerens HTTPS-adresse…</value>
+  </data>
+  <data name="TokenHttpsFoundFormat" xml:space="preserve">
+    <value>Fandt HTTPS-adressen {0}. Kontrollér, at den tilhører din router.</value>
+  </data>
+  <data name="TokenHttpsNotFoundMessage" xml:space="preserve">
+    <value>Det kræver HTTPS at logge ind med et token. Åbn ”Domænenavn”, registrer et navn, og vent på, at certifikatet bliver udstedt.</value>
+  </data>
+  <data name="TokenHttpsNotFoundFormat" xml:space="preserve">
+    <value>Routeren oplyste ingen HTTPS-adresse. Aktivér {0} under ”Domænenavn”, og vent på, at certifikatet bliver udstedt. Du kan også angive din egen HTTPS-adresse eller logge ind med adgangskode.</value>
+  </data>
+  <data name="TokenHttpsCheckFailedMessage" xml:space="preserve">
+    <value>HTTPS-adressen kunne ikke bekræftes. Kontrollér forbindelsen og routerens certifikat, eller angiv adressen manuelt.</value>
+  </data>
+  <data name="TokenHttpsConfigure" xml:space="preserve">
+    <value>Åbn ”Domænenavn”</value>
+  </data>
+  <data name="TokenHttpsRetry" xml:space="preserve">
+    <value>Søg igen</value>
   </data>
   <data name="SettingsRouterUrlValidationMessage" xml:space="preserve">
     <value>Angiv routerens fulde adresse, f.eks. http://192.168.1.1/, uden loginoplysninger, forespørgsel eller fragment.</value>
@@ -196,22 +277,22 @@
     <value>Om</value>
   </data>
   <data name="AboutVersionFormat" xml:space="preserve">
-    <value>{0}</value>
+    <value>Version {0}</value>
   </data>
   <data name="AboutDescription" xml:space="preserve">
-    <value>Værktøj i systembakken til administration af routerens adgangspolitikker.</value>
+    <value>Skift adgangspolitik for Keenetic og Netcraze i meddelelsesområdet i Windows.</value>
   </data>
   <data name="AboutOk" xml:space="preserve">
-    <value>OK</value>
+    <value>Luk</value>
   </data>
   <data name="AboutLicenseText" xml:space="preserve">
-    <value>Udgivet under MIT-licensen.</value>
+    <value>MIT-licens</value>
   </data>
   <data name="AboutLicenseUrl" xml:space="preserve">
     <value>https://github.com/den67rus/routertray?tab=MIT-1-ov-file#MIT-1-ov-file</value>
   </data>
   <data name="AboutWebsiteText" xml:space="preserve">
-    <value>https://github.com/den67rus/routertray</value>
+    <value>Projekt på GitHub</value>
   </data>
   <data name="AboutWebsiteUrl" xml:space="preserve">
     <value>https://github.com/den67rus/routertray</value>
@@ -225,17 +306,95 @@
   <data name="ProfilesAutomatic" xml:space="preserve">
     <value>Automatisk valg</value>
   </data>
+  <data name="ProfilesManual" xml:space="preserve">
+    <value>Manuelt valg</value>
+  </data>
   <data name="ProfilesActiveFormat" xml:space="preserve">
     <value>Aktiv: {0}</value>
   </data>
   <data name="ProfilesNoneActive" xml:space="preserve">
     <value>Ingen profil til det aktuelle netværk</value>
   </data>
-  <data name="ProfileChangedMessageFormat" xml:space="preserve">
-    <value>Aktiv routerprofil: {0}</value>
-  </data>
   <data name="RouterProfileUnavailableMessage" xml:space="preserve">
     <value>Der er ikke knyttet en routerprofil til det aktuelle netværk. Knyt netværket i Indstillinger, eller vælg en profil manuelt.</value>
+  </data>
+  <data name="SettingsProfiles" xml:space="preserve">
+    <value>Profiler</value>
+  </data>
+  <data name="SettingsWizard" xml:space="preserve">
+    <value>Brug guiden</value>
+  </data>
+  <data name="SettingsWizardHint" xml:space="preserve">
+    <value>Find og kontrollér routeren</value>
+  </data>
+  <data name="SettingsQuickAdd" xml:space="preserve">
+    <value>Tilføj hurtigt</value>
+  </data>
+  <data name="SettingsQuickAddHint" xml:space="preserve">
+    <value>Indtast oplysninger manuelt</value>
+  </data>
+  <data name="SettingsOpenWizard" xml:space="preserve">
+    <value>Åbn guiden</value>
+  </data>
+  <data name="SettingsNewProfile" xml:space="preserve">
+    <value>Ny profil</value>
+  </data>
+  <data name="SettingsDraft" xml:space="preserve">
+    <value>Kladde</value>
+  </data>
+  <data name="SettingsAdd" xml:space="preserve">
+    <value>Tilføj</value>
+  </data>
+  <data name="SettingsNoBinding" xml:space="preserve">
+    <value>Ikke tilknyttet</value>
+  </data>
+  <data name="SettingsNetworks" xml:space="preserve">
+    <value>Profilens netværk</value>
+  </data>
+  <data name="SettingsCurrent" xml:space="preserve">
+    <value>Aktuelt netværk</value>
+  </data>
+  <data name="SettingsDetach" xml:space="preserve">
+    <value>Fjern tilknytning</value>
+  </data>
+  <data name="SettingsRename" xml:space="preserve">
+    <value>Omdøb</value>
+  </data>
+  <data name="SettingsMore" xml:space="preserve">
+    <value>Flere handlinger</value>
+  </data>
+  <data name="SettingsAutoStartHint" xml:space="preserve">
+    <value>RouterTray vises i meddelelsesområdet, når du logger på.</value>
+  </data>
+  <data name="SettingsShowDevicesInTray" xml:space="preserve">
+    <value>Vis enheder i meddelelsesområdets menu</value>
+  </data>
+  <data name="SettingsShowDevicesInTrayHint" xml:space="preserve">
+    <value>Enhederne forbliver fastgjort, når du skjuler afsnittet.</value>
+  </data>
+  <data name="SettingsAutoProfile" xml:space="preserve">
+    <value>Vælg profil automatisk</value>
+  </data>
+  <data name="SettingsAutoProfileHint" xml:space="preserve">
+    <value>Brug den tilknyttede profil, når du skifter netværk.</value>
+  </data>
+  <data name="SettingsUpdateOptions" xml:space="preserve">
+    <value>Opdateringsindstillinger</value>
+  </data>
+  <data name="SettingsChannelHint" xml:space="preserve">
+    <value>Vælg stabile versioner eller forhåndsversioner.</value>
+  </data>
+  <data name="SettingsBindFormat" xml:space="preserve">
+    <value>Tilknyt {0}</value>
+  </data>
+  <data name="SettingsBoundToFormat" xml:space="preserve">
+    <value>Netværket er i øjeblikket tilknyttet profilen »{0}«.</value>
+  </data>
+  <data name="SettingsDiscardDraft" xml:space="preserve">
+    <value>Vil du annullere tilføjelsen af profilen og slette kladden?</value>
+  </data>
+  <data name="SettingsProfileAdded" xml:space="preserve">
+    <value>Profilen er tilføjet. Gem dine ændringer.</value>
   </data>
   <data name="SettingsProfilesTab" xml:space="preserve">
     <value>Routerprofiler</value>
@@ -321,116 +480,204 @@
   <data name="SetupStepRouter" xml:space="preserve">
     <value>Router</value>
   </data>
-  <data name="SetupStepAuthentication" xml:space="preserve">
-    <value>Logon</value>
-  </data>
-  <data name="SetupStepDevice" xml:space="preserve">
-    <value>Enhed</value>
-  </data>
   <data name="SetupStepFinish" xml:space="preserve">
     <value>Kontrollér og afslut</value>
   </data>
   <data name="SetupWelcomeTitle" xml:space="preserve">
-    <value>Lad os forbinde RouterTray med din router</value>
+    <value>Velkommen til RouterTray</value>
   </data>
   <data name="SetupWelcomeSubtitle" xml:space="preserve">
-    <value>Denne guide opretter din første routerprofil i fem trin og forklarer alt, der kræves for at få forbindelsen til at fungere.</value>
+    <value>Skift adgangspolitik for denne pc direkte fra meddelelsesområdet i Windows.</value>
   </data>
   <data name="SetupAddProfileWelcomeTitle" xml:space="preserve">
     <value>Lad os føje endnu en router til RouterTray</value>
   </data>
   <data name="SetupAddProfileWelcomeSubtitle" xml:space="preserve">
-    <value>Denne guide opretter en ny routerprofil i fem trin og udfører de samme forbindelses- og enhedskontroller som ved førstegangsopsætningen.</value>
+    <value>Du kan knytte profilen til dette netværk, så RouterTray automatisk vælger den.</value>
   </data>
-  <data name="SetupWelcomeBeforeTitle" xml:space="preserve">
-    <value>Før du går i gang</value>
+  <data name="SetupWelcomeDetecting" xml:space="preserve">
+    <value>Registrerer…</value>
   </data>
-  <data name="SetupWelcomeRouterTitle" xml:space="preserve">
-    <value>Forbind denne pc med routeren</value>
+  <data name="SetupWelcomeConnection" xml:space="preserve">
+    <value>Wi-Fi eller Ethernet</value>
   </data>
-  <data name="SetupWelcomeRouterDescription" xml:space="preserve">
-    <value>Brug Wi-Fi- eller Ethernet-netværket fra den Keenetic- eller Netcraze-router, du vil styre.</value>
+  <data name="SetupWelcomeWifi" xml:space="preserve">
+    <value>Via Wi-Fi</value>
   </data>
-  <data name="SetupWelcomePoliciesTitle" xml:space="preserve">
-    <value>Opret adgangspolitikker på routeren</value>
+  <data name="SetupWelcomeSearching" xml:space="preserve">
+    <value>Søger efter routeren…</value>
   </data>
-  <data name="SetupWelcomePoliciesDescription" xml:space="preserve">
-    <value>RouterTray skifter mellem eksisterende politikker uden at ændre dem. Guiden kan registrere denne pc som en enhed på hjemmenetværket.</value>
+  <data name="SetupWelcomeBrands" xml:space="preserve">
+    <value>Keenetic eller Netcraze</value>
   </data>
-  <data name="SetupWelcomeCredentialsTitle" xml:space="preserve">
-    <value>Hav logonoplysningerne klar</value>
+  <data name="SetupWelcomeMissing" xml:space="preserve">
+    <value>Routeren blev ikke fundet</value>
   </data>
-  <data name="SetupWelcomeCredentialsDescription" xml:space="preserve">
-    <value>Brug en administratorkonto, en særskilt bruger med adgang til webgrænsefladen eller et adgangstoken med firmware 5.2 eller nyere.</value>
+  <data name="SetupWelcomeTrayTitle" xml:space="preserve">
+    <value>Adgangspolitikker i meddelelsesområdet</value>
   </data>
-  <data name="SetupWelcomeSecurityNote" xml:space="preserve">
-    <value>Din adgangskode eller dit token krypteres til den aktuelle Windows-bruger og gemmes aldrig som almindelig tekst.</value>
+  <data name="SetupWelcomeTrayInstruction" xml:space="preserve">
+    <value>Klik på RouterTray-ikonet ved siden af uret, og vælg en politik for denne pc.</value>
+  </data>
+  <data name="SetupWelcomeWizardHint" xml:space="preserve">
+    <value>Guiden hjælper dig med at oprette forbindelse til routeren og registrere enheden.</value>
+  </data>
+  <data name="SetupWelcomePreview" xml:space="preserve">
+    <value>Eksempel på menuen i meddelelsesområdet</value>
+  </data>
+  <data name="SetupWelcomePreviewDescription" xml:space="preserve">
+    <value>I eksemplet er politikken »Arbejds-VPN« valgt.</value>
+  </data>
+  <data name="SetupWelcomeDirect" xml:space="preserve">
+    <value>Direkte</value>
+  </data>
+  <data name="SetupWelcomeWork" xml:space="preserve">
+    <value>Arbejds-VPN</value>
+  </data>
+  <data name="SetupWelcomeFamily" xml:space="preserve">
+    <value>Familie</value>
   </data>
   <data name="SetupRouterTitle" xml:space="preserve">
-    <value>Hvor er din router?</value>
+    <value>Forbindelse til routeren</value>
   </data>
   <data name="SetupRouterSubtitle" xml:space="preserve">
-    <value>Giv forbindelsen et navn, og lad derefter RouterTray finde routeren automatisk, eller angiv selv dens adresse.</value>
+    <value>Hvordan skal routeren findes?</value>
   </data>
   <data name="SetupDefaultProfileName" xml:space="preserve">
     <value>Primær router</value>
   </data>
-  <data name="SetupAutomaticAddress" xml:space="preserve">
-    <value>Brug det aktuelle netværks gateway (anbefales)</value>
+  <data name="SetupFindAutomatically" xml:space="preserve">
+    <value>Find automatisk</value>
   </data>
-  <data name="SetupAutomaticAddressDescription" xml:space="preserve">
-    <value>Bedst, når routeren er gateway for dette Wi-Fi- eller Ethernet-netværk. Der behøver ikke at blive gemt en adresse.</value>
+  <data name="SetupEditRouter" xml:space="preserve">
+    <value>Rediger</value>
+  </data>
+  <data name="SetupAddressDone" xml:space="preserve">
+    <value>Udført</value>
+  </data>
+  <data name="SetupRouterAddressChanged" xml:space="preserve">
+    <value>Routerens adresse er ændret. Kontrollér adressen, og angiv dine loginoplysninger igen.</value>
+  </data>
+  <data name="SetupAutomaticAddress" xml:space="preserve">
+    <value>Automatisk</value>
+  </data>
+  <data name="SetupLocalAddress" xml:space="preserve">
+    <value>Lokal adresse</value>
+  </data>
+  <data name="SetupTokenAddress" xml:space="preserve">
+    <value>HTTPS til login med token</value>
+  </data>
+  <data name="SetupRouterFound" xml:space="preserve">
+    <value>Router fundet</value>
+  </data>
+  <data name="SetupGatewayFound" xml:space="preserve">
+    <value>Gateway fundet</value>
+  </data>
+  <data name="SetupGatewayHint" xml:space="preserve">
+    <value>RouterTray bruger det aktuelle netværks gateway.</value>
+  </data>
+  <data name="SetupTokenAddressHint" xml:space="preserve">
+    <value>Kontrollér adressen, før du logger ind med et token.</value>
+  </data>
+  <data name="SetupPasswordWithoutHttps" xml:space="preserve">
+    <value>Du kan logge ind med en adgangskode uden HTTPS.</value>
   </data>
   <data name="SetupDetectingNetwork" xml:space="preserve">
     <value>Registrerer det aktuelle netværk og gatewayen...</value>
   </data>
   <data name="SetupRouterDetectedFormat" xml:space="preserve">
-    <value>Registreret routeradresse: {0}</value>
+    <value>Fandt {0}</value>
   </data>
   <data name="SetupRouterNotDetected" xml:space="preserve">
     <value>Der er ingen synlig gateway lige nu. Du kan fortsætte; RouterTray prøver igen, når netværket er tilgængeligt.</value>
   </data>
   <data name="SetupManualAddress" xml:space="preserve">
-    <value>Angiv routerens adresse manuelt</value>
+    <value>Manuelt</value>
   </data>
   <data name="SetupManualAddressDescription" xml:space="preserve">
-    <value>Brug en fuldstændig HTTP- eller HTTPS-adresse, f.eks. http://192.168.1.1/.</value>
+    <value>Angiv routerens fulde adresse. Login med token kræver HTTPS.</value>
   </data>
   <data name="SetupBindCurrentNetwork" xml:space="preserve">
-    <value>Brug automatisk denne profil på det aktuelle Windows-netværk</value>
-  </data>
-  <data name="SetupCurrentNetworkFormat" xml:space="preserve">
-    <value>Aktuelt netværk: {0}</value>
+    <value>Vælg automatisk denne profil på dette netværk</value>
   </data>
   <data name="SetupNetworkUnavailable" xml:space="preserve">
     <value>Windows kunne ikke identificere det aktuelle netværk. Du kan vælge denne profil manuelt i meddelelsesområdet.</value>
   </data>
-  <data name="SetupAuthenticationTitle" xml:space="preserve">
-    <value>Hvordan skal RouterTray logge på?</value>
-  </data>
-  <data name="SetupAuthenticationSubtitle" xml:space="preserve">
-    <value>Vælg én metode. Disse legitimationsoplysninger bruges kun til at kommunikere med routeren på dit lokale netværk.</value>
-  </data>
   <data name="SetupCredentialsInstruction" xml:space="preserve">
-    <value>Opret en særskilt routerbruger med kun adgang til webgrænsefladen for at begrænse rettighederne mest muligt. En administratorkonto kan også bruges.</value>
+    <value>Åbn ”Administration” → ”Brugere og adgang”.
+Opret en bruger, og giv kun adgang til webgrænsefladen.</value>
   </data>
   <data name="SetupPasswordMethodDescription" xml:space="preserve">
-    <value>Fungerer med understøttet Keenetic- og Netcraze-firmware via NDW2- eller NDW4-godkendelse.</value>
+    <value>Brug en konto med adgang til webgrænsefladen. HTTPS er valgfrit.</value>
   </data>
   <data name="SetupTokenMethodDescription" xml:space="preserve">
-    <value>Tilgængelig på firmware 5.2 eller nyere. Indsæt det token, routeren har genereret.</value>
+    <value>Kræver firmware 5.2 eller nyere og HTTPS. Indsæt det token, routeren har genereret.</value>
   </data>
   <data name="SetupOpenRouter" xml:space="preserve">
-    <value>Åbn routerens webgrænseflade</value>
+    <value>Åbn webgrænsefladen</value>
+  </data>
+  <data name="SetupTokenChoiceHint" xml:space="preserve">
+    <value>Et token erstatter adgangskoden. Det kræver HTTPS og firmware 5.2 eller nyere.</value>
+  </data>
+  <data name="SetupWebPasswordHint" xml:space="preserve">
+    <value>Brug adgangskoden til routerens webgrænseflade, ikke Wi-Fi-koden.</value>
+  </data>
+  <data name="SetupCredentialsTitle" xml:space="preserve">
+    <value>En særskilt konto til RouterTray</value>
+  </data>
+  <data name="SetupPasswordStored" xml:space="preserve">
+    <value>Adgangskoden gemmes krypteret.</value>
+  </data>
+  <data name="SetupTokenStored" xml:space="preserve">
+    <value>Dit token gemmes krypteret.</value>
+  </data>
+  <data name="SetupPaste" xml:space="preserve">
+    <value>Indsæt</value>
+  </data>
+  <data name="SetupTokenLabel" xml:space="preserve">
+    <value>Token</value>
+  </data>
+  <data name="SetupCreateToken" xml:space="preserve">
+    <value>Opret token</value>
+  </data>
+  <data name="SetupCreateUser" xml:space="preserve">
+    <value>Opret bruger</value>
+  </data>
+  <data name="SetupHttpsFound" xml:space="preserve">
+    <value>HTTPS-adresse fundet</value>
+  </data>
+  <data name="SetupHttpsConfirm" xml:space="preserve">
+    <value>Kontrollér, at det er din routers adresse.</value>
+  </data>
+  <data name="SetupHttpsMissing" xml:space="preserve">
+    <value>Ingen HTTPS-adresse fundet</value>
+  </data>
+  <data name="SetupHttpsRegister" xml:space="preserve">
+    <value>Registrer et domænenavn, og vent på, at certifikatet bliver udstedt.</value>
+  </data>
+  <data name="SetupHttpsRetryHint" xml:space="preserve">
+    <value>Gå tilbage til RouterTray, og klik på ”Søg igen”.</value>
+  </data>
+  <data name="SetupTokenPending" xml:space="preserve">
+    <value>Feltet bliver tilgængeligt, når der er fundet en HTTPS-adresse</value>
+  </data>
+  <data name="SetupHttpsManualHint" xml:space="preserve">
+    <value>Angiv routerens HTTPS-adresse med et certifikat, der er tillid til.</value>
   </data>
   <data name="SetupDeviceTitle" xml:space="preserve">
-    <value>Kontrollér denne enhed</value>
+    <value>Denne computer</value>
   </data>
   <data name="SetupDeviceSubtitle" xml:space="preserve">
-    <value>Routeren skal kende denne pc's MAC-adresse, før RouterTray pålideligt kan tildele den adgangspolitikker.</value>
+    <value>Routeren bruger adressen til at genkende computeren og anvende den valgte adgangspolitik.</value>
   </data>
   <data name="SetupDeviceCurrentTitle" xml:space="preserve">
     <value>Aktuel forbindelse</value>
+  </data>
+  <data name="SetupDeviceNetwork" xml:space="preserve">
+    <value>Netværk</value>
+  </data>
+  <data name="SetupDeviceConnection" xml:space="preserve">
+    <value>Forbindelse</value>
   </data>
   <data name="SetupDeviceAdapter" xml:space="preserve">
     <value>Netværkskort</value>
@@ -438,26 +685,44 @@
   <data name="SetupDeviceMacAddress" xml:space="preserve">
     <value>MAC-adresse</value>
   </data>
+  <data name="SetupDeviceMacHelpTitle" xml:space="preserve">
+    <value>Hvad bruges MAC-adressen til?</value>
+  </data>
   <data name="SetupDeviceUnavailable" xml:space="preserve">
     <value>Ikke fundet</value>
   </data>
+  <data name="SetupTemporaryMacTitle" xml:space="preserve">
+    <value>Den private MAC-adresse kan ændre sig</value>
+  </data>
   <data name="SetupTemporaryMacWarning" xml:space="preserve">
-    <value>Der blev registreret en lokalt administreret MAC-adresse. Windows bruger dette format til tilfældige hardwareadresser. Hvis adressen ændres, kan routeren ikke længere genkende denne pc, og skift af politik fungerer ikke korrekt. Slå ”Tilfældige hardwareadresser” fra for dette Wi-Fi-netværk, opret forbindelsen igen, og vælg ”Kontrollér igen”.</value>
+    <value>Hvis adressen ændres, kan routeren ikke længere genkende computeren.</value>
+  </data>
+  <data name="SetupTemporaryMacWifi" xml:space="preserve">
+    <value>Slå tilfældige hardwareadresser fra for dette netværk,</value>
+  </data>
+  <data name="SetupTemporaryMacReconnect" xml:space="preserve">
+    <value>opret forbindelse igen, og vælg ”Kontrollér igen”.</value>
+  </data>
+  <data name="SetupTemporaryMacWired" xml:space="preserve">
+    <value>Hvis du har ændret MAC-adressen, skal du klikke på ”Kontrollér igen”.</value>
   </data>
   <data name="SetupTemporaryMacAcknowledge" xml:space="preserve">
     <value>Jeg forstår risikoen og vil fortsætte med den aktuelle MAC-adresse</value>
   </data>
   <data name="SetupOpenWifiSettings" xml:space="preserve">
-    <value>Åbn Wi-Fi-indstillinger i Windows</value>
+    <value>Åbn Wi-Fi-indstillinger</value>
   </data>
   <data name="SetupDeviceRegistrationTitle" xml:space="preserve">
-    <value>Registrering på routeren</value>
+    <value>Registrer computeren</value>
   </data>
   <data name="SetupDeviceRegistrationDescription" xml:space="preserve">
-    <value>Hvis enheden endnu ikke er registreret, skal du give den et genkendeligt navn og føje den til routerens liste over enheder på hjemmenetværket.</value>
+    <value>Routeren skal kunne genkende computeren for at anvende adgangspolitikker på den.</value>
   </data>
   <data name="SetupDeviceName" xml:space="preserve">
     <value>Enhedsnavn</value>
+  </data>
+  <data name="SetupDeviceNameHint" xml:space="preserve">
+    <value>Navnet vises på routerens enhedsliste.</value>
   </data>
   <data name="SetupDeviceNotChecked" xml:space="preserve">
     <value>Enhedens registrering er endnu ikke blevet kontrolleret.</value>
@@ -465,17 +730,23 @@
   <data name="SetupCheckingDevice" xml:space="preserve">
     <value>Kontrollerer MAC-adressen på routeren...</value>
   </data>
+  <data name="SetupDeviceRegisteredStatus" xml:space="preserve">
+    <value>Registreret på routeren</value>
+  </data>
   <data name="SetupDeviceRegisteredFormat" xml:space="preserve">
-    <value>Enheden er registreret som ”{0}”.</value>
+    <value>Routeren kender denne computer som ”{0}”.</value>
   </data>
   <data name="SetupDeviceRegisteredNoName" xml:space="preserve">
-    <value>Enheden er allerede registreret på routeren.</value>
+    <value>Enheden er registreret</value>
   </data>
   <data name="SetupDeviceNotRegistered" xml:space="preserve">
-    <value>Denne MAC-adresse er ikke registreret. Angiv et navn, og vælg ”Registrer”.</value>
+    <value>Enheden er endnu ikke registreret</value>
   </data>
   <data name="SetupRegisterDevice" xml:space="preserve">
     <value>Registrer</value>
+  </data>
+  <data name="SetupRegisteringDeviceShort" xml:space="preserve">
+    <value>Registrerer…</value>
   </data>
   <data name="SetupRegisteringDevice" xml:space="preserve">
     <value>Registrerer enheden og gemmer routerindstillingerne...</value>
@@ -498,26 +769,71 @@
   <data name="SetupDeviceRegistrationFailed" xml:space="preserve">
     <value>Enheden kunne ikke kontrolleres eller registreres. Kontrollér routerbrugerens rettigheder, og prøv igen.</value>
   </data>
-  <data name="SetupFinishTitle" xml:space="preserve">
-    <value>Kontrollér forbindelsen</value>
+  <data name="SetupReviewTitle" xml:space="preserve">
+    <value>Profilkontrol</value>
   </data>
-  <data name="SetupFinishSubtitle" xml:space="preserve">
-    <value>Gennemgå profilen, og kontrollér, at RouterTray kan se den registrerede enhed og indlæse adgangspolitikkerne.</value>
+  <data name="SetupReviewDeviceTitle" xml:space="preserve">
+    <value>Enhed og forbindelse</value>
   </data>
-  <data name="SetupSummaryRouter" xml:space="preserve">
-    <value>Router</value>
+  <data name="SetupReviewPoliciesTitle" xml:space="preserve">
+    <value>Adgangspolitikker</value>
+  </data>
+  <data name="SetupReviewPoliciesPending" xml:space="preserve">
+    <value>RouterTray kontrollerer automatisk politikkerne efter registrering.</value>
+  </data>
+  <data name="SetupReviewProfile" xml:space="preserve">
+    <value>Profilindstillinger</value>
+  </data>
+  <data name="SetupReviewProfileDetails" xml:space="preserve">
+    <value>Profiloplysninger</value>
+  </data>
+  <data name="SetupReviewResults" xml:space="preserve">
+    <value>Kontrolresultater</value>
+  </data>
+  <data name="SetupReviewAddress" xml:space="preserve">
+    <value>Routeradresse</value>
+  </data>
+  <data name="SetupReviewLogin" xml:space="preserve">
+    <value>Logon på routeren</value>
+  </data>
+  <data name="SetupReviewAutoSelect" xml:space="preserve">
+    <value>Automatisk profilvalg</value>
+  </data>
+  <data name="SetupReviewConnected" xml:space="preserve">
+    <value>Forbindelsen er oprettet</value>
+  </data>
+  <data name="SetupReviewHint" xml:space="preserve">
+    <value>Du kan skifte adgangspolitik i RouterTray-menuen.</value>
+  </data>
+  <data name="SetupReviewNoPolicies" xml:space="preserve">
+    <value>Ingen adgangspolitikker fundet</value>
+  </data>
+  <data name="SetupReviewCreatePolicies" xml:space="preserve">
+    <value>Du kan tilføje profilen nu. Opret politikker på routeren for at kunne skifte mellem dem.</value>
+  </data>
+  <data name="SetupReviewTimeout" xml:space="preserve">
+    <value>Routeren svarede ikke</value>
+  </data>
+  <data name="SetupReviewError" xml:space="preserve">
+    <value>Forbindelsen kunne ikke kontrolleres</value>
+  </data>
+  <data name="SetupReviewLater" xml:space="preserve">
+    <value>Du kan tilføje profilen nu og kontrollere forbindelsen senere.</value>
+  </data>
+  <data name="SetupReviewNetworkFormat" xml:space="preserve">
+    <value>På netværket {0}</value>
+  </data>
+  <data name="SetupReviewCheckNetworkFormat" xml:space="preserve">
+    <value>Kontrollér forbindelsen til netværket {0}, og prøv igen.</value>
+  </data>
+  <data name="SetupReviewPoliciesFormat" xml:space="preserve">
+    <value>Computeren er registreret. Fundne adgangspolitikker: {0}.</value>
   </data>
   <data name="SetupSummaryAuthentication" xml:space="preserve">
     <value>Logonmetode</value>
   </data>
-  <data name="SetupSummaryNetwork" xml:space="preserve">
-    <value>Profilvalg</value>
-  </data>
   <data name="SetupSummaryDevice" xml:space="preserve">
     <value>Enhed</value>
-  </data>
-  <data name="SetupAutomaticAddressSummaryFormat" xml:space="preserve">
-    <value>Automatisk via {0}</value>
   </data>
   <data name="SetupAutomaticAddressUnavailable" xml:space="preserve">
     <value>Automatisk via det aktive netværks gateway</value>
@@ -525,32 +841,17 @@
   <data name="SetupNetworkNotBound" xml:space="preserve">
     <value>Vælg denne profil manuelt i meddelelsesområdet</value>
   </data>
-  <data name="SetupConnectionCheckTitle" xml:space="preserve">
-    <value>Forbindelsestest</value>
-  </data>
   <data name="SetupConnectionCheckDescription" xml:space="preserve">
     <value>RouterTray logger på og henter listen over adgangspolitikker uden at ændre routerens indstillinger.</value>
-  </data>
-  <data name="SetupConnectionNotChecked" xml:space="preserve">
-    <value>Forbindelsen er endnu ikke blevet kontrolleret.</value>
-  </data>
-  <data name="SetupTestConnection" xml:space="preserve">
-    <value>Test forbindelse</value>
   </data>
   <data name="SetupTestingConnection" xml:space="preserve">
     <value>Opretter forbindelse til routeren...</value>
   </data>
-  <data name="SetupConnectionSuccessFormat" xml:space="preserve">
-    <value>Forbindelsen er oprettet. Fundne politikker: {0}.</value>
-  </data>
-  <data name="SetupConnectionSuccessNoPolicies" xml:space="preserve">
-    <value>Forbindelsen er oprettet, men der blev ikke fundet nogen adgangspolitikker. Opret dem i routerens webgrænseflade.</value>
-  </data>
   <data name="SetupConnectionNoEndpoint" xml:space="preserve">
-    <value>Routerens adresse er ikke tilgængelig. Opret forbindelse til routerens netværk, eller gå tilbage, og angiv adressen manuelt.</value>
+    <value>Routerens adresse er ikke tilgængelig. Opret forbindelse til routerens netværk, eller angiv adressen manuelt i trinnet ”Forbindelse”.</value>
   </data>
   <data name="SetupConnectionAuthFailed" xml:space="preserve">
-    <value>Godkendelse mislykkedes. Gå tilbage, og kontrollér brugernavn, adgangskode eller adgangstoken.</value>
+    <value>Login mislykkedes. Kontrollér brugernavn og adgangskode eller adgangstoken i trinnet ”Forbindelse”.</value>
   </data>
   <data name="SetupConnectionUnreachable" xml:space="preserve">
     <value>Routeren kunne ikke nås. Kontrollér adressen og din netværksforbindelse.</value>
@@ -560,9 +861,6 @@
   </data>
   <data name="SetupConnectionApiFailed" xml:space="preserve">
     <value>Routeren svarede, men dens API kunne ikke læses. Kontrollér firmwareunderstøttelsen og rettighederne.</value>
-  </data>
-  <data name="SetupConnectionDeviceNotRegistered" xml:space="preserve">
-    <value>Forbindelsen virker, men den aktuelle MAC-adresse er ikke længere registreret på routeren. Gå tilbage til trinnet ”Enhed”.</value>
   </data>
   <data name="SetupTrayHint" xml:space="preserve">
     <value>Efter opsætningen forbliver RouterTray i Windows-meddelelsesområdet. Venstreklik på det blå R-ikon for at vælge en politik, og højreklik for at åbne indstillingerne.</value>

@@ -1,6 +1,9 @@
-[CmdletBinding()]
+[CmdletBinding(DefaultParameterSetName = 'File')]
 param(
+    [Parameter(ParameterSetName = 'File')]
     [string] $ConfigPath = (Join-Path $PSScriptRoot 'StoreConfig.json'),
+    [Parameter(Mandatory, ParameterSetName = 'Build')]
+    [hashtable] $BuildParameters,
     [string] $PackagePath,
     [string] $ReportPath
 )
@@ -11,7 +14,11 @@ Add-Type -AssemblyName System.Drawing
 $repositoryRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 & (Join-Path $PSScriptRoot 'Update-PrivacyPolicy.ps1') -Check
 $expectedPrivacy = [IO.File]::ReadAllText((Join-Path $repositoryRoot 'docs\privacy\index.html')).Replace("`r`n", "`n")
-$config = Get-Content -LiteralPath $ConfigPath -Raw | ConvertFrom-Json
+$config = if ($PSCmdlet.ParameterSetName -eq 'Build') {
+    [pscustomobject] $BuildParameters
+} else {
+    Get-Content -LiteralPath $ConfigPath -Raw | ConvertFrom-Json
+}
 if ([string]::IsNullOrWhiteSpace($PackagePath)) {
     $PackagePath = Join-Path $repositoryRoot "artifacts\store\RouterTray_$($config.Version).msixupload"
 }
@@ -79,6 +86,16 @@ try {
                     'Debug symbols belong in .appxsym, not the installed package.'
                 $application = $manifest.DocumentElement.Applications.Application
                 Assert-Submission ($application.Executable -eq 'RouterTray.exe') 'Application executable is incorrect.'
+                Assert-Submission ($package.GetEntry('resources.pri').Length -gt 0) 'Missing WinUI resource index resources.pri.'
+                foreach ($file in 'RouterTray.dll', 'coreclr.dll', 'System.Windows.Forms.dll', 'Microsoft.ui.xaml.dll') {
+                    Assert-Submission ($package.GetEntry($file).Length -gt 0) "Missing application or runtime file: $file."
+                }
+                foreach ($language in $expectedLanguages) {
+                    if ($language -eq 'en-US') { continue } # English resources are embedded in RouterTray.dll.
+                    $culture = $language.Split('-')[0]
+                    Assert-Submission ($package.GetEntry("$culture/RouterTray.resources.dll").Length -gt 0) `
+                        "Missing application resources for $language."
+                }
                 $capability = $manifest.SelectNodes('//*[local-name()="Capability"]')
                 Assert-Submission ($capability.Count -eq 1 -and $capability[0].Name -eq 'runFullTrust') `
                     'Expected only the runFullTrust capability.'

@@ -1,0 +1,184 @@
+<StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+            x:Name="ReviewContent" Spacing="14">
+    <StackPanel.Resources>
+        <Style x:Key="ReviewSection" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="ReviewHintText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+        </Style>
+        <Style x:Key="ReviewCaption" TargetType="TextBlock">
+            <Setter Property="TextAlignment" Value="Center"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style x:Key="ReviewCaptionDetail" TargetType="TextBlock" BasedOn="{StaticResource ReviewCaption}">
+            <Setter Property="FontWeight" Value="Normal"/>
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+        </Style>
+        <Style x:Key="ReviewRow" TargetType="Grid">
+            <Setter Property="ColumnSpacing" Value="12"/>
+        </Style>
+        <Style x:Key="ReviewRowIcon" TargetType="FontIcon">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+        </Style>
+        <Style x:Key="ReviewRowLabel" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+        </Style>
+        <Style x:Key="ReviewNote" TargetType="Grid">
+            <Setter Property="ColumnSpacing" Value="12"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="12,9"/>
+            <Setter Property="Background" Value="{ThemeResource SystemFillColorAttentionBackgroundBrush}"/>
+        </Style>
+    </StackPanel.Resources>
+    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+        <TextBlock x:Name="ReviewTitle" Style="{StaticResource ReviewSection}" FontSize="28"/>
+        <Button x:Name="ReviewRefresh" Grid.Column="1" Style="{StaticResource SubtleButtonStyle}" Padding="8,6">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <FontIcon Glyph="&#xE72C;" FontSize="16" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+                <TextBlock x:Name="ReviewRefreshLabel"/>
+            </StackPanel>
+        </Button>
+    </Grid>
+    <StackPanel x:Name="ReviewDiagram" Visibility="Collapsed" Spacing="4">
+        <Viewbox Stretch="Uniform">
+            <Image x:Name="ReviewSignal" Width="1000" Height="119" Stretch="Fill" IsHitTestVisible="False"/>
+        </Viewbox>
+        <!-- Match the center of the Wi-Fi arcs (49.2%) or the Ethernet loop (50%). -->
+        <Grid ColumnDefinitions="333*,318*,16*,333*" RowDefinitions="Auto,Auto" RowSpacing="2">
+            <TextBlock x:Name="ReviewComputer" Style="{StaticResource ReviewCaption}"/>
+            <TextBlock x:Name="ReviewMac" Grid.Row="1" Style="{StaticResource ReviewCaptionDetail}"/>
+            <TextBlock x:Name="ReviewConnection" Grid.Column="1" Style="{StaticResource ReviewCaption}"/>
+            <TextBlock x:Name="ReviewAdapter" Grid.Column="1" Grid.Row="1" Style="{StaticResource ReviewCaptionDetail}"/>
+            <TextBlock x:Name="ReviewRouter" Grid.Column="3" Style="{StaticResource ReviewCaption}"/>
+            <TextBlock x:Name="ReviewGateway" Grid.Column="3" Grid.Row="1" Style="{StaticResource ReviewCaptionDetail}"/>
+        </Grid>
+    </StackPanel>
+    <Grid x:Name="ReviewStatus" ColumnDefinitions="24,*,Auto" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="12">
+        <FontIcon x:Name="ReviewProgressIcon" Glyph="&#xE946;" FontSize="21" Foreground="{ThemeResource SystemFillColorAttentionBrush}"/>
+        <FontIcon x:Name="ReviewSuccessIcon" Glyph="&#xE930;" FontSize="21" Foreground="{ThemeResource SystemFillColorSuccessBrush}"/>
+        <FontIcon x:Name="ReviewWarningIcon" Glyph="&#xE7BA;" FontSize="21" Foreground="{ThemeResource SystemFillColorCautionBrush}"/>
+        <FontIcon x:Name="ReviewErrorIcon" Glyph="&#xEA39;" FontSize="21" Foreground="{ThemeResource SystemFillColorCriticalBrush}"/>
+        <TextBlock x:Name="ReviewStatusTitle" Grid.Column="1" Style="{StaticResource ReviewSection}"
+                   AutomationProperties.LiveSetting="Polite"/>
+        <HyperlinkButton x:Name="ReviewStatusLink" Grid.Column="2" Padding="6,4" Visibility="Collapsed">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+                <FontIcon Glyph="&#xE8A7;" FontSize="14"/>
+                <TextBlock x:Name="ReviewStatusLinkLabel"/>
+            </StackPanel>
+        </HyperlinkButton>
+        <TextBlock x:Name="ReviewStatusDescription" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2"
+                   Style="{StaticResource ReviewHintText}" Margin="0,2,0,0"/>
+        <Grid x:Name="ReviewProgressSlot" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Height="10">
+            <ProgressBar x:Name="ReviewProgress" VerticalAlignment="Bottom" Visibility="Collapsed"/>
+        </Grid>
+    </Grid>
+    <StackPanel x:Name="ReviewRegistration" Visibility="Collapsed" Spacing="12">
+        <Grid ColumnDefinitions="24,*" ColumnSpacing="12" Padding="0,10,0,0"
+              BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" BorderThickness="0,1,0,0">
+            <FontIcon Glyph="&#xE7F8;" FontSize="21" VerticalAlignment="Top" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+            <StackPanel Grid.Column="1">
+                <TextBlock x:Name="ReviewRegistrationTitle" Style="{StaticResource ReviewSection}"/>
+                <TextBlock x:Name="ReviewRegistrationDescription" Style="{StaticResource ReviewHintText}" Margin="0,2,0,0"/>
+                <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="0,10,0,10">
+                    <TextBlock x:Name="ReviewConnectionLabel" Style="{StaticResource ReviewHintText}"/>
+                    <TextBlock x:Name="ReviewMacLabel" Grid.Column="1" Style="{StaticResource ReviewHintText}"/>
+                    <TextBlock x:Name="ReviewConnectionSummary" Grid.Row="1" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="ReviewMacSummary" Grid.Column="1" Grid.Row="1" IsTextSelectionEnabled="True"/>
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="10">
+                    <TextBox x:Name="ReviewDeviceName" IsSpellCheckEnabled="False"/>
+                    <Button x:Name="ReviewRegister" Grid.Column="1" VerticalAlignment="Bottom" MinWidth="160"
+                            Padding="12,5" Style="{StaticResource AccentButtonStyle}"/>
+                </Grid>
+                <Grid Height="5">
+                    <ProgressBar x:Name="ReviewRegistrationProgress" Visibility="Collapsed"/>
+                </Grid>
+                <TextBlock x:Name="ReviewRegistrationHint" Style="{StaticResource ReviewHintText}"/>
+                <TextBlock x:Name="ReviewRegisteringHint" FontSize="12" TextWrapping="Wrap" Visibility="Collapsed"
+                           Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+            </StackPanel>
+        </Grid>
+        <Grid x:Name="ReviewPendingPolicies" ColumnDefinitions="24,*" ColumnSpacing="12" Padding="0,10,0,0"
+              BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" BorderThickness="0,1,0,0">
+            <FontIcon Glyph="&#xE823;" FontSize="21" VerticalAlignment="Top" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+            <StackPanel Grid.Column="1" Spacing="2">
+                <TextBlock x:Name="ReviewPoliciesTitle" Style="{StaticResource ReviewSection}" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                <TextBlock x:Name="ReviewPoliciesPending" Style="{StaticResource ReviewHintText}"/>
+            </StackPanel>
+        </Grid>
+    </StackPanel>
+    <StackPanel x:Name="ReviewMacWarning" Visibility="Collapsed" Spacing="3">
+        <Grid Style="{StaticResource ReviewNote}" ColumnDefinitions="22,*" Padding="12,8,12,4"
+              Background="{ThemeResource SystemFillColorCautionBackgroundBrush}">
+            <FontIcon Glyph="&#xE7BA;" FontSize="20" VerticalAlignment="Top" Foreground="{ThemeResource SystemFillColorCautionBrush}"/>
+            <StackPanel Grid.Column="1" Spacing="2">
+                <TextBlock x:Name="ReviewTemporaryMacTitle" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                <TextBlock x:Name="ReviewTemporaryMacWarning" Style="{StaticResource ReviewHintText}"/>
+                <TextBlock x:Name="ReviewTemporaryMacInstructions" Style="{StaticResource ReviewHintText}"/>
+                <HyperlinkButton x:Name="ReviewWifiSettings" HorizontalAlignment="Left" Padding="0,4">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+                        <FontIcon Glyph="&#xE8A7;" FontSize="14"/>
+                        <TextBlock x:Name="ReviewWifiSettingsLabel" Grid.Column="1" TextWrapping="Wrap"/>
+                    </Grid>
+                </HyperlinkButton>
+            </StackPanel>
+        </Grid>
+        <CheckBox x:Name="ReviewMacAcknowledge">
+            <TextBlock x:Name="ReviewMacAcknowledgeLabel" TextWrapping="Wrap"/>
+        </CheckBox>
+    </StackPanel>
+    <StackPanel x:Name="ReviewProfileRows" Spacing="10" Padding="0,9,0,0"
+                BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}" BorderThickness="0,1,0,0">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <TextBlock x:Name="ReviewProfileTitle" Style="{StaticResource ReviewSection}"/>
+            <HyperlinkButton x:Name="ReviewProfileLink" Grid.Column="1" Padding="6,4">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                    <FontIcon Glyph="&#xE8A7;" FontSize="14"/>
+                    <TextBlock x:Name="ReviewProfileLinkLabel"/>
+                </StackPanel>
+            </HyperlinkButton>
+        </Grid>
+        <Grid x:Name="ReviewNameRow" Style="{StaticResource ReviewRow}" ColumnDefinitions="24,*,2*">
+            <FontIcon Style="{StaticResource ReviewRowIcon}" Glyph="&#xE7F8;"/>
+            <TextBlock x:Name="ReviewNameLabel" Grid.Column="1" Style="{StaticResource ReviewRowLabel}"/>
+            <TextBlock x:Name="ReviewName" Grid.Column="2" TextWrapping="Wrap"/>
+        </Grid>
+        <Grid Style="{StaticResource ReviewRow}" ColumnDefinitions="24,*,2*">
+            <FontIcon Style="{StaticResource ReviewRowIcon}" Glyph="&#xE839;"/>
+            <TextBlock x:Name="ReviewAddressLabel" Grid.Column="1" Style="{StaticResource ReviewRowLabel}"/>
+            <TextBlock x:Name="ReviewAddress" Grid.Column="2" TextWrapping="Wrap" IsTextSelectionEnabled="True"/>
+        </Grid>
+        <Grid Style="{StaticResource ReviewRow}" ColumnDefinitions="24,*,2*">
+            <FontIcon Style="{StaticResource ReviewRowIcon}" Glyph="&#xE8D7;"/>
+            <TextBlock x:Name="ReviewAuthLabel" Grid.Column="1" Style="{StaticResource ReviewRowLabel}"/>
+            <TextBlock x:Name="ReviewAuth" Grid.Column="2" TextWrapping="Wrap"/>
+        </Grid>
+        <Grid Style="{StaticResource ReviewRow}" ColumnDefinitions="24,*,2*">
+            <FontIcon x:Name="ReviewNetworkIcon" Style="{StaticResource ReviewRowIcon}"/>
+            <TextBlock x:Name="ReviewNetworkLabel" Grid.Column="1" Style="{StaticResource ReviewRowLabel}"/>
+            <TextBlock x:Name="ReviewNetwork" Grid.Column="2" TextWrapping="Wrap"/>
+        </Grid>
+    </StackPanel>
+    <CheckBox x:Name="ReviewAutoStart" Visibility="Collapsed">
+        <TextBlock x:Name="ReviewAutoStartLabel" TextWrapping="Wrap"/>
+    </CheckBox>
+    <Grid x:Name="ReviewHint" ColumnDefinitions="Auto,*" Style="{StaticResource ReviewNote}" Visibility="Collapsed">
+        <FontIcon Glyph="&#xE946;" FontSize="17" Foreground="{ThemeResource SystemFillColorAttentionBrush}"/>
+        <TextBlock x:Name="ReviewHintLabel" Grid.Column="1" TextWrapping="Wrap"/>
+    </Grid>
+    <Grid x:Name="ReviewLater" ColumnDefinitions="Auto,*" ColumnSpacing="12" Visibility="Collapsed">
+        <FontIcon Glyph="&#xE946;" FontSize="17" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+        <TextBlock x:Name="ReviewLaterLabel" Grid.Column="1" Style="{StaticResource ReviewHintText}"/>
+    </Grid>
+</StackPanel>

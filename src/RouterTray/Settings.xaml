@@ -1,0 +1,273 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{ThemeResource SolidBackgroundFillColorBaseBrush}" TabFocusNavigation="Cycle">
+    <Grid.Resources>
+        <Style x:Key="HeadingStyle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="28"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        </Style>
+        <Style x:Key="Hint" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="TextWrapping" Value="WrapWholeWords"/>
+            <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+        </Style>
+        <Style x:Key="Section" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="TextWrapping" Value="WrapWholeWords"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+        <Style x:Key="Card" TargetType="Grid">
+            <Setter Property="Background" Value="{ThemeResource CardBackgroundFillColorDefaultBrush}"/>
+            <Setter Property="BorderBrush" Value="{ThemeResource CardStrokeColorDefaultBrush}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Padding" Value="17,14"/>
+            <Setter Property="ColumnSpacing" Value="14"/>
+            <Setter Property="MinHeight" Value="70"/>
+        </Style>
+        <Style x:Key="ProfileContainer" TargetType="ListViewItem" BasedOn="{StaticResource DefaultListViewItemStyle}">
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="Padding" Value="16,0"/>
+            <Setter Property="Margin" Value="8,1"/>
+            <Setter Property="MinHeight" Value="61"/>
+        </Style>
+        <DataTemplate x:Key="ProfileItem">
+            <Grid ColumnDefinitions="24,*" ColumnSpacing="14" VerticalAlignment="Center">
+                <FontIcon x:Name="Icon" FontSize="20"/>
+                <StackPanel Grid.Column="1" Spacing="2">
+                    <TextBlock x:Name="Name" FontWeight="SemiBold" FontSize="15" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock x:Name="Description" TextTrimming="CharacterEllipsis" FontSize="12"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+        <DataTemplate x:Key="NetworkItem">
+            <Grid ColumnDefinitions="Auto,*,Auto" Style="{StaticResource Card}">
+                <FontIcon x:Name="Icon" FontSize="21" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="2">
+                    <TextBlock x:Name="Name" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="Description" Style="{StaticResource Hint}"/>
+                </StackPanel>
+                <HyperlinkButton x:Name="Detach" Grid.Column="2" Padding="6,4"/>
+                <ToggleSwitch x:Name="Bind" Grid.Column="2" OnContent="" OffContent="" Width="40" MinWidth="0"/>
+            </Grid>
+        </DataTemplate>
+        <Style x:Key="AddPresenter" TargetType="FlyoutPresenter">
+            <Setter Property="MinWidth" Value="212"/>
+            <Setter Property="MaxWidth" Value="360"/>
+            <Setter Property="Padding" Value="4"/>
+        </Style>
+        <DataTemplate x:Key="AddOption">
+            <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch"
+                    Style="{StaticResource SubtleButtonStyle}" Padding="8,10">
+                <Grid ColumnDefinitions="21,*" ColumnSpacing="8">
+                    <FontIcon x:Name="Icon" FontSize="20" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+                    <StackPanel Grid.Column="1" Spacing="3">
+                        <TextBlock x:Name="Label" FontWeight="SemiBold" TextWrapping="WrapWholeWords"/>
+                        <TextBlock x:Name="Hint" Style="{StaticResource Hint}"/>
+                    </StackPanel>
+                </Grid>
+            </Button>
+        </DataTemplate>
+    </Grid.Resources>
+    <SplitView x:Name="Layout" IsPaneOpen="True" DisplayMode="Inline" OpenPaneLength="244"
+               PaneBackground="{ThemeResource SolidBackgroundFillColorBaseBrush}">
+        <SplitView.Pane>
+            <Grid RowDefinitions="Auto,*,Auto" Padding="0,18,0,0">
+                <Grid ColumnDefinitions="*,Auto" Margin="24,0,14,14">
+                    <TextBlock x:Name="ProfilesTitle" FontSize="20" FontWeight="SemiBold"
+                               VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MinHeight="32"/>
+                    <Button Grid.Column="1" x:Name="HidePane" Style="{StaticResource SubtleButtonStyle}" Visibility="Collapsed">
+                        <FontIcon Glyph="&#xE711;" FontSize="14"/>
+                    </Button>
+                </Grid>
+                <Grid Grid.Row="1" RowDefinitions="*,Auto" VerticalAlignment="Top">
+                    <ListView x:Name="Profiles" Padding="0" ItemContainerStyle="{StaticResource ProfileContainer}"
+                              SelectionMode="Single" ScrollViewer.HorizontalScrollMode="Disabled"/>
+                    <DropDownButton Grid.Row="1" x:Name="Create" Margin="16,12,16,8" MinHeight="38"
+                                    HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                        <Grid ColumnDefinitions="16,*" ColumnSpacing="11">
+                            <FontIcon Glyph="&#xE710;" FontSize="16" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+                            <TextBlock Grid.Column="1" x:Name="CreateLabel" TextWrapping="WrapWholeWords"/>
+                        </Grid>
+                    </DropDownButton>
+                </Grid>
+                <StackPanel Grid.Row="2" Margin="8,0,8,10">
+                    <Border Background="{ThemeResource DividerStrokeColorDefaultBrush}" Height="1" Margin="10,0,10,9"/>
+                    <ListView x:Name="Bottom" SelectionMode="Single" Padding="0">
+                        <ListViewItem MinHeight="42" HorizontalContentAlignment="Stretch" Padding="16,0">
+                            <Grid ColumnDefinitions="18,*" ColumnSpacing="15">
+                                <FontIcon Glyph="&#xE713;" FontSize="18"/>
+                                <TextBlock Grid.Column="1" x:Name="ApplicationLabel" TextWrapping="WrapWholeWords"/>
+                            </Grid>
+                        </ListViewItem>
+                        <ListViewItem MinHeight="42" HorizontalContentAlignment="Stretch" Padding="16,0">
+                            <Grid ColumnDefinitions="18,*" ColumnSpacing="15">
+                                <FontIcon Glyph="&#xE895;" FontSize="18"/>
+                                <TextBlock Grid.Column="1" x:Name="UpdatesLabel" TextWrapping="WrapWholeWords"/>
+                            </Grid>
+                        </ListViewItem>
+                    </ListView>
+                </StackPanel>
+            </Grid>
+        </SplitView.Pane>
+        <Grid RowDefinitions="Auto,*,Auto,Auto" CornerRadius="8,0,0,0" BorderThickness="1,1,0,0"
+              BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" Background="{ThemeResource LayerFillColorDefaultBrush}">
+            <Button x:Name="ShowPane" Margin="10,4,0,0" Style="{StaticResource SubtleButtonStyle}" Visibility="Collapsed">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                    <FontIcon Glyph="&#xE700;" FontSize="16"/>
+                    <TextBlock x:Name="PaneTitle"/>
+                </StackPanel>
+            </Button>
+            <ScrollViewer Grid.Row="1" x:Name="Scroll" HorizontalScrollMode="Disabled" VerticalScrollBarVisibility="Auto">
+                <Grid x:Name="Body" Margin="32,24,32,24">
+                    <StackPanel x:Name="Editor">
+                        <Grid ColumnDefinitions="Auto,*,Auto" MinHeight="44">
+                            <Viewbox x:Name="RouterIcon" Width="43" Height="40" Margin="0,0,16,0">
+                                <Path Width="24" Height="22" VerticalAlignment="Center" StrokeThickness="1.45"
+                      Stroke="{ThemeResource AccentTextFillColorPrimaryBrush}" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                      Data="M7,11 L4.5,1 M17,11 L19.5,1 M4,11 H20 Q23,11 23,14 V17 Q23,20 20,20 H4 Q1,20 1,17 V14 Q1,11 4,11 Z M9,15.5 h0.1 M12,15.5 h0.1 M15,15.5 h0.1"/>
+                            </Viewbox>
+                            <Grid Grid.Column="1" ColumnDefinitions="*,Auto" HorizontalAlignment="Left">
+                                <TextBlock x:Name="Heading" Style="{StaticResource HeadingStyle}"/>
+                                <Button x:Name="Rename" Grid.Column="1" Margin="8,2,0,0"
+                                        Style="{StaticResource SubtleButtonStyle}" Width="36" Height="36" Padding="0">
+                                    <FontIcon Glyph="&#xE70F;" FontSize="16" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                </Button>
+                            </Grid>
+                            <Button x:Name="More" Grid.Column="2" Style="{StaticResource SubtleButtonStyle}" Width="38" Height="34" Padding="0">
+                                <FontIcon Glyph="&#xE712;" FontSize="18"/>
+                            </Button>
+                            <HyperlinkButton x:Name="Wizard" Grid.Column="2" Padding="6,4" Visibility="Collapsed">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE721;" FontSize="16"/>
+                                    <TextBlock x:Name="WizardLabel"/>
+                                </StackPanel>
+                            </HyperlinkButton>
+                        </Grid>
+                        <Grid x:Name="AddressFields" Margin="0,22,0,0" ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto">
+                            <TextBox x:Name="ProfileName" Margin="0,0,16,0" Width="204" Visibility="Collapsed"/>
+                            <TextBox x:Name="Endpoint" Grid.Column="1" IsSpellCheckEnabled="False"/>
+                        </Grid>
+                        <TextBlock x:Name="Help" Style="{StaticResource Hint}" Margin="0,6,0,0"/>
+                        <StackPanel x:Name="LookupActions" Visibility="Collapsed">
+                            <HyperlinkButton x:Name="Configure" HorizontalAlignment="Left" Padding="0,4"/>
+                            <HyperlinkButton x:Name="Retry" HorizontalAlignment="Left" Padding="0,4"/>
+                        </StackPanel>
+                        <TextBlock x:Name="AuthTitle" FontWeight="SemiBold" Margin="0,23,0,9"/>
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                            <ToggleButton x:Name="TokenMode" MinHeight="39" HorizontalAlignment="Stretch" Padding="8,6">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                    <FontIcon Glyph="&#xE8D7;" FontSize="17"/>
+                                    <TextBlock Grid.Column="1" x:Name="TokenLabel" TextWrapping="WrapWholeWords"/>
+                                </Grid>
+                            </ToggleButton>
+                            <ToggleButton x:Name="PasswordMode" Grid.Column="1" MinHeight="39" HorizontalAlignment="Stretch" Padding="8,6">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                    <FontIcon Glyph="&#xE77B;" FontSize="17"/>
+                                    <TextBlock Grid.Column="1" x:Name="PasswordLabel" TextWrapping="WrapWholeWords"/>
+                                </Grid>
+                            </ToggleButton>
+                        </Grid>
+                        <Grid x:Name="LoginFields" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" Margin="0,17,0,0">
+                            <TextBox x:Name="Login" Margin="0,0,8,0" IsSpellCheckEnabled="False"/>
+                            <PasswordBox x:Name="Password" Grid.Column="1" Margin="8,0,0,0"/>
+                        </Grid>
+                        <Grid x:Name="TokenFields" ColumnDefinitions="*,Auto" ColumnSpacing="12" Margin="0,17,0,0" RowDefinitions="Auto,Auto">
+                            <PasswordBox x:Name="Token"/>
+                            <Button x:Name="Paste" Grid.Column="1" VerticalAlignment="Bottom" Height="32" Padding="14,0">
+                                <StackPanel Orientation="Horizontal" Spacing="8">
+                                    <FontIcon Glyph="&#xE77F;" FontSize="15"/>
+                                    <TextBlock x:Name="PasteLabel"/>
+                                </StackPanel>
+                            </Button>
+                            <Grid Grid.Row="1" Grid.ColumnSpan="2" ColumnDefinitions="Auto,*" ColumnSpacing="7" Margin="0,7,0,0">
+                                <FontIcon Glyph="&#xE72E;" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                                <TextBlock Grid.Column="1" x:Name="TokenHint" Style="{StaticResource Hint}"/>
+                            </Grid>
+                        </Grid>
+                        <Border Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}" Margin="0,26,0,19"/>
+                        <TextBlock x:Name="NetworksTitle" Style="{StaticResource Section}"/>
+                        <StackPanel x:Name="Networks" Spacing="6"/>
+                    </StackPanel>
+                    <StackPanel x:Name="General" Visibility="Collapsed">
+                        <Grid ColumnDefinitions="44,*" Height="44" Margin="0,0,0,22">
+                            <FontIcon Glyph="&#xE713;" FontSize="34" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+                            <TextBlock Grid.Column="1" x:Name="ApplicationTitle" Margin="14,0,0,2" Style="{StaticResource HeadingStyle}"/>
+                        </Grid>
+                        <Grid Style="{StaticResource Card}" ColumnDefinitions="28,*,Auto">
+                            <FontIcon Glyph="&#xE7F8;" FontSize="21"/>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                                <TextBlock x:Name="AutoStartLabel" FontWeight="SemiBold" TextWrapping="WrapWholeWords"/>
+                                <TextBlock x:Name="AutoStartHint" Style="{StaticResource Hint}"/>
+                            </StackPanel>
+                            <ToggleSwitch Grid.Column="2" x:Name="AutoStart" OnContent="" OffContent="" Width="40" MinWidth="0"/>
+                        </Grid>
+                        <TextBlock x:Name="AutomaticTitle" Margin="0,26,0,10" Style="{StaticResource Section}"/>
+                        <Grid Style="{StaticResource Card}" ColumnDefinitions="28,*,Auto">
+                            <FontIcon Glyph="&#xE772;" FontSize="21"/>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                                <TextBlock x:Name="ShowDevicesLabel" FontWeight="SemiBold" TextWrapping="WrapWholeWords"/>
+                                <TextBlock x:Name="ShowDevicesHint" Style="{StaticResource Hint}"/>
+                            </StackPanel>
+                            <ToggleSwitch Grid.Column="2" x:Name="ShowDevices" OnContent="" OffContent="" Width="40" MinWidth="0"/>
+                        </Grid>
+                        <Border Height="6"/>
+                        <Grid Style="{StaticResource Card}" ColumnDefinitions="28,*,Auto">
+                            <FontIcon Glyph="&#xE701;" FontSize="21"/>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                                <TextBlock x:Name="AutoSelectLabel" FontWeight="SemiBold" TextWrapping="WrapWholeWords"/>
+                                <TextBlock x:Name="AutoSelectHint" Style="{StaticResource Hint}"/>
+                            </StackPanel>
+                            <ToggleSwitch Grid.Column="2" x:Name="AutoSelect" OnContent="" OffContent="" Width="40" MinWidth="0"/>
+                        </Grid>
+                        <TextBlock x:Name="AutoNote" Style="{StaticResource Hint}" Margin="4,13,0,0"/>
+                    </StackPanel>
+                    <StackPanel x:Name="Updates" Visibility="Collapsed">
+                        <Grid ColumnDefinitions="44,*" Height="44" Margin="0,0,0,22">
+                            <FontIcon Glyph="&#xE895;" FontSize="34" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+                            <TextBlock Grid.Column="1" x:Name="UpdatesTitle" Margin="14,0,0,2" Style="{StaticResource HeadingStyle}"/>
+                        </Grid>
+                        <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto" ColumnSpacing="12"
+                              Padding="0,6,0,20" BorderThickness="0,0,0,1" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}">
+                            <Grid x:Name="StatusRow" ColumnDefinitions="Auto,*" VerticalAlignment="Center">
+                                <FontIcon x:Name="UpToDate" Glyph="&#xE73E;" FontSize="23" Margin="0,0,12,0" Visibility="Collapsed"
+                                          Foreground="{ThemeResource SystemFillColorSuccessBrush}"/>
+                                <TextBlock Grid.Column="1" x:Name="UpdateStatus" TextWrapping="Wrap" FontSize="16"
+                                           FontWeight="SemiBold" Visibility="Collapsed"/>
+                            </Grid>
+                            <Button x:Name="CheckUpdates" Grid.Column="1" HorizontalAlignment="Right" Padding="14,6"/>
+                        </Grid>
+                        <TextBlock x:Name="UpdateTitle" Style="{StaticResource Section}" Margin="0,26,0,10"/>
+                        <Grid Style="{StaticResource Card}" ColumnDefinitions="28,*,Auto">
+                            <FontIcon Glyph="&#xE72C;" FontSize="21"/>
+                            <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                                <TextBlock x:Name="AutoCheckLabel" FontWeight="SemiBold" TextWrapping="WrapWholeWords"/>
+                                <TextBlock x:Name="AutoCheckHint" Style="{StaticResource Hint}"/>
+                            </StackPanel>
+                            <ToggleSwitch Grid.Column="2" x:Name="AutoCheck" OnContent="" OffContent="" Width="40" MinWidth="0"/>
+                        </Grid>
+                        <Border Height="6"/>
+                        <Grid Style="{StaticResource Card}" ColumnDefinitions="28,*,Auto" RowDefinitions="Auto,Auto">
+                            <FontIcon Glyph="&#xE8FD;" FontSize="21"/>
+                            <StackPanel x:Name="ChannelText" Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                                <TextBlock x:Name="ChannelLabel" FontWeight="SemiBold" TextWrapping="WrapWholeWords"/>
+                                <TextBlock x:Name="ChannelHint" Style="{StaticResource Hint}"/>
+                            </StackPanel>
+                            <ComboBox x:Name="Channel" Grid.Column="2" Width="200" HorizontalAlignment="Stretch"/>
+                        </Grid>
+                    </StackPanel>
+                </Grid>
+            </ScrollViewer>
+            <InfoBar x:Name="Notice" Grid.Row="2" Margin="12,4,12,4" IsOpen="False"/>
+            <Grid x:Name="Footer" Grid.Row="3" BorderThickness="0,1,0,0" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}"
+                  MinHeight="70" Padding="32,8" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+                <Button Grid.Column="1" MinWidth="110" MinHeight="34" x:Name="Cancel"/>
+                <Button Grid.Column="2" MinWidth="110" MinHeight="34" x:Name="Save" Style="{StaticResource AccentButtonStyle}"/>
+            </Grid>
+        </Grid>
+    </SplitView>
+</Grid>

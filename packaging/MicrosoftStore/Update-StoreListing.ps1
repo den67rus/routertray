@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param()
+param([switch] $ScreenshotsOnly)
 
 $ErrorActionPreference = 'Stop'
 $repositoryRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
@@ -7,6 +7,10 @@ $listingPath = Join-Path $repositoryRoot 'docs\store-assets\partner-center-uploa
 $rows = @(Import-Csv -LiteralPath $listingPath)
 $columns = @($rows[0].PSObject.Properties.Name | Where-Object { $_ -ne 'en' })
 $languages = @($columns | Select-Object -Skip 4)
+$campaign = & (Join-Path $repositoryRoot 'tools/StoreScreenshotStudio/Get-StoreCampaign.ps1')
+if (@(Compare-Object $languages @($campaign.Keys)).Count) {
+    throw 'The screenshot languages must match the Store listing.'
+}
 $releaseNotes = @{
     'en-us' = 'First Microsoft Store release. Includes guided router setup, multiple profiles, automatic network matching, password or token sign-in, and updates through Microsoft Store.'
     da = 'Første udgave i Microsoft Store. Med guidet routeropsætning, flere profiler, automatisk netværksvalg, login med adgangskode eller token og opdateringer via Microsoft Store.'
@@ -34,6 +38,17 @@ $routerTerms = @{
 
 foreach ($row in $rows) {
     foreach ($language in $languages) {
+        $entry = $campaign[$language]
+        if ($row.Field -match '^DesktopScreenshot(Caption)?([1-6])$') {
+            $index = [int] $Matches[2] - 1
+            $row.$language = if ($Matches[1]) {
+                $entry.Slides[$index].Caption.Replace("`n", " ")
+            } else {
+                "partner-center-upload/screenshots/$($entry.Locale)/$($entry.Slides[$index].File)"
+            }
+            continue
+        }
+        if ($ScreenshotsOnly) { continue }
         $textLanguage = if ($language -eq 'en-us') { 'en-us' } else { ($language -split '-')[0] }
         $row.$language = $row.$language.Replace('\n', "`n").Trim()
         switch ($row.Field) {
@@ -51,17 +66,19 @@ foreach ($row in $rows) {
     }
 }
 
-$description = $rows | Where-Object Field -eq 'Description'
-$description.'ru-ru' = $description.'ru-ru'.Replace('сценарий например,', 'сценарий — например,').Replace(
-    'семейный профиль без постоянного', 'семейный профиль — без постоянного').Replace(
-    'один раз и нужный', 'один раз — и нужный')
+if (-not $ScreenshotsOnly) {
+    $description = $rows | Where-Object Field -eq 'Description'
+    $description.'ru-ru' = $description.'ru-ru'.Replace('сценарий например,', 'сценарий — например,').Replace(
+        'семейный профиль без постоянного', 'семейный профиль — без постоянного').Replace(
+        'один раз и нужный', 'один раз — и нужный')
+}
 
 $rows | Select-Object -Property $columns |
-    Export-Csv -LiteralPath $listingPath -NoTypeInformation -Encoding utf8BOM
+    Export-Csv -LiteralPath $listingPath -Encoding utf8BOM
 
 # Keep the text-only alternative without creating image-path cells.
 $textRows = $rows | Where-Object { $_.'Type (Тип)' -eq 'Текст' }
 $textRows | Select-Object -Property $columns |
     Export-Csv -LiteralPath (Join-Path $repositoryRoot 'docs\store-assets\listingData-no-image.csv') `
-        -NoTypeInformation -Encoding utf8BOM
+        -Encoding utf8BOM
 Write-Host "Prepared $($languages.Count) Store listing languages with UTF-8 and real line breaks."

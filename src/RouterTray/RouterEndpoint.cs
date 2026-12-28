@@ -5,6 +5,44 @@ namespace RouterTray;
 
 internal static class RouterEndpoint
 {
+    internal static bool IsRouterUrl(Uri endpoint) =>
+        endpoint is { IsAbsoluteUri: true, Scheme: "http" or "https", Port: > 0 } &&
+        !string.IsNullOrWhiteSpace(endpoint.Host) &&
+        !endpoint.GetLeftPart(UriPartial.Authority).Contains('@') &&
+        endpoint.OriginalString.IndexOfAny(['?', '#']) < 0;
+
+    public static bool SupportsAccessToken(Uri? endpoint) =>
+        endpoint is not null && IsRouterUrl(endpoint) && endpoint.Scheme == Uri.UriSchemeHttps;
+
+    // These are web interface routes, relative to the configured router base (including any proxy prefix).
+    public static Uri? GetAccountPage(Uri? endpoint, RouterAuthMode mode)
+    {
+        if (endpoint is null || !IsRouterUrl(endpoint))
+        {
+            return null;
+        }
+
+        return mode switch
+        {
+            RouterAuthMode.AccessToken when endpoint.Scheme == Uri.UriSchemeHttps => new Uri(endpoint, "administrator/tokens"),
+            RouterAuthMode.Password => new Uri(endpoint, "administrator/users/user"),
+            _ => null
+        };
+    }
+
+    public static bool IsValidForAuthMode(string? configuredUrl, RouterAuthMode authMode)
+    {
+        try
+        {
+            var endpoint = GetConfiguredUri(configuredUrl);
+            return authMode == RouterAuthMode.Password || SupportsAccessToken(endpoint);
+        }
+        catch (InvalidOperationException)
+        {
+            return false;
+        }
+    }
+
     public static string NormalizeConfiguredUrl(string? value)
     {
         if (string.IsNullOrWhiteSpace(value))
@@ -13,15 +51,7 @@ internal static class RouterEndpoint
         }
 
         var candidate = value.Trim();
-        if (!Uri.TryCreate(candidate, UriKind.Absolute, out var uri) ||
-            (uri.Scheme != Uri.UriSchemeHttp && uri.Scheme != Uri.UriSchemeHttps) ||
-            string.IsNullOrWhiteSpace(uri.Host) ||
-            !string.IsNullOrEmpty(uri.UserInfo) ||
-            uri.GetLeftPart(UriPartial.Authority).Contains('@') ||
-            !string.IsNullOrEmpty(uri.Query) ||
-            !string.IsNullOrEmpty(uri.Fragment) ||
-            candidate.Contains('?') ||
-            candidate.Contains('#'))
+        if (!Uri.TryCreate(candidate, UriKind.Absolute, out var uri) || !IsRouterUrl(uri))
         {
             throw new InvalidOperationException(
                 "RouterUrl must be an absolute HTTP or HTTPS URL without credentials, query, or fragment.");

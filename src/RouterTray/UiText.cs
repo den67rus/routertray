@@ -7,12 +7,33 @@ internal static class UiText
 {
     private static readonly ResourceManager ResourceManager =
         new("RouterTray.Resources.Strings", typeof(UiText).Assembly);
-    private const string PolicySetMessageFormatKey = "PolicySetMessageFormat";
 
     public static string AppName => Get(nameof(AppName));
     public static string AppConfigLoadFailedMessage => Get(nameof(AppConfigLoadFailedMessage));
     public static string AppConfigRecoveredMessage => Get(nameof(AppConfigRecoveredMessage));
 
+    public static string TrayInterface => Get(nameof(TrayInterface));
+    public static string TrayPolicy => Get(nameof(TrayPolicy));
+    public static string TrayPcPolicy => Get(nameof(TrayPcPolicy));
+    public static string TrayDevices => Get(nameof(TrayDevices));
+    public static string TrayPin => Get(nameof(TrayPin));
+    public static string TrayAllDevices => Get(nameof(TrayAllDevices));
+    public static string TrayUnpin => Get(nameof(TrayUnpin));
+    public static string TrayPinHintTitle => Get(nameof(TrayPinHintTitle));
+    public static string TrayPinHintText => Get(nameof(TrayPinHintText));
+    public static string TraySearchDevices => Get(nameof(TraySearchDevices));
+    public static string TrayDevicesEmpty => Get(nameof(TrayDevicesEmpty));
+    public static string TrayDevicesFailed => Get(nameof(TrayDevicesFailed));
+    public static string TrayDeviceMissing => Get(nameof(TrayDeviceMissing));
+    public static string TrayDeviceBlocked => Get(nameof(TrayDeviceBlocked));
+    public static string TrayRetry => Get(nameof(TrayRetry));
+    public static string TrayBack => Get(nameof(TrayBack));
+    public static string TrayPolicyUnknown => Get(nameof(TrayPolicyUnknown));
+    public static string TrayDevicePolicyFailed => Get(nameof(TrayDevicePolicyFailed));
+    public static string TrayPinFailed => Get(nameof(TrayPinFailed));
+    public static string TrayNoMatches => Get(nameof(TrayNoMatches));
+    public static string TrayRefresh => Get(nameof(TrayRefresh));
+    public static string TrayApplying => Get(nameof(TrayApplying));
     public static string MenuInterfaces => Get(nameof(MenuInterfaces));
     public static string MenuProfiles => Get(nameof(MenuProfiles));
     public static string MenuPolicies => Get(nameof(MenuPolicies));
@@ -27,6 +48,7 @@ internal static class UiText
     public static string InterfacesLoadFailedMessage => Get(nameof(InterfacesLoadFailedMessage));
 
     public static string ProfilesAutomatic => Get(nameof(ProfilesAutomatic));
+    public static string ProfilesManual => Get(nameof(ProfilesManual));
     public static string ProfilesNoneActive => Get(nameof(ProfilesNoneActive));
 
     public static string PoliciesNone => Get(nameof(PoliciesNone));
@@ -36,6 +58,30 @@ internal static class UiText
     public static string PolicyTitle => Get(nameof(PolicyTitle));
 
     public static string SettingsTitle => Get(nameof(SettingsTitle));
+    public static string SettingsProfiles => Get(nameof(SettingsProfiles));
+    public static string SettingsWizard => Get(nameof(SettingsWizard));
+    public static string SettingsWizardHint => Get(nameof(SettingsWizardHint));
+    public static string SettingsQuickAdd => Get(nameof(SettingsQuickAdd));
+    public static string SettingsQuickAddHint => Get(nameof(SettingsQuickAddHint));
+    public static string SettingsOpenWizard => Get(nameof(SettingsOpenWizard));
+    public static string SettingsNewProfile => Get(nameof(SettingsNewProfile));
+    public static string SettingsDraft => Get(nameof(SettingsDraft));
+    public static string SettingsAdd => Get(nameof(SettingsAdd));
+    public static string SettingsNoBinding => Get(nameof(SettingsNoBinding));
+    public static string SettingsNetworks => Get(nameof(SettingsNetworks));
+    public static string SettingsCurrent => Get(nameof(SettingsCurrent));
+    public static string SettingsDetach => Get(nameof(SettingsDetach));
+    public static string SettingsRename => Get(nameof(SettingsRename));
+    public static string SettingsMore => Get(nameof(SettingsMore));
+    public static string SettingsAutoStartHint => Get(nameof(SettingsAutoStartHint));
+    public static string SettingsShowDevicesInTray => Get(nameof(SettingsShowDevicesInTray));
+    public static string SettingsShowDevicesInTrayHint => Get(nameof(SettingsShowDevicesInTrayHint));
+    public static string SettingsAutoProfile => Get(nameof(SettingsAutoProfile));
+    public static string SettingsAutoProfileHint => Get(nameof(SettingsAutoProfileHint));
+    public static string SettingsUpdateOptions => Get(nameof(SettingsUpdateOptions));
+    public static string SettingsChannelHint => Get(nameof(SettingsChannelHint));
+    public static string SettingsDiscardDraft => Get(nameof(SettingsDiscardDraft));
+    public static string SettingsProfileAdded => Get(nameof(SettingsProfileAdded));
     public static string SettingsProfilesTab => Get(nameof(SettingsProfilesTab));
     public static string SettingsApplicationTab => Get(nameof(SettingsApplicationTab));
     public static string SettingsUpdatesTab => Get(nameof(SettingsUpdatesTab));
@@ -56,6 +102,15 @@ internal static class UiText
     public static string SettingsCannotRemoveLastProfileMessage => Get(nameof(SettingsCannotRemoveLastProfileMessage));
     public static string SettingsRouterUrl => Get(nameof(SettingsRouterUrl));
     public static string SettingsRouterUrlHint => Get(nameof(SettingsRouterUrlHint));
+    public static string TokenHttpsRequiredMessage => Get(nameof(TokenHttpsRequiredMessage));
+    public static string TokenHttpsSearching => Get(nameof(TokenHttpsSearching));
+    public static string TokenHttpsFound(string address) => Format("TokenHttpsFoundFormat", address);
+    public static string TokenHttpsNotFound(string? service) => service is null
+        ? Get("TokenHttpsNotFoundMessage")
+        : Format("TokenHttpsNotFoundFormat", service);
+    public static string TokenHttpsCheckFailedMessage => Get(nameof(TokenHttpsCheckFailedMessage));
+    public static string TokenHttpsConfigure => Get(nameof(TokenHttpsConfigure));
+    public static string TokenHttpsRetry => Get(nameof(TokenHttpsRetry));
     public static string SettingsRouterUrlValidationMessage => Get(nameof(SettingsRouterUrlValidationMessage));
     public static string SettingsAuthMode => Get(nameof(SettingsAuthMode));
     public static string SettingsAuthModePassword => Get(nameof(SettingsAuthModePassword));
@@ -78,12 +133,10 @@ internal static class UiText
     public static string SettingsUpdateReady => Get(nameof(SettingsUpdateReady));
     public static string SettingsUpdateCheckUnavailable => Get(nameof(SettingsUpdateCheckUnavailable));
     public static string SettingsUpdateCheckFailed => Get(nameof(SettingsUpdateCheckFailed));
-    public static string SettingsShowPolicyNotifications => Get(nameof(SettingsShowPolicyNotifications));
     public static string SettingsSave => Get(nameof(SettingsSave));
     public static string SettingsCancel => Get(nameof(SettingsCancel));
     public static string SettingsValidationMessage => Get(nameof(SettingsValidationMessage));
     public static string SettingsAccessTokenValidationMessage => Get(nameof(SettingsAccessTokenValidationMessage));
-    public static string SettingsSavedMessage => Get(nameof(SettingsSavedMessage));
     public static string SettingsSaveFailedMessage => Get(nameof(SettingsSaveFailedMessage));
 
     public static string SetupTitle => Get(nameof(SetupTitle));
@@ -92,55 +145,93 @@ internal static class UiText
     public static string SetupAddProfileSidebarCaption => Get(nameof(SetupAddProfileSidebarCaption));
     public static string SetupStepWelcome => Get(nameof(SetupStepWelcome));
     public static string SetupStepRouter => Get(nameof(SetupStepRouter));
-    public static string SetupStepAuthentication => Get(nameof(SetupStepAuthentication));
-    public static string SetupStepDevice => Get(nameof(SetupStepDevice));
     public static string SetupStepFinish => Get(nameof(SetupStepFinish));
     public static string SetupWelcomeTitle => Get(nameof(SetupWelcomeTitle));
     public static string SetupWelcomeSubtitle => Get(nameof(SetupWelcomeSubtitle));
     public static string SetupAddProfileWelcomeTitle => Get(nameof(SetupAddProfileWelcomeTitle));
     public static string SetupAddProfileWelcomeSubtitle => Get(nameof(SetupAddProfileWelcomeSubtitle));
-    public static string SetupWelcomeBeforeTitle => Get(nameof(SetupWelcomeBeforeTitle));
-    public static string SetupWelcomeRouterTitle => Get(nameof(SetupWelcomeRouterTitle));
-    public static string SetupWelcomeRouterDescription => Get(nameof(SetupWelcomeRouterDescription));
-    public static string SetupWelcomePoliciesTitle => Get(nameof(SetupWelcomePoliciesTitle));
-    public static string SetupWelcomePoliciesDescription => Get(nameof(SetupWelcomePoliciesDescription));
-    public static string SetupWelcomeCredentialsTitle => Get(nameof(SetupWelcomeCredentialsTitle));
-    public static string SetupWelcomeCredentialsDescription => Get(nameof(SetupWelcomeCredentialsDescription));
-    public static string SetupWelcomeSecurityNote => Get(nameof(SetupWelcomeSecurityNote));
+    public static string SetupWelcomeDetecting => Get(nameof(SetupWelcomeDetecting));
+    public static string SetupWelcomeConnection => Get(nameof(SetupWelcomeConnection));
+    public static string SetupWelcomeWifi => Get(nameof(SetupWelcomeWifi));
+    public static string SetupWelcomeSearching => Get(nameof(SetupWelcomeSearching));
+    public static string SetupWelcomeBrands => Get(nameof(SetupWelcomeBrands));
+    public static string SetupWelcomeMissing => Get(nameof(SetupWelcomeMissing));
+    public static string SetupWelcomeTrayTitle => Get(nameof(SetupWelcomeTrayTitle));
+    public static string SetupWelcomeTrayInstruction => Get(nameof(SetupWelcomeTrayInstruction));
+    public static string SetupWelcomeWizardHint => Get(nameof(SetupWelcomeWizardHint));
+    public static string SetupWelcomePreview => Get(nameof(SetupWelcomePreview));
+    public static string SetupWelcomePreviewDescription => Get(nameof(SetupWelcomePreviewDescription));
+    public static string SetupWelcomeDirect => Get(nameof(SetupWelcomeDirect));
+    public static string SetupWelcomeWork => Get(nameof(SetupWelcomeWork));
+    public static string SetupWelcomeFamily => Get(nameof(SetupWelcomeFamily));
     public static string SetupRouterTitle => Get(nameof(SetupRouterTitle));
     public static string SetupRouterSubtitle => Get(nameof(SetupRouterSubtitle));
     public static string SetupDefaultProfileName => Get(nameof(SetupDefaultProfileName));
+    public static string SetupFindAutomatically => Get(nameof(SetupFindAutomatically));
+    public static string SetupEditRouter => Get(nameof(SetupEditRouter));
+    public static string SetupAddressDone => Get(nameof(SetupAddressDone));
+    public static string SetupRouterAddressChanged => Get(nameof(SetupRouterAddressChanged));
     public static string SetupAutomaticAddress => Get(nameof(SetupAutomaticAddress));
-    public static string SetupAutomaticAddressDescription => Get(nameof(SetupAutomaticAddressDescription));
+    public static string SetupLocalAddress => Get(nameof(SetupLocalAddress));
+    public static string SetupTokenAddress => Get(nameof(SetupTokenAddress));
+    public static string SetupRouterFound => Get(nameof(SetupRouterFound));
+    public static string SetupGatewayFound => Get(nameof(SetupGatewayFound));
+    public static string SetupGatewayHint => Get(nameof(SetupGatewayHint));
+    public static string SetupTokenAddressHint => Get(nameof(SetupTokenAddressHint));
+    public static string SetupPasswordWithoutHttps => Get(nameof(SetupPasswordWithoutHttps));
     public static string SetupDetectingNetwork => Get(nameof(SetupDetectingNetwork));
     public static string SetupRouterNotDetected => Get(nameof(SetupRouterNotDetected));
     public static string SetupManualAddress => Get(nameof(SetupManualAddress));
     public static string SetupManualAddressDescription => Get(nameof(SetupManualAddressDescription));
     public static string SetupBindCurrentNetwork => Get(nameof(SetupBindCurrentNetwork));
     public static string SetupNetworkUnavailable => Get(nameof(SetupNetworkUnavailable));
-    public static string SetupAuthenticationTitle => Get(nameof(SetupAuthenticationTitle));
-    public static string SetupAuthenticationSubtitle => Get(nameof(SetupAuthenticationSubtitle));
     public static string SetupCredentialsInstruction => Get(nameof(SetupCredentialsInstruction));
     public static string SetupPasswordMethodDescription => Get(nameof(SetupPasswordMethodDescription));
     public static string SetupTokenMethodDescription => Get(nameof(SetupTokenMethodDescription));
     public static string SetupOpenRouter => Get(nameof(SetupOpenRouter));
+    public static string SetupTokenChoiceHint => Get(nameof(SetupTokenChoiceHint));
+    public static string SetupWebPasswordHint => Get(nameof(SetupWebPasswordHint));
+    public static string SetupCredentialsTitle => Get(nameof(SetupCredentialsTitle));
+    public static string SetupPasswordStored => Get(nameof(SetupPasswordStored));
+    public static string SetupTokenStored => Get(nameof(SetupTokenStored));
+    public static string SetupPaste => Get(nameof(SetupPaste));
+    public static string SetupTokenLabel => Get(nameof(SetupTokenLabel));
+    public static string SetupCreateToken => Get(nameof(SetupCreateToken));
+    public static string SetupCreateUser => Get(nameof(SetupCreateUser));
+    public static string SetupHttpsFound => Get(nameof(SetupHttpsFound));
+    public static string SetupHttpsConfirm => Get(nameof(SetupHttpsConfirm));
+    public static string SetupHttpsMissing => Get(nameof(SetupHttpsMissing));
+    public static string SetupHttpsRegister => Get(nameof(SetupHttpsRegister));
+    public static string SetupHttpsRetryHint => Get(nameof(SetupHttpsRetryHint));
+    public static string SetupTokenPending => Get(nameof(SetupTokenPending));
+    public static string SetupHttpsManualHint => Get(nameof(SetupHttpsManualHint));
     public static string SetupDeviceTitle => Get(nameof(SetupDeviceTitle));
     public static string SetupDeviceSubtitle => Get(nameof(SetupDeviceSubtitle));
     public static string SetupDeviceCurrentTitle => Get(nameof(SetupDeviceCurrentTitle));
+    public static string SetupDeviceNetwork => Get(nameof(SetupDeviceNetwork));
+    public static string SetupDeviceConnection => Get(nameof(SetupDeviceConnection));
     public static string SetupDeviceAdapter => Get(nameof(SetupDeviceAdapter));
     public static string SetupDeviceMacAddress => Get(nameof(SetupDeviceMacAddress));
+    public static string SetupDeviceMacHelpTitle => Get(nameof(SetupDeviceMacHelpTitle));
     public static string SetupDeviceUnavailable => Get(nameof(SetupDeviceUnavailable));
+    public static string SetupTemporaryMacTitle => Get(nameof(SetupTemporaryMacTitle));
     public static string SetupTemporaryMacWarning => Get(nameof(SetupTemporaryMacWarning));
+    public static string SetupTemporaryMacWifi => Get(nameof(SetupTemporaryMacWifi));
+    public static string SetupTemporaryMacReconnect => Get(nameof(SetupTemporaryMacReconnect));
+    public static string SetupTemporaryMacWired => Get(nameof(SetupTemporaryMacWired));
     public static string SetupTemporaryMacAcknowledge => Get(nameof(SetupTemporaryMacAcknowledge));
     public static string SetupOpenWifiSettings => Get(nameof(SetupOpenWifiSettings));
     public static string SetupDeviceRegistrationTitle => Get(nameof(SetupDeviceRegistrationTitle));
     public static string SetupDeviceRegistrationDescription => Get(nameof(SetupDeviceRegistrationDescription));
     public static string SetupDeviceName => Get(nameof(SetupDeviceName));
+    public static string SetupDeviceNameHint => Get(nameof(SetupDeviceNameHint));
     public static string SetupDeviceNotChecked => Get(nameof(SetupDeviceNotChecked));
     public static string SetupCheckingDevice => Get(nameof(SetupCheckingDevice));
     public static string SetupDeviceRegisteredNoName => Get(nameof(SetupDeviceRegisteredNoName));
+    public static string SetupDeviceRegisteredStatus => Get(nameof(SetupDeviceRegisteredStatus));
     public static string SetupDeviceNotRegistered => Get(nameof(SetupDeviceNotRegistered));
     public static string SetupRegisterDevice => Get(nameof(SetupRegisterDevice));
+    public static string SetupRegisteringDeviceShort => Get(nameof(SetupRegisteringDeviceShort));
     public static string SetupRegisteringDevice => Get(nameof(SetupRegisteringDevice));
     public static string SetupRecheckDevice => Get(nameof(SetupRecheckDevice));
     public static string SetupDeviceRegistrationRequired => Get(nameof(SetupDeviceRegistrationRequired));
@@ -148,26 +239,35 @@ internal static class UiText
     public static string SetupDeviceNameRequired => Get(nameof(SetupDeviceNameRequired));
     public static string SetupDeviceNoMac => Get(nameof(SetupDeviceNoMac));
     public static string SetupDeviceRegistrationFailed => Get(nameof(SetupDeviceRegistrationFailed));
-    public static string SetupFinishTitle => Get(nameof(SetupFinishTitle));
-    public static string SetupFinishSubtitle => Get(nameof(SetupFinishSubtitle));
-    public static string SetupSummaryRouter => Get(nameof(SetupSummaryRouter));
+    public static string SetupReviewTitle => Get(nameof(SetupReviewTitle));
+    public static string SetupReviewDeviceTitle => Get(nameof(SetupReviewDeviceTitle));
+    public static string SetupReviewPoliciesTitle => Get(nameof(SetupReviewPoliciesTitle));
+    public static string SetupReviewPoliciesPending => Get(nameof(SetupReviewPoliciesPending));
+    public static string SetupReviewProfile => Get(nameof(SetupReviewProfile));
+    public static string SetupReviewProfileDetails => Get(nameof(SetupReviewProfileDetails));
+    public static string SetupReviewResults => Get(nameof(SetupReviewResults));
+    public static string SetupReviewAddress => Get(nameof(SetupReviewAddress));
+    public static string SetupReviewLogin => Get(nameof(SetupReviewLogin));
+    public static string SetupReviewAutoSelect => Get(nameof(SetupReviewAutoSelect));
+    public static string SetupReviewConnected => Get(nameof(SetupReviewConnected));
+    public static string SetupReviewHint => Get(nameof(SetupReviewHint));
+    public static string SetupReviewNoPolicies => Get(nameof(SetupReviewNoPolicies));
+    public static string SetupReviewCreatePolicies => Get(nameof(SetupReviewCreatePolicies));
+    public static string SetupReviewTimeout => Get(nameof(SetupReviewTimeout));
+    public static string SetupReviewError => Get(nameof(SetupReviewError));
+    public static string SetupReviewLater => Get(nameof(SetupReviewLater));
     public static string SetupSummaryAuthentication => Get(nameof(SetupSummaryAuthentication));
-    public static string SetupSummaryNetwork => Get(nameof(SetupSummaryNetwork));
     public static string SetupSummaryDevice => Get(nameof(SetupSummaryDevice));
     public static string SetupAutomaticAddressUnavailable => Get(nameof(SetupAutomaticAddressUnavailable));
     public static string SetupNetworkNotBound => Get(nameof(SetupNetworkNotBound));
-    public static string SetupConnectionCheckTitle => Get(nameof(SetupConnectionCheckTitle));
     public static string SetupConnectionCheckDescription => Get(nameof(SetupConnectionCheckDescription));
-    public static string SetupConnectionNotChecked => Get(nameof(SetupConnectionNotChecked));
-    public static string SetupTestConnection => Get(nameof(SetupTestConnection));
     public static string SetupTestingConnection => Get(nameof(SetupTestingConnection));
-    public static string SetupConnectionSuccessNoPolicies => Get(nameof(SetupConnectionSuccessNoPolicies));
     public static string SetupConnectionNoEndpoint => Get(nameof(SetupConnectionNoEndpoint));
-    public static string SetupConnectionAuthFailed => Get(nameof(SetupConnectionAuthFailed));
+    public static string SetupConnectionAuthFailed(KeeneticAuthException error) =>
+        error.RequiresHttps ? TokenHttpsRequiredMessage : Get(nameof(SetupConnectionAuthFailed));
     public static string SetupConnectionUnreachable => Get(nameof(SetupConnectionUnreachable));
     public static string SetupConnectionTimeout => Get(nameof(SetupConnectionTimeout));
     public static string SetupConnectionApiFailed => Get(nameof(SetupConnectionApiFailed));
-    public static string SetupConnectionDeviceNotRegistered => Get(nameof(SetupConnectionDeviceNotRegistered));
     public static string SetupTrayHint => Get(nameof(SetupTrayHint));
     public static string SetupBack => Get(nameof(SetupBack));
     public static string SetupNext => Get(nameof(SetupNext));
@@ -189,7 +289,8 @@ internal static class UiText
     public static string AboutCopyright => Get(nameof(AboutCopyright));
     public static string AboutPrivacyPolicy => Get(nameof(AboutPrivacyPolicy));
 
-    public static string AuthFailedMessage => Get(nameof(AuthFailedMessage));
+    public static string AuthFailedMessage(KeeneticAuthException error) =>
+        error.RequiresHttps ? TokenHttpsRequiredMessage : Get(nameof(AuthFailedMessage));
     public static string RequestTimeoutMessage => Get(nameof(RequestTimeoutMessage));
     public static string RouterUnreachableMessage => Get(nameof(RouterUnreachableMessage));
     public static string RouterEndpointUnavailableMessage => Get(nameof(RouterEndpointUnavailableMessage));
@@ -200,14 +301,6 @@ internal static class UiText
     public static string AutoStartEnabledMessage => Get(nameof(AutoStartEnabledMessage));
     public static string AutoStartDisabledMessage => Get(nameof(AutoStartDisabledMessage));
     public static string AutoStartFailedMessage => Get(nameof(AutoStartFailedMessage));
-
-    public static string PolicySetMessage(string policyName)
-    {
-        return string.Format(
-            CultureInfo.CurrentUICulture,
-            Get(PolicySetMessageFormatKey),
-            policyName);
-    }
 
     public static string AboutVersion(string version)
     {
@@ -220,11 +313,14 @@ internal static class UiText
     public static string ProfilesActive(string profileName) =>
         Format("ProfilesActiveFormat", profileName);
 
-    public static string ProfileChangedMessage(string profileName) =>
-        Format("ProfileChangedMessageFormat", profileName);
-
     public static string SettingsCurrentNetwork(string networkName) =>
         Format("SettingsCurrentNetworkFormat", networkName);
+
+    public static string SettingsBind(string network) =>
+        Format("SettingsBindFormat", network);
+
+    public static string SettingsBoundTo(string name) =>
+        Format("SettingsBoundToFormat", name);
 
     public static string SettingsNewProfileName(int number) =>
         Format("SettingsNewProfileNameFormat", number);
@@ -238,20 +334,34 @@ internal static class UiText
     public static string SettingsMoveNetworkConfirmation(string profileName) =>
         Format("SettingsMoveNetworkConfirmationFormat", profileName);
 
-    public static string SetupRouterDetected(string address) =>
-        Format("SetupRouterDetectedFormat", address);
-
-    public static string SetupCurrentNetwork(string networkName) =>
-        Format("SetupCurrentNetworkFormat", networkName);
+    public static string SetupRouterDetected(string model) =>
+        Format("SetupRouterDetectedFormat", model);
 
     public static string SetupProgress(int currentStep, int stepCount) =>
         Format("SetupProgressFormat", currentStep, stepCount);
 
-    public static string SetupAutomaticAddressSummary(string address) =>
-        Format("SetupAutomaticAddressSummaryFormat", address);
+    public static string SetupReviewNetwork(string name) =>
+        Format("SetupReviewNetworkFormat", name);
 
-    public static string SetupConnectionSuccess(int policyCount) =>
-        Format("SetupConnectionSuccessFormat", policyCount);
+    public static string SetupReviewCheckNetwork(string name) =>
+        Format("SetupReviewCheckNetworkFormat", name);
+
+    public static string SetupReviewPolicies(int count)
+    {
+        var key = "SetupReviewPoliciesFormat";
+        if (CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ru" &&
+            count % 100 is not (>= 11 and <= 14))
+        {
+            key = (count % 10) switch
+            {
+                1 => "SetupReviewPoliciesOneFormat",
+                2 or 3 or 4 => "SetupReviewPoliciesFewFormat",
+                _ => key
+            };
+        }
+
+        return Format(key, count);
+    }
 
     public static string SetupDeviceRegistered(string deviceName) =>
         Format("SetupDeviceRegisteredFormat", deviceName);

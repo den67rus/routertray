@@ -1,0 +1,58 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"
+      RowDefinitions="*,Auto" TabFocusNavigation="Cycle">
+    <Grid.Resources>
+        <Style x:Key="Link" TargetType="HyperlinkButton" BasedOn="{StaticResource DefaultHyperlinkButtonStyle}">
+            <Setter Property="Padding" Value="0,4"/>
+            <Setter Property="MinHeight" Value="31"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+        </Style>
+        <Style x:Key="Device" TargetType="Button">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Height" Value="56"/>
+            <Setter Property="Width" Value="64"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="Transparent"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Grid.Resources>
+    <ScrollViewer x:Name="Scroll" HorizontalScrollMode="Disabled" VerticalScrollBarVisibility="Auto"
+                  Background="{ThemeResource LayerFillColorDefaultBrush}">
+        <StackPanel>
+            <Grid x:Name="Header" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto"
+                  Padding="28,0,12,0">
+                <StackPanel VerticalAlignment="Center" Spacing="5" Margin="0,0,0,4">
+                    <TextBlock x:Name="Title" FontSize="32" FontWeight="Bold" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="Version" FontSize="15" TextWrapping="Wrap"
+                               Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                </StackPanel>
+                <Viewbox x:Name="Network" Grid.Column="1" MaxWidth="312" MaxHeight="106">
+                    <Grid Width="312" Height="106">
+                        <Image x:Name="Diagram" Stretch="Fill" IsHitTestVisible="False"/>
+                        <Button x:Name="Laptop" Style="{StaticResource Device}" HorizontalAlignment="Left" Margin="16,0,0,0"/>
+                        <Border x:Name="Wifi" Background="Transparent" Width="48" Height="46"/>
+                        <Button x:Name="Router" Style="{StaticResource Device}" HorizontalAlignment="Right" Margin="0,0,12,0"/>
+                    </Grid>
+                </Viewbox>
+            </Grid>
+            <StackPanel Margin="28,0,24,6">
+                <TextBlock x:Name="Description" TextWrapping="Wrap" Margin="0,0,0,10"/>
+                <HyperlinkButton x:Name="Project" Style="{StaticResource Link}"/>
+                <HyperlinkButton x:Name="License" Style="{StaticResource Link}"/>
+                <HyperlinkButton x:Name="Privacy" Style="{StaticResource Link}"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+    <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="12" Padding="24,10,26,10" MinHeight="60"
+          BorderThickness="0,1,0,0" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}">
+        <TextBlock x:Name="Copyright" VerticalAlignment="Center" TextWrapping="Wrap" FontSize="13"
+                   Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+        <Button x:Name="Close" Grid.Column="1" MinWidth="110" MinHeight="34" Style="{StaticResource AccentButtonStyle}"/>
+    </Grid>
+</Grid>

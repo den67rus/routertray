@@ -43,21 +43,58 @@ internal sealed class PolicyMenuSnapshot
     {
         ArgumentNullException.ThrowIfNull(policies);
 
-        var entries = policies.Select(policy =>
-        {
-            var displayName = string.IsNullOrWhiteSpace(policy.Name)
-                ? policy.Id
-                : policy.Name;
-            return new PolicyMenuEntry(
-                policy.Id,
-                displayName,
-                IsCurrentPolicy(currentPolicy, policy.Id, policy.Name));
-        });
-
-        return new PolicyMenuSnapshot(
+        var snapshot = new PolicyMenuSnapshot(
             PolicyMenuLoadState.Loaded,
             TrayForm.IsDefaultPolicy(currentPolicy),
-            entries);
+            CreateEntries(policies));
+        return snapshot.FindPolicy(currentPolicy) is { } selected
+            ? snapshot.WithPolicySelected(selected.Id)
+            : snapshot;
+    }
+
+    private static IEnumerable<PolicyMenuEntry> CreateEntries(IEnumerable<PolicyInfo> policies)
+    {
+        var labels = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { UiText.PolicyDefaultDisplay };
+        var duplicates = new HashSet<string>(labels.Comparer);
+        var entries = new List<(string Id, string Name, string Label)>();
+        foreach (var policy in policies)
+        {
+            var name = string.IsNullOrWhiteSpace(policy.Name) ? policy.Id : policy.Name.Trim();
+            // Put the ID first so it survives truncation. Reserve the qualified
+            // label too, in case another policy has that literal name.
+            var label = $"[{policy.Id}] {name}";
+            if (!labels.Add(name)) duplicates.Add(name);
+            if (!labels.Add(label)) duplicates.Add(label);
+            entries.Add((policy.Id, name, label));
+        }
+
+        foreach (var (id, name, label) in entries)
+        {
+            yield return new PolicyMenuEntry(id, name, duplicates.Contains(name) ? label : name, IsSelected: false);
+        }
+    }
+
+    public PolicyMenuEntry? FindPolicy(string? policy)
+    {
+        if (string.IsNullOrWhiteSpace(policy) || TrayForm.IsDefaultPolicy(policy))
+        {
+            return null;
+        }
+
+        // The router can return an ID or a display name. A name is only useful
+        // when it is unambiguous and does not shadow another policy's ID.
+        var value = policy.Trim();
+        PolicyMenuEntry? byName = null;
+        var ambiguous = false;
+        foreach (var entry in _policies)
+        {
+            if (entry.Id.Equals(value, StringComparison.OrdinalIgnoreCase)) return entry;
+            if (!entry.Name.Equals(value, StringComparison.OrdinalIgnoreCase)) continue;
+            ambiguous = byName != null;
+            byName = entry;
+        }
+
+        return ambiguous ? null : byName;
     }
 
     public PolicyMenuSnapshot WithDefaultSelected()
@@ -143,6 +180,7 @@ internal sealed class PolicyMenuSnapshot
             var left = _policies[index];
             var right = other._policies[index];
             if (!string.Equals(left.Id, right.Id, StringComparison.Ordinal) ||
+                !string.Equals(left.Name, right.Name, StringComparison.Ordinal) ||
                 !string.Equals(left.DisplayName, right.DisplayName, StringComparison.Ordinal))
             {
                 return false;
@@ -151,25 +189,11 @@ internal sealed class PolicyMenuSnapshot
 
         return true;
     }
-
-    private static bool IsCurrentPolicy(
-        string? currentPolicy,
-        string policyId,
-        string policyName)
-    {
-        if (string.IsNullOrWhiteSpace(currentPolicy))
-        {
-            return false;
-        }
-
-        var normalized = currentPolicy.Trim();
-        return string.Equals(normalized, policyId, StringComparison.OrdinalIgnoreCase) ||
-               string.Equals(normalized, policyName, StringComparison.OrdinalIgnoreCase);
-    }
 }
 
 internal sealed record PolicyMenuEntry(
     string Id,
+    string Name,
     string DisplayName,
     bool IsSelected);
 
@@ -181,6 +205,12 @@ internal sealed class ProfilePolicyCache
     public string? ActiveProfileId { get; private set; }
 
     public PolicyMenuSnapshot Current { get; private set; } = PolicyMenuSnapshot.Loading;
+
+    public void Clear()
+    {
+        _snapshots.Clear();
+        Current = PolicyMenuSnapshot.Loading;
+    }
 
     public bool Activate(string? profileId)
     {

@@ -1,0 +1,227 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      TabFocusNavigation="Cycle">
+    <Grid.Resources>
+        <!-- The tray view manages scrolling and pins the footer to the bottom. -->
+        <Style x:Key="TrayPresenter" TargetType="FlyoutPresenter" BasedOn="{StaticResource DefaultFlyoutPresenterStyle}">
+            <Setter Property="Padding" Value="0"/>
+            <Setter Property="MaxWidth" Value="4096"/>
+            <Setter Property="MaxHeight" Value="4096"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="ScrollViewer.HorizontalScrollMode" Value="Disabled"/>
+            <Setter Property="ScrollViewer.VerticalScrollMode" Value="Disabled"/>
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled"/>
+        </Style>
+        <Style x:Key="Command" TargetType="Button" BasedOn="{StaticResource SubtleButtonStyle}">
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Padding" Value="10,0"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Height" Value="40"/>
+        </Style>
+        <Style x:Key="Summary" TargetType="TextBlock">
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Right"/>
+            <Setter Property="Margin" Value="12,0,16,0"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Foreground" Value="{ThemeResource TextFillColorSecondaryBrush}"/>
+        </Style>
+        <DataTemplate x:Key="PinnedDevice">
+            <Button Style="{StaticResource Command}" Height="34" Margin="12,0">
+                <Grid ColumnDefinitions="24,*,Auto,14">
+                    <FontIcon x:Name="Kind" FontSize="18"/>
+                    <TextBlock x:Name="NameLabel" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center"
+                               TextTrimming="CharacterEllipsis"/>
+                    <TextBlock x:Name="Value" Grid.Column="2" Style="{StaticResource Summary}" MaxWidth="150"/>
+                    <FontIcon Grid.Column="3" FontSize="12" Glyph="&#xE76C;"/>
+                </Grid>
+            </Button>
+        </DataTemplate>
+        <DataTemplate x:Key="ActivePin">
+            <FontIcon Glyph="&#xE840;" FontSize="16" Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+        </DataTemplate>
+        <DataTemplate x:Key="DeviceRow">
+            <Grid ColumnDefinitions="*,38" Margin="8,0">
+                <Border x:Name="PinnedMarker" HorizontalAlignment="Left" VerticalAlignment="Center"
+                        Width="3" Height="18" CornerRadius="2" Background="{ThemeResource AccentFillColorDefaultBrush}"/>
+                <Button x:Name="Open" Style="{StaticResource Command}" Height="Auto" MinHeight="60" Padding="12,6,4,6">
+                    <Grid ColumnDefinitions="24,*,Auto" ColumnSpacing="10">
+                        <FontIcon x:Name="Kind" FontSize="18"/>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                            <TextBlock x:Name="NameLabel" TextTrimming="CharacterEllipsis"/>
+                            <TextBlock x:Name="Detail" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                                       TextTrimming="CharacterEllipsis"/>
+                        </StackPanel>
+                        <TextBlock x:Name="Value" Grid.Column="2" FontSize="12" MaxWidth="110" TextWrapping="Wrap"
+                                   MaxLines="2" TextTrimming="CharacterEllipsis"
+                                   TextAlignment="Right" VerticalAlignment="Center" Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                    </Grid>
+                </Button>
+                <Button x:Name="TogglePin" Grid.Column="1" Style="{StaticResource Command}" Width="36" Padding="0"/>
+            </Grid>
+        </DataTemplate>
+        <DataTemplate x:Key="DevicePolicy">
+            <Button Style="{StaticResource Command}" Margin="10,0" Height="Auto" MinHeight="38" Padding="12,8">
+                <Grid ColumnDefinitions="*,Auto">
+                    <TextBlock x:Name="Label" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                    <FontIcon x:Name="Check" Grid.Column="1" Glyph="&#xE73E;" FontSize="15" Margin="12,0,2,0"
+                              Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+                </Grid>
+            </Button>
+        </DataTemplate>
+        <DataTemplate x:Key="Choice">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock x:Name="Label" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                <FontIcon x:Name="Check" Grid.Column="1" Margin="8,0,0,0" Glyph="&#xE73E;" FontSize="14"
+                          Foreground="{ThemeResource AccentTextFillColorPrimaryBrush}"/>
+            </Grid>
+        </DataTemplate>
+    </Grid.Resources>
+
+    <Border x:Name="Surface" Background="{ThemeResource SolidBackgroundFillColorBaseBrush}"/>
+    <Grid RowDefinitions="*,48">
+        <ScrollViewer x:Name="Home" HorizontalScrollMode="Disabled" VerticalScrollBarVisibility="Auto">
+            <Grid RowDefinitions="46,Auto,Auto,8,34,Auto,34,Auto,8,Auto">
+                <Button x:Name="Profiles" TabIndex="0" Style="{StaticResource Command}" Margin="8,6,8,0">
+                    <Grid ColumnDefinitions="24,*,14">
+                        <FontIcon Glyph="&#xE8B7;" FontSize="18"/>
+                        <TextBlock x:Name="ProfileTitle" Grid.Column="1" Margin="6,0,8,0" FontSize="16"
+                                   FontWeight="Bold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                        <FontIcon x:Name="ProfileArrow" Grid.Column="2" FontSize="12"/>
+                    </Grid>
+                </Button>
+                <StackPanel Grid.Row="1">
+                    <Button x:Name="ProfilePicker" TabIndex="1" Style="{StaticResource Command}" Height="48" Margin="12,0">
+                        <Grid ColumnDefinitions="24,*,14">
+                            <Path Width="24" Height="22" VerticalAlignment="Center" StrokeThickness="1.45"
+                                  Stroke="{ThemeResource TextFillColorPrimaryBrush}" StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                                  Data="M7,11 L4.5,1 M17,11 L19.5,1 M4,11 H20 Q23,11 23,14 V17 Q23,20 20,20 H4 Q1,20 1,17 V14 Q1,11 4,11 Z M9,15.5 h0.1 M12,15.5 h0.1 M15,15.5 h0.1"/>
+                            <StackPanel Grid.Column="1" Margin="10,0,8,0" VerticalAlignment="Center">
+                                <TextBlock x:Name="ProfileName" FontSize="15" FontWeight="Bold" TextTrimming="CharacterEllipsis"/>
+                                <TextBlock x:Name="ProfileMode" FontSize="13" TextTrimming="CharacterEllipsis"
+                                           Foreground="{ThemeResource TextFillColorSecondaryBrush}"/>
+                            </StackPanel>
+                            <FontIcon x:Name="PickerArrow" Grid.Column="2" FontSize="12"/>
+                        </Grid>
+                    </Button>
+                    <Grid x:Name="AutomaticRow" Height="40" Margin="22,0,24,0" ColumnDefinitions="*,Auto">
+                        <TextBlock x:Name="AutomaticLabel" VerticalAlignment="Center" Margin="0,0,10,0"
+                                   TextTrimming="CharacterEllipsis"/>
+                        <ToggleSwitch x:Name="Automatic" TabIndex="2" Grid.Column="1" MinWidth="0" Width="40" OnContent="" OffContent=""/>
+                    </Grid>
+                </StackPanel>
+                <Border Grid.Row="3" Height="1" Background="{ThemeResource DividerStrokeColorDefaultBrush}"/>
+                <Button x:Name="Interfaces" TabIndex="4" Grid.Row="4" Style="{StaticResource Command}" Height="34" Margin="12,0">
+                    <Grid ColumnDefinitions="24,Auto,*,14">
+                        <FontIcon x:Name="Adapter" FontSize="18"/>
+                        <TextBlock x:Name="InterfaceTitle" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="InterfaceValue" Grid.Column="2" Style="{StaticResource Summary}"/>
+                        <FontIcon x:Name="InterfaceArrow" Grid.Column="3" FontSize="12"/>
+                    </Grid>
+                </Button>
+                <Button x:Name="Policies" TabIndex="6" Grid.Row="6" Style="{StaticResource Command}" Height="34" Margin="12,0">
+                    <Grid ColumnDefinitions="24,Auto,*,14">
+                        <Path Width="18" Height="18" VerticalAlignment="Center" StrokeThickness="1.4"
+                              Stroke="{ThemeResource TextFillColorPrimaryBrush}"
+                              Data="M7,4 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 M1.5,14 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 M12.5,14 a2,2 0 1 0 4,0 a2,2 0 1 0 -4,0 M8,5.6 L4.5,12.3 M10,5.6 L13.5,12.3"/>
+                        <TextBlock x:Name="PolicyTitle" Grid.Column="1" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="PolicyValue" Grid.Column="2" Style="{StaticResource Summary}"/>
+                        <FontIcon x:Name="PolicyArrow" Grid.Column="3" FontSize="12"/>
+                    </Grid>
+                </Button>
+                <!-- The same native list moves below the open header. -->
+                <ListView x:Name="Choices" Grid.Row="2" SelectionMode="Single" SingleSelectionFollowsFocus="False"
+                          IsItemClickEnabled="True" Padding="0" MinHeight="0"
+                          ScrollViewer.HorizontalScrollMode="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+                <Grid x:Name="DeviceSection" Grid.Row="9" RowDefinitions="44,Auto" BorderThickness="0,1,0,0" Padding="0,0,0,7"
+                      BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}">
+                    <Button x:Name="AllDevices" TabIndex="8" Style="{StaticResource Command}" Height="38" Margin="8,6,8,0">
+                        <Grid ColumnDefinitions="36,*,14">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <FontIcon Glyph="&#xE7F4;" FontSize="19"/>
+                                <FontIcon Glyph="&#xE8EA;" FontSize="16" Margin="1,4,0,0"/>
+                            </StackPanel>
+                            <TextBlock x:Name="AllLabel" Grid.Column="1" Margin="10,0,8,0" FontSize="15"
+                                       FontWeight="Bold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                            <FontIcon Grid.Column="2" Glyph="&#xE76C;" FontSize="12"/>
+                        </Grid>
+                    </Button>
+                    <StackPanel x:Name="Pinned" Grid.Row="1"/>
+                    <Grid x:Name="PinHint" Grid.Row="1" Margin="12,0" ColumnDefinitions="24,*,28"
+                          Background="{ThemeResource CardBackgroundFillColorDefaultBrush}"
+                          BorderBrush="{ThemeResource CardStrokeColorDefaultBrush}" BorderThickness="1" CornerRadius="6"
+                          Padding="9,0,4,0">
+                        <FontIcon x:Name="HintPin" Glyph="&#xE718;" FontSize="18"/>
+                        <StackPanel Grid.Column="1" Margin="10,0,2,0" Spacing="2">
+                            <TextBlock x:Name="HintTitle" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="HintText" FontSize="12" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <Button x:Name="DismissPinHint" Grid.Column="2" TabIndex="9" Style="{StaticResource Command}"
+                                Height="28" Width="28" Padding="0">
+                            <FontIcon Glyph="&#xE711;" FontSize="12"/>
+                        </Button>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </ScrollViewer>
+        <Grid x:Name="DevicePage" Visibility="Collapsed" RowDefinitions="58,Auto,3,*,Auto">
+            <Grid ColumnDefinitions="38,*,38,38" Margin="8,0,10,0">
+                <Button x:Name="Back" TabIndex="0" Style="{StaticResource Command}" Padding="0">
+                    <FontIcon Glyph="&#xE72B;" FontSize="16"/>
+                </Button>
+                <StackPanel Grid.Column="1" Margin="6,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="DeviceTitle" FontSize="16" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock x:Name="DeviceAddress" FontSize="12" Foreground="{ThemeResource TextFillColorSecondaryBrush}"
+                               TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+                <Button x:Name="PagePin" Grid.Column="2" TabIndex="1" Style="{StaticResource Command}" Padding="0"/>
+                <Button x:Name="RefreshDevices" Grid.Column="3" TabIndex="2" Style="{StaticResource Command}" Padding="0">
+                    <FontIcon Glyph="&#xE72C;" FontSize="16"/>
+                </Button>
+            </Grid>
+            <TextBox x:Name="Query" Grid.Row="1" Margin="16,0,16,10" TabIndex="3" MaxLength="160"/>
+            <ProgressBar x:Name="Activity" Grid.Row="2" Height="3" Visibility="Collapsed"/>
+            <ScrollViewer x:Name="DeviceScroll" Grid.Row="3" HorizontalScrollMode="Disabled" VerticalScrollBarVisibility="Auto">
+                <StackPanel x:Name="DeviceRows"/>
+            </ScrollViewer>
+            <ScrollViewer x:Name="PolicyScroll" Grid.Row="3" HorizontalScrollMode="Disabled" VerticalScrollBarVisibility="Auto"
+                          Visibility="Collapsed">
+                <StackPanel x:Name="PolicyRows"/>
+            </ScrollViewer>
+            <TextBlock x:Name="DeviceMessage" Grid.Row="4" Margin="20,8,20,12" TextWrapping="Wrap" FontSize="13"
+                       Foreground="{ThemeResource TextFillColorSecondaryBrush}" AutomationProperties.LiveSetting="Polite"/>
+        </Grid>
+        <Grid Grid.Row="1" BorderThickness="0,1,0,0" BorderBrush="{ThemeResource DividerStrokeColorDefaultBrush}">
+            <Border Background="{ThemeResource SmokeFillColorDefaultBrush}" Opacity="0.1"/>
+            <Grid x:Name="Footer" ColumnDefinitions="Auto,1,Auto,1,Auto"
+                  HorizontalAlignment="Center" VerticalAlignment="Center">
+                <Button x:Name="Settings" TabIndex="9001" Style="{StaticResource Command}" Padding="14,0">
+                    <StackPanel Orientation="Horizontal" Spacing="9">
+                        <FontIcon Glyph="&#xE713;" FontSize="16"/>
+                        <TextBlock x:Name="SettingsLabel" FontSize="13"/>
+                    </StackPanel>
+                </Button>
+                <Border Grid.Column="1" Height="24" Background="{ThemeResource ControlStrongStrokeColorDefaultBrush}" Opacity="0.35"/>
+                <Button x:Name="About" TabIndex="9002" Grid.Column="2" Style="{StaticResource Command}" Padding="14,0">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                        <FontIcon Glyph="&#xE946;" FontSize="16"/>
+                        <TextBlock x:Name="AboutLabel" FontSize="13"/>
+                    </StackPanel>
+                </Button>
+                <Border Grid.Column="3" Height="24" Background="{ThemeResource ControlStrongStrokeColorDefaultBrush}" Opacity="0.35"/>
+                <Button x:Name="Exit" TabIndex="9003" Grid.Column="4" Style="{StaticResource Command}" Padding="14,0">
+                    <StackPanel Orientation="Horizontal" Spacing="9">
+                        <Path Width="17" Height="18" VerticalAlignment="Center" StrokeThickness="1.35"
+                              Stroke="{ThemeResource TextFillColorPrimaryBrush}" StrokeLineJoin="Round"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              Data="M10,5 V3.5 Q10,1.5 8,1.5 H3 Q1,1.5 1,3.5 V14.5 Q1,16.5 3,16.5 H8 Q10,16.5 10,14.5 V13 M6,9 H16 M13,6 L16,9 L13,12"/>
+                        <TextBlock x:Name="ExitLabel" FontSize="13"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Grid>
+    </Grid>
+</Grid>

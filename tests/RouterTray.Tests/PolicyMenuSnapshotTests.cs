@@ -3,12 +3,12 @@ namespace RouterTray.Tests;
 public sealed class PolicyMenuSnapshotTests
 {
     [Fact]
-    public void FromRouter_MarksTheCurrentPolicyById()
+    public void FromRouter_PrefersAnIdMatchOverANameMatch()
     {
         var snapshot = PolicyMenuSnapshot.FromRouter(
             new[]
             {
-                new PolicyInfo("Policy0", "VPN"),
+                new PolicyInfo("Policy0", "Policy1"),
                 new PolicyInfo("Policy1", "Direct")
             },
             " policy1 ");
@@ -22,11 +22,48 @@ public sealed class PolicyMenuSnapshotTests
     public void FromRouter_MarksDefaultWithoutSelectingAListedPolicy()
     {
         var snapshot = PolicyMenuSnapshot.FromRouter(
-            new[] { new PolicyInfo("Policy0", "VPN") },
-            "DEFAULT");
+            [new PolicyInfo("Policy0", "Default")],
+            " DEFAULT ");
 
         Assert.True(snapshot.IsDefaultSelected);
         Assert.False(snapshot.Policies[0].IsSelected);
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("VPN")]
+    public void FromRouter_UnknownOrAmbiguousSelectionDoesNotGuessAPolicy(string? current)
+    {
+        var snapshot = PolicyMenuSnapshot.FromRouter(
+            [new PolicyInfo("Policy0", "VPN"), new PolicyInfo("Policy1", "vpn")], current);
+
+        Assert.False(snapshot.IsDefaultSelected);
+        Assert.DoesNotContain(snapshot.Policies, policy => policy.IsSelected);
+    }
+
+    [Fact]
+    public void DisambiguatedLabelsAreNeverUsedForRouterLookup()
+    {
+        var snapshot = PolicyMenuSnapshot.FromRouter(
+            [new("P1", "VPN"), new("P2", " vpn "), new("P3", ""), new("P4", "Direct")], "[P1] VPN");
+
+        Assert.Equal(new[] { "[P1] VPN", "[P2] vpn", "P3", "Direct" },
+            snapshot.Policies.Select(policy => policy.DisplayName));
+        Assert.DoesNotContain(snapshot.Policies, policy => policy.IsSelected);
+        Assert.Null(snapshot.FindPolicy("VPN"));
+        Assert.Equal("P4", snapshot.FindPolicy("direct")?.Id);
+    }
+
+    [Fact]
+    public void DisambiguationReservesNamesThatAlreadyContainAnId()
+    {
+        var snapshot = PolicyMenuSnapshot.FromRouter(
+            [new("P1", "VPN"), new("P2", "VPN"), new("P3", "[P1] VPN")], "[P1] VPN");
+
+        Assert.Equal(new[] { "[P1] VPN", "[P2] VPN", "[P3] [P1] VPN" },
+            snapshot.Policies.Select(policy => policy.DisplayName));
+        Assert.Equal("P3", Assert.Single(snapshot.Policies, policy => policy.IsSelected).Id);
     }
 
     [Fact]
@@ -80,21 +117,42 @@ public sealed class PolicyMenuSnapshotTests
     }
 
     [Fact]
-    public void NativeMenu_AcceptsStructuralAndSelectionOnlyUpdates()
+    public void PolicyChoices_PreserveIdsAndLiteralNamesThroughSelectionChanges()
     {
-        using var menu = new NativePolicyMenu();
-        menu.Update(PolicyMenuSnapshot.Loading);
-        menu.Update(PolicyMenuSnapshot.Loading.WithDefaultSelected());
-
+        var settings = new AppSettings { Profiles = [new() { Name = "Home" }] };
         var loaded = PolicyMenuSnapshot.FromRouter(
-            new[]
-            {
-                new PolicyInfo("Policy0", "VPN"),
-                new PolicyInfo("Policy1", "Direct")
-            },
-            "Policy0");
-        menu.Update(loaded);
-        menu.Update(loaded.WithPolicySelected("Policy1"));
+            [new PolicyInfo("Policy0", "VPN & Work"), new PolicyInfo("Policy1", "Direct")], "Policy0");
+        var state = new TrayMenuState(settings, settings.Profiles[0].Id, null, false, loaded);
+        var rows = state.Choices(TrayCommand.Policies).ToArray();
+        Assert.Equal(3, rows.Length);
+        Assert.Equal(TrayCommand.DefaultPolicy, rows[0].Command);
+        Assert.Equal("VPN & Work", Assert.Single(rows, row => row.Selected).Text);
+
+        state = state with { Policies = loaded.WithPolicySelected("Policy1") };
+        var selected = Assert.Single(state.Choices(TrayCommand.Policies), row => row.Selected);
+        Assert.Equal(TrayCommand.Policy, selected.Command);
+        Assert.Equal("Policy1", selected.Id);
+        Assert.Equal("Direct", selected.Text);
+    }
+
+    [Fact]
+    public void PolicyChoices_KeepDefaultActionAndDisableStatusRows()
+    {
+        var settings = new AppSettings { Profiles = [new() { Name = "Home" }] };
+        foreach (var (snapshot, message) in new[]
+        {
+            (PolicyMenuSnapshot.Loading, UiText.Loading),
+            (PolicyMenuSnapshot.Failed, UiText.PoliciesLoadFailedMenu),
+            (PolicyMenuSnapshot.FromRouter([], "default"), UiText.PoliciesNone)
+        })
+        {
+            var state = new TrayMenuState(settings, settings.Profiles[0].Id, null, false, snapshot);
+            var rows = state.Choices(TrayCommand.Policies).ToArray();
+            Assert.Equal(2, rows.Length);
+            Assert.Equal(new TrayItem(TrayCommand.DefaultPolicy, UiText.PolicyDefaultDisplay,
+                Selected: snapshot.IsDefaultSelected), rows[0]);
+            Assert.Equal(new TrayItem(TrayCommand.None, message, Enabled: false), rows[1]);
+        }
     }
 
     [Fact]

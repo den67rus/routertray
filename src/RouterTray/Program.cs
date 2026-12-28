@@ -16,7 +16,12 @@ internal static class Program
 #if !MICROSOFT_STORE
         if (!AppInstallation.UsesPackageManagedUpdates)
         {
-            InitializeVelopack();
+            VelopackApp.Build()
+                .SetAutoApplyOnStartup(true)
+                .SetAppUserModelId(AppUserModelId)
+                .OnBeforeUninstallFastCallback(_ =>
+                    AutoStartService.RemoveEntry("RouterTray", Application.ExecutablePath))
+                .Run();
         }
 #endif
 
@@ -28,18 +33,6 @@ internal static class Program
 
         RunApplication();
     }
-
-#if !MICROSOFT_STORE
-    private static void InitializeVelopack()
-    {
-        VelopackApp.Build()
-            .SetAutoApplyOnStartup(true)
-            .SetAppUserModelId(AppUserModelId)
-            .OnBeforeUninstallFastCallback(_ =>
-                AutoStartService.RemoveEntry("RouterTray", Application.ExecutablePath))
-            .Run();
-    }
-#endif
 
     private static void RunApplication()
     {
@@ -113,35 +106,36 @@ internal static class Program
                 MessageBoxIcon.Warning);
         }
 
-        if (isFirstRun)
-        {
-            using var setupForm = new FirstRunSetupForm(settings, logger);
-            if (setupForm.ShowDialog() != DialogResult.OK)
-            {
-                return;
-            }
-
-            settings = setupForm.ResultSettings;
-            try
-            {
-                settings.Save(settingsPath);
-                logger.Info("First-run setup completed.");
-            }
-            catch (Exception ex)
-            {
-                logger.Error("Failed to save first-run settings.", ex);
-                MessageBox.Show(
-                    UiText.SettingsSaveFailedMessage,
-                    UiText.SetupTitle,
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-                return;
-            }
-        }
-
         try
         {
-            using var trayForm = new TrayForm(settings, settingsPath, logger);
+            using var xaml = new TrayXamlRuntime();
+            if (isFirstRun)
+            {
+                using var setupForm = new FirstRunSetupForm(xaml, settings, logger);
+                if (setupForm.ShowDialog() != DialogResult.OK)
+                {
+                    return;
+                }
+
+                settings = setupForm.ResultSettings;
+                try
+                {
+                    settings.Save(settingsPath);
+                    logger.Info("First-run setup completed.");
+                }
+                catch (Exception ex)
+                {
+                    logger.Error("Failed to save first-run settings.", ex);
+                    MessageBox.Show(
+                        UiText.SettingsSaveFailedMessage,
+                        UiText.SetupTitle,
+                        MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                    return;
+                }
+            }
+
+            using var trayForm = new TrayForm(settings, settingsPath, logger, xaml);
             Application.Run(trayForm);
         }
         catch (Exception ex)

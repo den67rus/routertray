@@ -1,0 +1,12 @@
+<Project>
+  <!-- Without MSIX tooling the SDK builds the merged WinUI resource index but
+       omits it from dotnet publish. XAML needs it next to the host executable. -->
+  <Target Name="PublishWinUIResourceIndex" AfterTargets="ComputeResolvedFilesToPublishList"
+          Condition="'$(WindowsPackageType)' == 'None' and '$(WindowsAppSDKSelfContained)' == 'true'">
+    <Error Condition="!Exists('$(ProjectPriFullPath)')" Text="Missing WinUI resource index for $(AssemblyName): $(ProjectPriFullPath)" />
+    <ItemGroup>
+      <ResolvedFileToPublish Include="$(ProjectPriFullPath)" Exclude="@(ResolvedFileToPublish)"
+                             RelativePath="$(ProjectPriFileName)" CopyToPublishDirectory="PreserveNewest" />
+    </ItemGroup>
+  </Target>
+</Project>
