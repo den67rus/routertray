@@ -38,15 +38,17 @@ class SubmissionTests(unittest.TestCase):
                 "title": "Existing title", "keywords": ["router"],
                 "images": [{"imageType": kind, "fileStatus": "Uploaded"} for kind in ("Icon", "Screenshot")],
             }}},
-            "targetPublishMode": "Immediate",
+            "targetPublishMode": "Manual",
+            "pricing": {"basePriceId": "Free"},
         }
-        self.start = [{"access_token": "token"}, self.app, self.draft, {}]
+        self.start = [{"access_token": "token"}, self.app, self.draft, {"targetPublishMode": "Immediate"}]
 
     def test_preview_matches_every_localized_file_and_text(self):
         with (store.ASSETS / "listingData.csv").open(encoding="utf-8-sig", newline="") as stream:
             fields = {row["Field"]: row for row in csv.DictReader(stream)}
         preview = json.loads((self.folder / "listings.json").read_text(encoding="utf-8"))
         self.assertEqual(preview, self.changes)
+        self.assertEqual(preview["targetPublishMode"], "Immediate")
         self.assertEqual(len(preview["listings"]), 13)
         with ZipFile(self.archive) as archive:
             expected_count = sum(len(listing["images"]) for listing in preview["listings"].values())
@@ -74,7 +76,7 @@ class SubmissionTests(unittest.TestCase):
             store.prepare(self.package, self.folder, self.folder)
         self.request.assert_not_called()
 
-    def test_single_submission_preserves_settings_and_replaces_desktop_screenshots(self):
+    def test_submission_overrides_manual_hold_and_replaces_desktop_screenshots(self):
         self.request.side_effect = self.start + [{}, {}, {"status": "CommitStarted"}, {"status": "PreProcessing"}]
         store.publish(self.changes, self.archive)
         calls = [call.args for call in self.request.call_args_list]
@@ -82,6 +84,7 @@ class SubmissionTests(unittest.TestCase):
         self.assertTrue(calls[3][1].endswith("/applications/product/submissions/2"))
         submitted = json.loads(calls[3][3])
         self.assertEqual(submitted["targetPublishMode"], "Immediate")
+        self.assertEqual(submitted["pricing"], {"basePriceId": "Free"})
         self.assertEqual([p["fileStatus"] for p in submitted["applicationPackages"]], ["PendingDelete", "PendingUpload"])
         self.assertEqual(len(submitted["listings"]), 13)
         base = submitted["listings"]["ru-RU"]["baseListing"]
@@ -95,6 +98,18 @@ class SubmissionTests(unittest.TestCase):
         self.assertNotIn("Authorization", calls[4][2])
         self.assertEqual(calls[5][1], calls[3][1] + "/commit")
         self.assertEqual(calls[6][1], calls[3][1] + "/status")
+
+    def test_previous_publication_date_is_not_reused(self):
+        self.draft.update(targetPublishMode="SpecificDate", targetPublishDate="2030-01-01T00:00:00Z")
+        store.update_draft(self.draft, self.changes)
+        self.assertEqual(self.draft["targetPublishMode"], "Immediate")
+        self.assertNotIn("targetPublishDate", self.draft)
+
+    def test_unconfirmed_publication_mode_stops_before_upload_and_commit(self):
+        self.request.side_effect = self.start[:-1] + [{"targetPublishMode": "Manual"}]
+        with self.assertRaisesRegex(RuntimeError, "Immediate"):
+            store.publish(self.changes, self.archive)
+        self.assertEqual(self.request.call_count, 4)
 
     def test_pending_submission_is_untouched(self):
         self.app["pendingApplicationSubmission"] = {"id": "manual"}

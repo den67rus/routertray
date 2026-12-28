@@ -8,7 +8,7 @@ name: Microsoft Store Package
         required: true
         type: string
       publish:
-        description: Submit package and 13 localized listings to Microsoft Store for certification
+        description: Submit package and 13 listings for automatic publication after certification
         required: true
         default: false
         type: boolean
@@ -110,7 +110,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      - name: Submit package and all 13 localized listings for certification
+      - name: Submit package and 13 listings for automatic publication after certification
         if: inputs.publish
         env:
           PARTNER_CENTER_TENANT_ID: ${{ secrets.PARTNER_CENTER_TENANT_ID }}

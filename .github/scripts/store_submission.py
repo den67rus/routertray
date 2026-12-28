@@ -73,6 +73,7 @@ def prepare(package, destination, assets=ASSETS):
         for name, source in files.items():
             upload.write(source, name)
     changes = {
+        "targetPublishMode": "Immediate",
         "applicationPackages": [{
             "fileName": package.name, "fileStatus": "PendingUpload",
             "minimumDirectXVersion": "None", "minimumSystemRam": "None",
@@ -86,8 +87,10 @@ def prepare(package, destination, assets=ASSETS):
 
 
 def update_draft(draft, changes):
-    # The API creates a copy of the published submission. Keep pricing, publishing
-    # settings, titles, non-desktop artwork and unrelated listing fields intact.
+    # Partner Center copies the previous submission, including any publishing hold.
+    draft["targetPublishMode"] = changes["targetPublishMode"]
+    draft.pop("targetPublishDate", None)
+
     for package in draft["applicationPackages"]:
         package["fileStatus"] = "PendingDelete"
     draft["applicationPackages"].extend(changes["applicationPackages"])
@@ -171,7 +174,10 @@ def publish(changes, archive):
     url = f"{app_url}/submissions/{draft['id']}"
     print(f"Created Partner Center submission {draft['id']}.", flush=True)
     update_draft(draft, changes)
-    request("PUT", url, headers, json.dumps(draft, ensure_ascii=False).encode("utf-8"))
+    updated = request("PUT", url, headers, json.dumps(draft, ensure_ascii=False).encode("utf-8"))
+    if updated.get("targetPublishMode") != "Immediate":
+        raise RuntimeError(f"Partner Center did not confirm Immediate publishing for submission {draft['id']}.")
+    print("Partner Center confirmed automatic publishing after certification.", flush=True)
     upload_archive(draft["fileUploadUrl"], archive)
     request("POST", url + "/commit", headers)
 

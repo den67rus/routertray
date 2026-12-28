@@ -175,7 +175,7 @@ jobs:
         with:
           python-version: '3.13'
 
-      - name: Submit package and all 13 localized listings for certification
+      - name: Submit package and 13 listings for automatic publication after certification
         env:
           PARTNER_CENTER_TENANT_ID: ${{ secrets.PARTNER_CENTER_TENANT_ID }}
           PARTNER_CENTER_CLIENT_ID: ${{ secrets.PARTNER_CENTER_CLIENT_ID }}
