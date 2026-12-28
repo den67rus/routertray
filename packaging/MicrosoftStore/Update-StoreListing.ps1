@@ -11,21 +11,6 @@ $campaign = & (Join-Path $repositoryRoot 'tools/StoreScreenshotStudio/Get-StoreC
 if (@(Compare-Object $languages @($campaign.Keys)).Count) {
     throw 'The screenshot languages must match the Store listing.'
 }
-$releaseNotes = @{
-    'en-us' = 'First Microsoft Store release. Includes guided router setup, multiple profiles, automatic network matching, password or token sign-in, and updates through Microsoft Store.'
-    da = 'Første udgave i Microsoft Store. Med guidet routeropsætning, flere profiler, automatisk netværksvalg, login med adgangskode eller token og opdateringer via Microsoft Store.'
-    de = 'Erste Veröffentlichung im Microsoft Store. Mit geführter Routereinrichtung, mehreren Profilen, automatischer Netzwerkzuordnung, Anmeldung per Passwort oder Token und Updates über den Microsoft Store.'
-    es = 'Primera versión en Microsoft Store. Incluye configuración guiada del router, varios perfiles, selección automática según la red, acceso con contraseña o token y actualizaciones mediante Microsoft Store.'
-    fi = 'Ensimmäinen Microsoft Store -julkaisu. Mukana ohjattu reitittimen käyttöönotto, useita profiileja, automaattinen verkon tunnistus, kirjautuminen salasanalla tai tunnuksella ja Microsoft Store -päivitykset.'
-    fr = 'Première version sur le Microsoft Store. Configuration guidée du routeur, plusieurs profils, sélection automatique selon le réseau, connexion par mot de passe ou jeton et mises à jour via le Microsoft Store.'
-    it = 'Prima versione nel Microsoft Store. Configurazione guidata del router, più profili, selezione automatica in base alla rete, accesso con password o token e aggiornamenti tramite Microsoft Store.'
-    pl = 'Pierwsze wydanie w Microsoft Store. Kreator konfiguracji routera, wiele profili, automatyczny wybór według sieci, logowanie hasłem lub tokenem i aktualizacje przez Microsoft Store.'
-    pt = 'Primeira versão na Microsoft Store. Configuração guiada do router, vários perfis, seleção automática pela rede, autenticação com palavra-passe ou token e atualizações pela Microsoft Store.'
-    ru = 'Первый выпуск в Microsoft Store. Пошаговая настройка роутера, несколько профилей, автоматический выбор по сети Windows, вход по паролю или токену и обновления через Microsoft Store.'
-    sv = 'Första versionen i Microsoft Store. Guidad routerkonfiguration, flera profiler, automatiskt profilval efter nätverk, inloggning med lösenord eller token och uppdateringar via Microsoft Store.'
-    tr = 'İlk Microsoft Store sürümü. Adım adım yönlendirici kurulumu, birden fazla profil, ağa göre otomatik seçim, parola veya belirteç ile oturum açma ve Microsoft Store üzerinden güncellemeler.'
-    uk = 'Перший випуск у Microsoft Store. Покрокове налаштування роутера, кілька профілів, автоматичний вибір за мережею Windows, вхід за паролем або токеном та оновлення через Microsoft Store.'
-}
 $routerTerms = @{
     'en-us' = @('router', 'network profiles'); da = @('router', 'netværksprofiler')
     de = @('Router', 'Netzwerkprofile'); es = @('router', 'perfiles de red')
@@ -52,7 +37,12 @@ foreach ($row in $rows) {
         $textLanguage = if ($language -eq 'en-us') { 'en-us' } else { ($language -split '-')[0] }
         $row.$language = $row.$language.Replace('\n', "`n").Trim()
         switch ($row.Field) {
-            'ReleaseNotes' { $row.$language = $releaseNotes[$textLanguage] }
+            # Keep the release-specific text from listingData.csv in both exports.
+            'ReleaseNotes' {
+                if (-not $row.$language -or $row.$language.Length -gt 1500) {
+                    throw "Expected 1 to 1500 characters of release notes for $language."
+                }
+            }
             'DevStudio' { $row.$language = 'den67rus' }
             'SearchTerm3' { $row.$language = $routerTerms[$textLanguage][0] }
             'SearchTerm4' { $row.$language = $routerTerms[$textLanguage][1] }

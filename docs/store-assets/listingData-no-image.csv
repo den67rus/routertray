@@ -390,7 +390,111 @@ Viktigt:
 • RouterTray är en oberoende app och ingår inte i Keenetics eller Netcrazes officiella produkter.
 
 Konfigurera RouterTray en gång så har du alltid den rutt du behöver nära till hands."
-"ReleaseNotes","3","Текст","","Primera versión en Microsoft Store. Incluye configuración guiada del router, varios perfiles, selección automática según la red, acceso con contraseña o token y actualizaciones mediante Microsoft Store.","Prima versione nel Microsoft Store. Configurazione guidata del router, più profili, selezione automatica in base alla rete, accesso con password o token e aggiornamenti tramite Microsoft Store.","Primeira versão na Microsoft Store. Configuração guiada do router, vários perfis, seleção automática pela rede, autenticação com palavra-passe ou token e atualizações pela Microsoft Store.","Первый выпуск в Microsoft Store. Пошаговая настройка роутера, несколько профилей, автоматический выбор по сети Windows, вход по паролю или токену и обновления через Microsoft Store.","İlk Microsoft Store sürümü. Adım adım yönlendirici kurulumu, birden fazla profil, ağa göre otomatik seçim, parola veya belirteç ile oturum açma ve Microsoft Store üzerinden güncellemeler.","Première version sur le Microsoft Store. Configuration guidée du routeur, plusieurs profils, sélection automatique selon le réseau, connexion par mot de passe ou jeton et mises à jour via le Microsoft Store.","First Microsoft Store release. Includes guided router setup, multiple profiles, automatic network matching, password or token sign-in, and updates through Microsoft Store.","Første udgave i Microsoft Store. Med guidet routeropsætning, flere profiler, automatisk netværksvalg, login med adgangskode eller token og opdateringer via Microsoft Store.","Erste Veröffentlichung im Microsoft Store. Mit geführter Routereinrichtung, mehreren Profilen, automatischer Netzwerkzuordnung, Anmeldung per Passwort oder Token und Updates über den Microsoft Store.","Pierwsze wydanie w Microsoft Store. Kreator konfiguracji routera, wiele profili, automatyczny wybór według sieci, logowanie hasłem lub tokenem i aktualizacje przez Microsoft Store.","Перший випуск у Microsoft Store. Покрокове налаштування роутера, кілька профілів, автоматичний вибір за мережею Windows, вхід за паролем або токеном та оновлення через Microsoft Store.","Ensimmäinen Microsoft Store -julkaisu. Mukana ohjattu reitittimen käyttöönotto, useita profiileja, automaattinen verkon tunnistus, kirjautuminen salasanalla tai tunnuksella ja Microsoft Store -päivitykset.","Första versionen i Microsoft Store. Guidad routerkonfiguration, flera profiler, automatiskt profilval efter nätverk, inloggning med lösenord eller token och uppdateringar via Microsoft Store."
+"ReleaseNotes","3","Текст","","Con RouterTray 1.3.0 puedes cambiar la política de acceso de cada dispositivo registrado desde la bandeja del sistema. Por ejemplo, elige una política de VPN para la tele y mantén la conexión habitual del PC.
+
+• En «Todos los dispositivos», busca por nombre, dirección IP o MAC. Ancla los dispositivos para ver y cambiar sus políticas al instante. Cada perfil tiene su propia lista. Puedes ocultar la sección sin perder los dispositivos anclados.
+• El menú y la configuración se adaptan al tema claro u oscuro de Windows. El menú también usa el color de énfasis del sistema.
+• El asistente pasa de cinco pasos a tres. Busca el router, te ayuda a registrar el PC y comprueba las políticas disponibles. También puedes añadir un perfil a mano.
+• Para iniciar sesión con un token ahora necesitas HTTPS. RouterTray busca una dirección adecuada y te ayuda a abrir la página del router donde puedes crear el token.
+• Antes de cambiar la política, RouterTray comprueba el registro del dispositivo y las restricciones de acceso. Ahora es más fácil distinguir las políticas con el mismo nombre.
+• Corregimos errores al actualizar la lista de dispositivos y elegir el perfil al cambiar de red. Mejoramos la recuperación de perfiles a partir de copias de seguridad.
+• Añadimos animaciones en «Acerca de» y un icono de Año Nuevo en la bandeja del sistema.","Con RouterTray 1.3.0 puoi cambiare il criterio di accesso di ogni dispositivo registrato dall’area di notifica. Ad esempio, scegli un criterio VPN per la TV e mantieni la connessione abituale del PC.
+
+• In «Tutti i dispositivi» puoi cercare per nome, indirizzo IP o MAC. Fissa i dispositivi nel menu per vedere e cambiare subito i criteri. Ogni profilo ha il proprio elenco. Puoi nascondere la sezione senza perdere i dispositivi fissati.
+• Il menu e le impostazioni seguono il tema chiaro o scuro di Windows. Il menu usa anche il colore principale di sistema.
+• La configurazione guidata passa da cinque a tre passaggi. Cerca il router, ti aiuta a registrare il PC e verifica i criteri disponibili. Puoi anche aggiungere un profilo manualmente.
+• L’accesso con token ora richiede HTTPS. RouterTray cerca un indirizzo adatto e ti aiuta ad aprire la pagina del router per creare il token.
+• Prima di cambiare criterio, RouterTray verifica la registrazione del dispositivo e le restrizioni di accesso. Ora è più facile distinguere i criteri con lo stesso nome.
+• Corretti i problemi di aggiornamento dell’elenco dei dispositivi e di selezione del profilo al cambio di rete. Migliorato il ripristino dei profili dal backup.
+• Aggiunte animazioni nella finestra «Informazioni» e un’icona di Capodanno nell’area di notifica.","Com o RouterTray 1.3.0, pode alterar a política de acesso de cada dispositivo registado a partir da área de notificação. Por exemplo, escolha uma política de VPN para a TV e mantenha a ligação habitual do PC.
+
+• Em «Todos os dispositivos», pesquise por nome, endereço IP ou MAC. Afixe dispositivos para ver e alterar as respetivas políticas de imediato. Cada perfil tem a sua lista. Pode ocultar a secção sem perder os dispositivos afixados.
+• O menu e as definições seguem o tema claro ou escuro do Windows. O menu também usa a cor de destaque do sistema.
+• O assistente de configuração passou de cinco para três passos. Procura o router, ajuda a registar o PC e verifica as políticas disponíveis. Também pode adicionar um perfil manualmente.
+• O início de sessão com token requer agora HTTPS. O RouterTray procura um endereço adequado e ajuda a abrir a página de criação do token no router.
+• Antes de alterar a política, o RouterTray verifica o registo do dispositivo e as restrições de acesso. É mais fácil distinguir políticas com o mesmo nome.
+• Corrigimos a atualização da lista de dispositivos e a seleção do perfil ao mudar de rede. Melhorámos o restauro de perfis a partir de cópias de segurança.
+• Adicionámos animações à janela «Acerca de» e um ícone de Ano Novo à área de notificação.","В RouterTray 1.3.0 можно менять политику доступа для каждого зарегистрированного устройства прямо из трея. Например, выберите для телевизора политику с VPN, а на ПК оставьте обычное подключение.
+
+• В меню «Все устройства» ищите по имени, IP или MAC. Закрепите нужные устройства, чтобы сразу видеть и менять их политики. У каждого профиля свой список. Раздел можно скрыть, сохранив закрепления.
+• Меню и настройки подстраиваются под светлую или тёмную тему Windows. Меню также учитывает цвет акцента Windows.
+• В мастере настройки теперь три шага вместо пяти. Он ищет роутер, помогает зарегистрировать ПК и проверяет доступные политики. Профиль можно добавить и вручную.
+• Для входа по токену теперь нужен HTTPS. RouterTray ищет подходящий адрес и помогает открыть страницу создания токена на роутере.
+• Перед сменой политики RouterTray проверяет регистрацию устройства и ограничения доступа. Политики с одинаковыми названиями стало проще различать.
+• Исправили обновление списка устройств и выбор профиля при смене сети. Улучшили восстановление профилей из резервной копии.
+• Добавили анимацию в окно «О программе» и новогодний значок в трее.","RouterTray 1.3.0 ile her kayıtlı cihazın erişim politikasını sistem tepsisinden değiştirebilirsiniz. Örneğin TV için bir VPN politikası seçerken bilgisayarınızın mevcut bağlantısını koruyabilirsiniz.
+
+• “Tüm cihazlar” menüsünde ada, IP adresine veya MAC adresine göre arama yapın. Politikalarını hemen görmek ve değiştirmek için cihazları sabitleyin. Her profilin ayrı bir listesi vardır. Bölümü gizleseniz de sabitlenen cihazlar korunur.
+• Menü ve ayarlar Windows’un açık veya koyu temasına uyum sağlar. Menü ayrıca sistemin vurgu rengini kullanır.
+• Kurulum sihirbazı artık beş yerine üç adımdan oluşuyor. Yönlendiriciyi arar, bilgisayarınızı kaydetmenize yardımcı olur ve kullanılabilir politikaları kontrol eder. Profili elle de ekleyebilirsiniz.
+• Belirteçle oturum açmak için artık HTTPS gerekiyor. RouterTray uygun bir adres arar ve yönlendiricide belirteç oluşturma sayfasını açmanıza yardımcı olur.
+• RouterTray, politikayı değiştirmeden önce cihaz kaydını ve erişim kısıtlamalarını kontrol eder. Aynı adlı politikaları ayırt etmek artık daha kolay.
+• Ağ değiştiğinde cihaz listesinin yenilenmesi ve profil seçimiyle ilgili hataları giderdik. Profillerin yedekten geri yüklenmesini iyileştirdik.
+• “Hakkında” penceresine animasyonlar, sistem tepsisine de yılbaşı simgesi ekledik.","Avec RouterTray 1.3.0, changez la politique d’accès de chaque appareil enregistré depuis la zone de notification. Vous pouvez par exemple choisir une politique VPN pour la télé tout en gardant la connexion habituelle du PC.
+
+• Dans « Tous les appareils », cherchez par nom, adresse IP ou adresse MAC. Épinglez des appareils pour voir et modifier rapidement leurs politiques. Chaque profil a sa propre liste. Vous pouvez masquer la section sans perdre vos épingles.
+• Le menu et les paramètres suivent le thème clair ou sombre de Windows. Le menu reprend aussi la couleur d’accentuation du système.
+• L’assistant passe de cinq à trois étapes. Il recherche le routeur, vous aide à enregistrer le PC et vérifie les politiques disponibles. Vous pouvez aussi ajouter un profil manuellement.
+• La connexion par jeton exige désormais HTTPS. RouterTray recherche une adresse adaptée et vous aide à ouvrir la page de création du jeton sur le routeur.
+• Avant tout changement de politique, RouterTray vérifie l’enregistrement de l’appareil et les restrictions d’accès. Les politiques de même nom sont plus faciles à distinguer.
+• Nous avons corrigé l’actualisation de la liste des appareils et le choix du profil lors d’un changement de réseau. La restauration des profils depuis une sauvegarde est plus fiable.
+• La fenêtre « À propos » s’anime et une icône du Nouvel An apparaît dans la zone de notification.","RouterTray 1.3.0 lets you change the access policy for each registered device from the system tray. For example, choose a VPN policy for your TV while keeping your PC on its usual connection.
+
+• Search All devices by name, IP address, or MAC address. Pin devices to see and change their policies at a glance. Each profile has its own pins. You can hide the section without losing them.
+• The tray menu and settings follow your Windows light or dark theme. The menu also uses your accent color.
+• Setup now takes three steps instead of five. The wizard looks for your router, helps you register your PC, and checks available policies. You can also add a profile manually.
+• Token sign-in now requires HTTPS. RouterTray looks for a suitable address and helps you open the token creation page on your router.
+• RouterTray checks device registration and access restrictions before changing a policy. Policies with identical names are easier to tell apart.
+• Fixed device list refresh and profile selection when switching networks. Improved profile recovery from backups.
+• Added animations to the About window and a New Year’s tray icon.","Med RouterTray 1.3.0 kan du ændre adgangspolitikken for hver registreret enhed direkte fra meddelelsesområdet. Vælg f.eks. en VPN-politik til dit tv, mens din pc beholder sin sædvanlige forbindelse.
+
+• Søg efter navn, IP- eller MAC-adresse under »Alle enheder«. Fastgør enheder for at se og ændre deres politikker med det samme. Hver profil har sin egen liste. Du kan skjule afsnittet uden at miste de fastgjorte enheder.
+• Menuen og indstillingerne følger det lyse eller mørke tema i Windows. Menuen bruger også din markeringsfarve.
+• Opsætningen har nu tre trin i stedet for fem. Guiden søger efter din router, hjælper dig med at registrere pc’en og tjekker de tilgængelige politikker. Du kan også tilføje en profil manuelt.
+• Login med token kræver nu HTTPS. RouterTray søger efter en passende adresse og hjælper dig med at åbne den side på routeren, hvor du kan oprette et token.
+• Før et skift tjekker RouterTray enhedens registrering og adgangsbegrænsninger. Det er lettere at skelne mellem politikker med samme navn.
+• Vi har rettet fejl i opdateringen af enhedslisten og valget af profil ved netværksskift. Profiler gendannes nu mere pålideligt fra sikkerhedskopier.
+• Vinduet »Om« har fået animationer, og der er kommet et nytårsikon i meddelelsesområdet.","Mit RouterTray 1.3.0 ändern Sie die Zugriffsrichtlinie für jedes registrierte Gerät direkt im Infobereich. Wählen Sie zum Beispiel für den Fernseher eine VPN-Richtlinie, während der PC seine gewohnte Verbindung behält.
+
+• Suchen Sie unter „Alle Geräte“ nach Name, IP- oder MAC-Adresse. Heften Sie Geräte an, um ihre Richtlinien direkt einzusehen und zu ändern. Jedes Profil hat eine eigene Liste. Die Einträge bleiben beim Ausblenden erhalten.
+• Menü und Einstellungen übernehmen das helle oder dunkle Windows-Design. Das Menü nutzt auch die Akzentfarbe.
+• Der Assistent führt Sie in drei statt fünf Schritten durch die Einrichtung. Er sucht den Router, hilft bei der Registrierung des PCs und prüft die verfügbaren Richtlinien. Profile lassen sich auch manuell hinzufügen.
+• Die Anmeldung per Token erfordert jetzt HTTPS. RouterTray sucht die passende Adresse und hilft Ihnen, die Seite zum Erstellen eines Tokens auf dem Router zu öffnen.
+• Vor einem Wechsel prüft RouterTray die Geräteregistrierung und die Zugriffsbeschränkungen. Gleichnamige Richtlinien lassen sich leichter unterscheiden.
+• Beim Netzwerkwechsel werden die Geräteliste und die Profilauswahl zuverlässiger aktualisiert. Die Wiederherstellung von Profilen aus Sicherungen wurde verbessert.
+• Neu sind Animationen im Fenster „Info“ und ein Neujahrssymbol im Infobereich.","W RouterTray 1.3.0 możesz zmieniać zasadę dostępu dla każdego zarejestrowanego urządzenia z obszaru powiadomień. Na przykład wybierz zasadę VPN dla telewizora, zachowując dotychczasowe połączenie komputera.
+
+• W menu „Wszystkie urządzenia” wyszukuj według nazwy, adresu IP lub MAC. Przypnij urządzenia, by od razu widzieć i zmieniać ich zasady. Każdy profil ma własną listę. Możesz ukryć sekcję bez utraty przypiętych urządzeń.
+• Menu i ustawienia korzystają z jasnego lub ciemnego motywu systemu Windows. Menu uwzględnia też kolor wiodący systemu.
+• Kreator konfiguracji ma teraz trzy kroki zamiast pięciu. Wyszukuje router, pomaga zarejestrować komputer i sprawdza dostępne zasady. Możesz też dodać profil ręcznie.
+• Logowanie za pomocą tokenu wymaga teraz protokołu HTTPS. RouterTray szuka odpowiedniego adresu i pomaga otworzyć stronę tworzenia tokenu na routerze.
+• Przed zmianą zasady RouterTray sprawdza rejestrację urządzenia i ograniczenia dostępu. Łatwiej odróżnisz zasady o tej samej nazwie.
+• Poprawiliśmy odświeżanie listy urządzeń i wybór profilu po zmianie sieci oraz przywracanie profili z kopii zapasowej.
+• Dodaliśmy animacje w oknie „Informacje” i noworoczną ikonę w obszarze powiadomień.","У RouterTray 1.3.0 можна змінювати політику доступу для кожного зареєстрованого пристрою прямо з трея. Наприклад, виберіть для телевізора політику з VPN, а на ПК залиште звичне підключення.
+
+• У меню «Усі пристрої» шукайте за назвою, IP- або MAC-адресою. Закріпіть потрібні пристрої, щоб одразу бачити й змінювати їхні політики. Кожен профіль має свій список. Розділ можна приховати, зберігши закріплення.
+• Меню та налаштування підлаштовуються під світлу або темну тему Windows. Меню також використовує системний колір акценту.
+• Майстер налаштування тепер має три кроки замість п’яти. Він шукає роутер, допомагає зареєструвати ПК і перевіряє доступні політики. Профіль можна додати й вручну.
+• Для входу за токеном тепер потрібен HTTPS. RouterTray шукає відповідну адресу й допомагає відкрити сторінку створення токена на роутері.
+• Перед зміною політики RouterTray перевіряє реєстрацію пристрою й обмеження доступу. Політики з однаковими назвами легше розрізнити.
+• Виправили оновлення списку пристроїв і вибір профілю під час зміни мережі. Покращили відновлення профілів із резервної копії.
+• Додали анімацію у вікно «Про програму» та новорічну піктограму в треї.","RouterTray 1.3.0:ssa voit vaihtaa kunkin rekisteröidyn laitteen käyttöoikeuskäytäntöä suoraan ilmaisinalueelta. Voit esimerkiksi valita televisiolle VPN-käytännön ja pitää tietokoneen yhteyden ennallaan.
+
+• Hae laitetta Kaikki laitteet -valikosta nimen, IP-osoitteen tai MAC-osoitteen perusteella. Kiinnitä laitteet, niin näet niiden käytännöt ja voit vaihtaa niitä heti. Jokaisella profiililla on oma luettelo. Voit piilottaa osion menettämättä kiinnityksiä.
+• Valikko ja asetukset noudattavat Windowsin vaaleaa tai tummaa teemaa. Valikko käyttää myös järjestelmän korostusväriä.
+• Ohjatussa määrityksessä on nyt kolme vaihetta viiden sijaan. Se etsii reitittimen, auttaa rekisteröimään tietokoneen ja tarkistaa saatavilla olevat käytännöt. Voit lisätä profiilin myös käsin.
+• Kirjautuminen käyttöoikeustunnuksella edellyttää nyt HTTPS-yhteyttä. RouterTray etsii sopivaa osoitetta ja auttaa avaamaan reitittimen sivun, jolla voit luoda tunnuksen.
+• Ennen käytännön vaihtoa RouterTray tarkistaa laitteen rekisteröinnin ja käyttörajoitukset. Samannimiset käytännöt on helpompi erottaa toisistaan.
+• Korjasimme laiteluettelon päivityksen ja profiilin valinnan verkkoa vaihdettaessa. Paransimme profiilien palautusta varmuuskopiosta.
+• Lisäsimme Tietoja-ikkunaan animaatioita ja ilmaisinalueelle uudenvuoden kuvakkeen.","Med RouterTray 1.3.0 kan du ändra åtkomstprincipen för varje registrerad enhet direkt från meddelandefältet. Välj till exempel en VPN-princip för tv:n och behåll datorns vanliga anslutning.
+
+• Sök på namn, IP-adress eller MAC-adress under Alla enheter. Fäst enheter för att se och ändra deras principer direkt. Varje profil har en egen lista. Du kan dölja avsnittet utan att förlora de fästa enheterna.
+• Menyn och inställningarna följer det ljusa eller mörka temat i Windows. Menyn använder även systemets accentfärg.
+• Installationsguiden har nu tre steg i stället för fem. Den söker efter routern, hjälper dig att registrera datorn och kontrollerar vilka principer som finns. Du kan även lägga till en profil manuellt.
+• Inloggning med token kräver nu HTTPS. RouterTray söker efter en lämplig adress och hjälper dig att öppna sidan där du kan skapa en åtkomsttoken på routern.
+• Innan principen ändras kontrollerar RouterTray enhetens registrering och åtkomstbegränsningar. Det är lättare att skilja på principer med samma namn.
+• Vi har rättat fel vid uppdatering av enhetslistan och val av profil när du byter nätverk. Vi har också förbättrat återställningen av profiler från säkerhetskopior.
+• Vi har lagt till animeringar i fönstret Om och en nyårsikon i meddelandefältet."
 "Title","4","Текст","","RouterTray","RouterTray","RouterTray","RouterTray","RouterTray","RouterTray","RouterTray","RouterTray","RouterTray","RouterTray","RouterTray","RouterTray","RouterTray"
 "ShortTitle","5","Текст","","","","","","","","","","","","","",""
 "SortTitle","6","Текст","","","","","","","","","","","","","",""

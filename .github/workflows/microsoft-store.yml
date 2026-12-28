@@ -8,7 +8,7 @@ name: Microsoft Store Package
         required: true
         type: string
       publish:
-        description: Submit the package to Microsoft Store for certification
+        description: Submit package and 13 localized listings to Microsoft Store for certification
         required: true
         default: false
         type: boolean
@@ -44,10 +44,9 @@ jobs:
         shell: pwsh
         env:
           PUBLISH_STORE: ${{ inputs.publish }}
-          PARTNER_CENTER_TENANT_ID: ${{ secrets.PARTNER_CENTER_TENANT_ID }}
-          PARTNER_CENTER_SELLER_ID: ${{ secrets.PARTNER_CENTER_SELLER_ID }}
-          PARTNER_CENTER_CLIENT_ID: ${{ secrets.PARTNER_CENTER_CLIENT_ID }}
-          PARTNER_CENTER_CLIENT_SECRET: ${{ secrets.PARTNER_CENTER_CLIENT_SECRET }}
+          PARTNER_CENTER_TENANT_ID: ${{ inputs.publish && secrets.PARTNER_CENTER_TENANT_ID || '' }}
+          PARTNER_CENTER_CLIENT_ID: ${{ inputs.publish && secrets.PARTNER_CENTER_CLIENT_ID || '' }}
+          PARTNER_CENTER_CLIENT_SECRET: ${{ inputs.publish && secrets.PARTNER_CENTER_CLIENT_SECRET || '' }}
         run: |
           $required = @(
             'STORE_IDENTITY_NAME',
@@ -58,7 +57,6 @@ jobs:
             $required += @(
               'STORE_PRODUCT_ID',
               'PARTNER_CENTER_TENANT_ID',
-              'PARTNER_CENTER_SELLER_ID',
               'PARTNER_CENTER_CLIENT_ID',
               'PARTNER_CENTER_CLIENT_SECRET'
             )
@@ -94,36 +92,28 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Setup Microsoft Store Developer CLI
-        if: inputs.publish
-        uses: microsoft/microsoft-store-apppublisher@v1.4
+      - name: Set up Python for Store submission
+        uses: actions/setup-python@v6
         with:
-          version: v0.4.3
+          python-version: '3.13'
 
-      - name: Authenticate with Partner Center
+      - name: Preview package and all 13 localized listings offline
+        if: ${{ !inputs.publish }}
+        run: python -B .github/scripts/store_submission.py
+
+      - name: Preserve offline submission preview
+        if: ${{ !inputs.publish }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: RouterTray-StorePreview-${{ inputs.version }}
+          path: artifacts/store-submission/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Submit package and all 13 localized listings for certification
         if: inputs.publish
-        shell: pwsh
         env:
           PARTNER_CENTER_TENANT_ID: ${{ secrets.PARTNER_CENTER_TENANT_ID }}
-          PARTNER_CENTER_SELLER_ID: ${{ secrets.PARTNER_CENTER_SELLER_ID }}
           PARTNER_CENTER_CLIENT_ID: ${{ secrets.PARTNER_CENTER_CLIENT_ID }}
           PARTNER_CENTER_CLIENT_SECRET: ${{ secrets.PARTNER_CENTER_CLIENT_SECRET }}
-        run: |
-          msstore reconfigure `
-            --tenantId $env:PARTNER_CENTER_TENANT_ID `
-            --sellerId $env:PARTNER_CENTER_SELLER_ID `
-            --clientId $env:PARTNER_CENTER_CLIENT_ID `
-            --clientSecret $env:PARTNER_CENTER_CLIENT_SECRET
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
-      - name: Submit package to Microsoft Store
-        if: inputs.publish
-        shell: pwsh
-        run: |
-          $packages = @(Get-ChildItem -LiteralPath 'artifacts\store' -Filter '*.msixupload' -File)
-          if ($packages.Count -ne 1) {
-            throw "Expected exactly one .msixupload package, found $($packages.Count)."
-          }
-
-          msstore publish $packages[0].FullName --appId $env:STORE_PRODUCT_ID --uploadTimeout 300
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        run: python -B .github/scripts/store_submission.py --publish

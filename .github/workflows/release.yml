@@ -20,6 +20,14 @@ jobs:
         shell: pwsh
         run: .\.github\scripts\Test-ReleaseBody.ps1
 
+      - name: Set up Python for Store submission
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.13'
+
+      - name: Test Store submission offline
+        run: python -B -m unittest discover -s .github/scripts -p test_store_submission.py -v
+
       - name: Setup .NET
         uses: actions/setup-dotnet@v5
         with:
@@ -102,7 +110,6 @@ jobs:
         env:
           RELEASE_TAG: ${{ github.event.release.tag_name }}
           PARTNER_CENTER_TENANT_ID: ${{ secrets.PARTNER_CENTER_TENANT_ID }}
-          PARTNER_CENTER_SELLER_ID: ${{ secrets.PARTNER_CENTER_SELLER_ID }}
           PARTNER_CENTER_CLIENT_ID: ${{ secrets.PARTNER_CENTER_CLIENT_ID }}
           PARTNER_CENTER_CLIENT_SECRET: ${{ secrets.PARTNER_CENTER_CLIENT_SECRET }}
         run: |
@@ -126,7 +133,6 @@ jobs:
             STORE_PUBLISHER_DISPLAY_NAME = $env:STORE_PUBLISHER_DISPLAY_NAME
             STORE_PRODUCT_ID = $env:STORE_PRODUCT_ID
             PARTNER_CENTER_TENANT_ID = $env:PARTNER_CENTER_TENANT_ID
-            PARTNER_CENTER_SELLER_ID = $env:PARTNER_CENTER_SELLER_ID
             PARTNER_CENTER_CLIENT_ID = $env:PARTNER_CENTER_CLIENT_ID
             PARTNER_CENTER_CLIENT_SECRET = $env:PARTNER_CENTER_CLIENT_SECRET
           }
@@ -164,36 +170,17 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Setup Microsoft Store Developer CLI
-        uses: microsoft/microsoft-store-apppublisher@v1.4
+      - name: Set up Python for Store submission
+        uses: actions/setup-python@v6
         with:
-          version: v0.4.3
+          python-version: '3.13'
 
-      - name: Authenticate with Partner Center
-        shell: pwsh
+      - name: Submit package and all 13 localized listings for certification
         env:
           PARTNER_CENTER_TENANT_ID: ${{ secrets.PARTNER_CENTER_TENANT_ID }}
-          PARTNER_CENTER_SELLER_ID: ${{ secrets.PARTNER_CENTER_SELLER_ID }}
           PARTNER_CENTER_CLIENT_ID: ${{ secrets.PARTNER_CENTER_CLIENT_ID }}
           PARTNER_CENTER_CLIENT_SECRET: ${{ secrets.PARTNER_CENTER_CLIENT_SECRET }}
-        run: |
-          msstore reconfigure `
-            --tenantId $env:PARTNER_CENTER_TENANT_ID `
-            --sellerId $env:PARTNER_CENTER_SELLER_ID `
-            --clientId $env:PARTNER_CENTER_CLIENT_ID `
-            --clientSecret $env:PARTNER_CENTER_CLIENT_SECRET
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
-      - name: Submit package to Microsoft Store
-        shell: pwsh
-        run: |
-          $packages = @(Get-ChildItem -LiteralPath 'artifacts\store' -Filter '*.msixupload' -File)
-          if ($packages.Count -ne 1) {
-            throw "Expected exactly one .msixupload package, found $($packages.Count)."
-          }
-
-          msstore publish $packages[0].FullName --appId $env:STORE_PRODUCT_ID --uploadTimeout 300
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        run: python -B .github/scripts/store_submission.py --publish
 
   build:
     if: github.event_name == 'release'
